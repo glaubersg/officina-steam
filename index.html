@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Officina STEAM</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%22-100%20-100%20200%20200%22%20fill=%22none%22%20stroke=%22%232f9e82%22%20stroke-width=%2213%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M74.8%20-13.2L91.3%20-11.2L91.3%2011.2L74.8%2013.2L71.4%2026.0L84.7%2035.9L73.5%2055.4L58.2%2048.9L48.9%2058.2L55.4%2073.5L35.9%2084.7L26.0%2071.4L13.2%2074.8L11.2%2091.3L-11.2%2091.3L-13.2%2074.8L-26.0%2071.4L-35.9%2084.7L-55.4%2073.5L-48.9%2058.2L-58.2%2048.9L-73.5%2055.4L-84.7%2035.9L-71.4%2026.0L-74.8%2013.2L-91.3%2011.2L-91.3%20-11.2L-74.8%20-13.2L-71.4%20-26.0L-84.7%20-35.9L-73.5%20-55.4L-58.2%20-48.9L-48.9%20-58.2L-55.4%20-73.5L-35.9%20-84.7L-26.0%20-71.4L-13.2%20-74.8L-11.2%20-91.3L11.2%20-91.3L13.2%20-74.8L26.0%20-71.4L35.9%20-84.7L55.4%20-73.5L48.9%20-58.2L58.2%20-48.9L73.5%20-55.4L84.7%20-35.9L71.4%20-26.0Z%22/%3E%3Ccircle%20r=%2266%22/%3E%3Cg%20transform=%22translate(0%2034)%22%3E%3Cpath%20transform=%22rotate(-62)%22%20d=%22M0%200C-14.88%20-10.10%20-11.75%20-35.80%200%20-45.90C11.75%20-35.80%2014.88%20-10.10%200%200Z%22/%3E%3Cpath%20transform=%22rotate(62)%22%20d=%22M0%200C-14.88%20-10.10%20-11.75%20-35.80%200%20-45.90C11.75%20-35.80%2014.88%20-10.10%200%200Z%22/%3E%3Cpath%20transform=%22rotate(-30)%22%20d=%22M0%200C-15.90%20-13.66%20-12.56%20-48.44%200%20-62.10C12.56%20-48.44%2015.90%20-13.66%200%200Z%22/%3E%3Cpath%20transform=%22rotate(30)%22%20d=%22M0%200C-15.90%20-13.66%20-12.56%20-48.44%200%20-62.10C12.56%20-48.44%2015.90%20-13.66%200%200Z%22/%3E%3Cpath%20transform=%22rotate(0)%22%20d=%22M0%200C-16.42%20-16.34%20-12.96%20-57.91%200%20-74.25C12.96%20-57.91%2016.42%20-16.34%200%200Z%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plano: papel frio esverdeado, tinta quase preta, acento verde-azulado profundo.
+   Layout: cabeçalho com abas, coluna única de leitura, cartões sóbrios por item. */
+:root{
+  --bg:#f2f5f2; --card:#ffffff; --ink:#16211b; --muted:#56655d; --line:#d6ddd8;
+  --accent:#0e5a4a; --accent-ink:#ffffff; --soft:#e3ece7;
+  --display:"Newsreader", Georgia, "Times New Roman", serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1411; --card:#151e19; --ink:#e5ece7; --muted:#9aaba1; --line:#26332c;
+    --accent:#5ec4a6; --accent-ink:#0b1410; --soft:#1c2a23; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1411; --card:#151e19; --ink:#e5ece7; --muted:#9aaba1; --line:#26332c;
+  --accent:#5ec4a6; --accent-ink:#0b1410; --soft:#1c2a23; color-scheme: dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+a{color:inherit}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+header{background:var(--bg);margin:0 -18px;padding:40px 18px 8px}
+h1 .home{color:inherit;text-decoration:none;display:flex;align-items:center;gap:.28em}
+h1 .home:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+h1{font:600 clamp(30px,6vw,46px)/1.05 var(--display);margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance;display:flex;align-items:center;gap:.28em}
+.logo{width:1.5em;height:1.5em;flex:none;color:var(--accent)}
+.sub{color:var(--muted);margin:0;max-width:none;text-align:justify;hyphens:auto}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 18px;margin-top:22px;border-bottom:1px solid var(--line)}
+nav button{font:inherit;font-weight:500;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:10px 6px;cursor:pointer;white-space:nowrap;text-align:center}
+nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.topo{display:flex;justify-content:flex-end;gap:22px;margin-bottom:6px}
+.topo button{font:inherit;font-weight:600;font-size:.95rem;background:none;border:0;border-bottom:3px solid transparent;color:var(--accent);padding:4px 2px;cursor:pointer}
+.topo button[aria-selected="true"]{border-bottom-color:var(--accent)}
+.topo button:hover{text-decoration:underline}
+#tema-btn{color:var(--muted)}
+@media (max-width:520px){nav{gap:6px 6px}nav button{font-size:14px;padding:10px 2px}}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gbusca{margin-top:18px}
+.gbusca input{width:100%;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.rtab{font:inherit;font-size:12.5px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;margin-bottom:6px}
+.rtab:hover{border-color:var(--accent)}
+.intro{margin:22px 0 4px;color:var(--muted)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 6px}
+input[type=search]{flex:1 1 220px;min-width:0;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
+.chip{font:inherit;font-size:13px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.list{display:flex;flex-direction:column;gap:12px;margin:20px 0 0;padding:0;list-style:none}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.item h3{font:600 19px/1.25 var(--display);margin:0 0 6px;text-wrap:balance}
+.item h3 a{text-decoration:none}
+.item h3 a:hover{text-decoration:underline;color:var(--accent)}
+.item p{margin:0 0 8px}
+.why{color:var(--muted);font-size:15px;font-style:italic;border-left:3px solid var(--accent);padding-left:12px;margin-top:10px}
+.why b{color:var(--accent);font-weight:600;font-style:normal;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+.meta{display:flex;gap:6px;flex-wrap:wrap;font-size:12.5px;margin-top:6px}
+.tag{padding:1px 9px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.date{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:4px}
+.note{border-left:3px solid var(--accent);padding-left:12px;margin:10px 0 8px;font-family:var(--display);font-size:17px}
+.texto h2{font:600 26px/1.2 var(--display);margin:0 0 4px;text-wrap:balance}
+.texto p{margin:14px 0 0}
+.texto .sec{font-weight:600;margin:20px 0 0}
+.texto .mais{font:inherit;font-size:14px;margin-top:14px;padding:0;border:0;background:none;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.texto .mais:hover{opacity:.8}
+.texto p.recuo{margin:4px 0 0 20px}
+.texto .datafim{color:var(--muted);font-size:14px;margin-top:18px}
+.item p,.texto p,.intro,.empty{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+.texto .datafim,.texto .autoria{text-align:left}
+.texto .autoria{color:var(--muted);font-size:14px;font-style:italic;border-top:1px solid var(--line);padding-top:12px;margin-top:20px}
+.empty{padding:26px 0;color:var(--muted);max-width:60ch}
+.sem{display:flex;gap:6px;margin:14px 0 0;flex-wrap:wrap}
+section[role=tabpanel]{background:var(--bg);margin:0 -18px;padding:18px 18px 28px}
+footer{margin:0 -18px;background:var(--bg);color:var(--muted);font-size:13px;padding:0 18px 60px}
+footer::before{content:"";display:block;border-top:1px solid var(--line);margin-bottom:16px}
+.wall{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.2;color:var(--muted)}
+.wall g{stroke:currentColor}
+.wall g.ac{stroke:var(--accent)}
+.wall circle{stroke:currentColor}
+@media print{.wall{display:none}}
+[hidden]{display:none!important}
+.aviso.aviso-topo{border-top:0;padding-top:0;margin:.2rem 0 1rem}
+.aviso{margin:.7rem 0 0;padding-top:.5rem;border-top:1px dashed var(--line,currentColor);font-size:.82rem;font-style:italic;opacity:.75;text-align:left;hyphens:none}
+</style>
+</head>
+<body>
+<svg class="wall" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="wp" width="780" height="780" patternUnits="userSpaceOnUse">
+<g fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(65 65) rotate(-18) scale(1.31)"><polygon points="11.26,6.50 0.00,13.00 -11.26,6.50 -11.26,-6.50 -0.00,-13.00 11.26,-6.50"/><path d="M6.48 5.62L1.62 8.42"/><path d="M-8.11 2.81L-8.11 -2.81"/><path d="M1.62 -8.42L6.48 -5.62"/></g>
+<g class="ac" transform="translate(195 65) rotate(-12) scale(1.49)"><ellipse cx="-6" cy="12" rx="5" ry="3.5"/><path d="M-1 12V-14Q10 -10 8 0"/></g>
+<g class="ac" transform="translate(325 65) rotate(-18) scale(1.41)"><path d="M0 16V0M0 2C-12 2 -14 -8 -14 -12C-4 -12 0 -6 0 2M0 -2C10 -2 14 -10 14 -14C4 -14 0 -8 0 -2"/></g>
+<g transform="translate(455 65) rotate(0) scale(1.47)"><path d="M-4 -16H4M-3 -16V-6L-12 12Q-14 16 -10 16H10Q14 16 12 12L3 -6V-16M-8 6H8"/></g>
+<g transform="translate(585 65) rotate(12) scale(1.31)"><path d="M-16 -6L0 -16L16 -6ZM-12 -3V12M-4 -3V12M4 -3V12M12 -3V12M-16 14H16"/></g>
+<g transform="translate(715 65) rotate(0) scale(1.7)"><path d="M-9 -15H9V15H-9ZM-6 -12H6V-6H-6Z"/><circle cx="-4" cy="0" r="1.1"/><circle cx="-4" cy="5" r="1.1"/><circle cx="-4" cy="10" r="1.1"/><circle cx="0" cy="0" r="1.1"/><circle cx="0" cy="5" r="1.1"/><circle cx="0" cy="10" r="1.1"/><circle cx="4" cy="0" r="1.1"/><circle cx="4" cy="5" r="1.1"/><circle cx="4" cy="10" r="1.1"/></g>
+<g transform="translate(130 195) rotate(-8) scale(1.3)"><path d="M-9 -8H9V8H-9ZM0 -8V-12M-12 -3V3M12 -3V3M-4 4H4M-10 12H10V16H-10"/><circle cx="0" cy="-14" r="1.6"/><circle cx="-4" cy="-2" r="2"/><circle cx="4" cy="-2" r="2"/></g>
+<g class="ac" transform="translate(260 195) rotate(12) scale(1.58)"><g transform="translate(0 10)"><path transform="rotate(-62)" d="M0 0C-5.51 -3.74 -4.35 -13.26 0 -17.00C4.35 -13.26 5.51 -3.74 0 0Z"/><path transform="rotate(62)" d="M0 0C-5.51 -3.74 -4.35 -13.26 0 -17.00C4.35 -13.26 5.51 -3.74 0 0Z"/><path transform="rotate(-30)" d="M0 0C-5.89 -5.06 -4.65 -17.94 0 -23.00C4.65 -17.94 5.89 -5.06 0 0Z"/><path transform="rotate(30)" d="M0 0C-5.89 -5.06 -4.65 -17.94 0 -23.00C4.65 -17.94 5.89 -5.06 0 0Z"/><path transform="rotate(0)" d="M0 0C-6.08 -6.05 -4.80 -21.45 0 -27.50C4.80 -21.45 6.08 -6.05 0 0Z"/></g><path d="M-14 15q3.5 -2.2 7 0t7 0t7 0t7 0"/></g>
+<g class="ac" transform="translate(390 195) rotate(6) scale(1.33)"><path d="M-6 -4C-6 -12 6 -12 6 -4M-15 1C-15 -4 15 -4 15 1C15 6 -15 6 -15 1ZM-8 7L-11 14M0 8V15M8 7L11 14"/></g>
+<g class="ac" transform="translate(520 195) rotate(6) scale(1.32)"><circle r="14"/><path d="M0 -14A7 7 0 0 1 0 0A7 7 0 0 0 0 14"/><circle cy="-7" r="1.5"/><circle cy="7" r="1.5"/></g>
+<g transform="translate(650 195) rotate(12) scale(1.44)"><path d="M-15 -5H15V5H-15ZM-10 -5V0M-5 -5V-1.5M0 -5V0M5 -5V-1.5M10 -5V0"/></g>
+<g transform="translate(780 195) rotate(18) scale(1.32)"><path d="M-5 6C-5 2 -10 0 -10 -6A10 10 0 0 1 10 -6C10 0 5 2 5 6ZM-4 10H4M-3 14H3"/></g>
+<g transform="translate(0 195) rotate(18) scale(1.32)"><path d="M-5 6C-5 2 -10 0 -10 -6A10 10 0 0 1 10 -6C10 0 5 2 5 6ZM-4 10H4M-3 14H3"/></g>
+<g transform="translate(65 325) rotate(-6) scale(1.37)"><path d="M0 -10C-6 -14 -12 -14 -16 -12V12C-12 10 -6 10 0 14C6 10 12 10 16 12V-12C12 -14 6 -14 0 -10ZM0 -10V14"/></g>
+<g transform="translate(195 325) rotate(18) scale(1.36)"><path d="M11.3 -2.2L15.8 -2.2L15.8 2.2L11.3 2.2L9.5 6.4L12.8 9.6L9.6 12.8L6.4 9.5L2.2 11.3L2.2 15.8L-2.2 15.8L-2.2 11.3L-6.4 9.5L-9.6 12.8L-12.8 9.6L-9.5 6.4L-11.3 2.2L-15.8 2.2L-15.8 -2.2L-11.3 -2.2L-9.5 -6.4L-12.8 -9.6L-9.6 -12.8L-6.4 -9.5L-2.2 -11.3L-2.2 -15.8L2.2 -15.8L2.2 -11.3L6.4 -9.5L9.6 -12.8L12.8 -9.6L9.5 -6.4Z"/><circle r="4.5"/></g>
+<g transform="translate(325 325) rotate(12) scale(1.49)"><path d="M-4 -16V8A4 4 0 0 0 4 8V-16M-6 -16H6M-4 0H4"/></g>
+<g transform="translate(455 325) rotate(0) scale(1.45)"><ellipse rx="16" ry="6"/><ellipse rx="16" ry="6" transform="rotate(60)"/><ellipse rx="16" ry="6" transform="rotate(120)"/><circle r="2"/></g>
+<g transform="translate(585 325) rotate(8) scale(1.52)"><path d="M-12 -9V9M-15 -9H-9M-15 9H-9M-3 9L3 -9L9 9M-1 3H7M13 -15V-9M10 -12H16"/></g>
+<g transform="translate(715 325) rotate(-6) scale(1.53)"><path d="M-14 14V-14L14 14ZM-8 8V-2L2 8Z"/></g>
+<g transform="translate(130 455) rotate(6) scale(1.49)"><ellipse rx="16" ry="6"/><ellipse rx="16" ry="6" transform="rotate(60)"/><ellipse rx="16" ry="6" transform="rotate(120)"/><circle r="2"/></g>
+<g transform="translate(260 455) rotate(-12) scale(1.32)"><path d="M-14 -3V14H14V-3M-14 4H14M-15 -4L-16 -10L13 -15L14 -9Z M-8 -5L-5.5 -11.5M-1 -6.5L1.5 -13M6 -8L8.5 -14"/></g>
+<g class="ac" transform="translate(390 455) rotate(-12) scale(1.4)"><path d="M0 -14C-14 -14 -18 0 -14 8C-10 16 -2 12 0 8C2 4 6 8 10 8C16 8 18 0 14 -6C10 -12 6 -14 0 -14Z"/><circle cx="-6" cy="-4" r="2"/><circle cy="-8" r="2"/><circle cx="7" cy="-6" r="2"/><circle cx="-9" cy="4" r="2"/></g>
+<g transform="translate(520 455) rotate(12) scale(1.52)"><path d="M-14 14H14M-14 14V-14M-12 8C-6 -14 2 16 12 -10"/></g>
+<g transform="translate(650 455) rotate(-6) scale(1.49)"><path d="M11.3 -2.2L15.8 -2.2L15.8 2.2L11.3 2.2L9.5 6.4L12.8 9.6L9.6 12.8L6.4 9.5L2.2 11.3L2.2 15.8L-2.2 15.8L-2.2 11.3L-6.4 9.5L-9.6 12.8L-12.8 9.6L-9.5 6.4L-11.3 2.2L-15.8 2.2L-15.8 -2.2L-11.3 -2.2L-9.5 -6.4L-12.8 -9.6L-9.6 -12.8L-6.4 -9.5L-2.2 -11.3L-2.2 -15.8L2.2 -15.8L2.2 -11.3L6.4 -9.5L9.6 -12.8L12.8 -9.6L9.5 -6.4Z"/><circle r="4.5"/></g>
+<g transform="translate(780 455) rotate(-8) scale(1.3)"><path d="M-15 -12H15V6H-15ZM-4 6L-6 13M4 6L6 13M-8 13H8M-10 0L-5 -5L0 -2L6 -8"/></g>
+<g transform="translate(0 455) rotate(-8) scale(1.3)"><path d="M-15 -12H15V6H-15ZM-4 6L-6 13M4 6L6 13M-8 13H8M-10 0L-5 -5L0 -2L6 -8"/></g>
+<g transform="translate(65 585) rotate(0) scale(1.38)"><circle cx="0" cy="-5" r="6"/><circle cx="-12" cy="9" r="3.5"/><circle cx="12" cy="9" r="3.5"/><path d="M-3.9 -0.4L-9.7 6.3M3.9 -0.4L9.7 6.3"/></g>
+<g transform="translate(195 585) rotate(12) scale(1.33)"><path d="M-12 -8H12M-6 -8V12M5 -8V10Q5 14 9 13"/></g>
+<g class="ac" transform="translate(325 585) rotate(-12) scale(1.5)"><path d="M7.4 -17.0L7.5 -16.5L7.4 -16.0L7.2 -15.5L6.8 -15.0L6.3 -14.5L5.7 -14.0L4.9 -13.5L4.1 -13.0M-4.1 -9.0L-4.9 -8.5L-5.7 -8.0L-6.3 -7.5L-6.8 -7.0L-7.2 -6.5L-7.4 -6.0L-7.5 -5.5L-7.4 -5.0L-7.2 -4.5L-6.8 -4.0L-6.3 -3.5L-5.7 -3.0L-4.9 -2.5L-4.1 -2.0L-3.1 -1.5L-2.1 -1.0L-1.1 -0.5L0.0 0.0L1.1 0.5L2.1 1.0L3.1 1.5L4.1 2.0L4.9 2.5L5.7 3.0L6.3 3.5L6.8 4.0L7.2 4.5L7.4 5.0L7.5 5.5L7.4 6.0L7.2 6.5L6.8 7.0L6.3 7.5L5.7 8.0L4.9 8.5L4.1 9.0M-4.1 13.0L-4.9 13.5L-5.7 14.0L-6.3 14.5L-6.8 15.0L-7.2 15.5L-7.4 16.0L-7.5 16.5L-7.4 17.0"/><path d="M-7.4 -17.0L-7.5 -16.5L-7.4 -16.0L-7.2 -15.5L-6.8 -15.0L-6.3 -14.5L-5.7 -14.0L-4.9 -13.5L-4.1 -13.0L-3.1 -12.5L-2.1 -12.0L-1.1 -11.5L0.0 -11.0L1.1 -10.5L2.1 -10.0L3.1 -9.5L4.1 -9.0L4.9 -8.5L5.7 -8.0L6.3 -7.5L6.8 -7.0L7.2 -6.5L7.4 -6.0L7.5 -5.5L7.4 -5.0L7.2 -4.5L6.8 -4.0L6.3 -3.5L5.7 -3.0L4.9 -2.5L4.1 -2.0M-4.1 2.0L-4.9 2.5L-5.7 3.0L-6.3 3.5L-6.8 4.0L-7.2 4.5L-7.4 5.0L-7.5 5.5L-7.4 6.0L-7.2 6.5L-6.8 7.0L-6.3 7.5L-5.7 8.0L-4.9 8.5L-4.1 9.0L-3.1 9.5L-2.1 10.0L-1.1 10.5L-0.0 11.0L1.1 11.5L2.1 12.0L3.1 12.5L4.1 13.0L4.9 13.5L5.7 14.0L6.3 14.5L6.8 15.0L7.2 15.5L7.4 16.0L7.5 16.5L7.4 17.0"/><path d="M-5.2 -14.5L5.2 -14.5M4.6 -8.0L-4.6 -8.0M6.4 -5.5L-6.4 -5.5M4.6 -3.0L-4.6 -3.0M-4.6 3.0L4.6 3.0M-6.4 5.5L6.4 5.5M-4.6 8.0L4.6 8.0M5.2 14.5L-5.2 14.5"/></g>
+<g class="ac" transform="translate(455 585) rotate(-6) scale(1.51)"><path d="M0 -15C-12 -15 -14 -2 -8 6C-5 11 -2 14 0 14C2 14 5 11 8 6C14 -2 12 -15 0 -15ZM-10 -3C-6 -6 -3 -3 -4 0C-7 2 -10 0 -10 -3ZM10 -3C6 -6 3 -3 4 0C7 2 10 0 10 -3ZM-2 9H2"/></g>
+<g transform="translate(585 585) rotate(-6) scale(1.64)"><path d="M-9 -8H9C15 -8 19 4 17 11C16 14 12 14 10 11L7 7H-7L-10 11C-12 14 -16 14 -17 11C-19 4 -15 -8 -9 -8Z M-11 -3V3M-14 0H-8"/><circle cx="9" cy="-3" r="1.4"/><circle cx="9" cy="3" r="1.4"/><circle cx="6" cy="0" r="1.4"/><circle cx="12" cy="0" r="1.4"/><path d="M-3 -1H3"/></g>
+<g transform="translate(715 585) rotate(0) scale(1.53)"><path d="M-15 -1L9 -11L12 -4L-12 6ZM-5 -6L-2 1M-2 5L-7 16M-2 5L3 16M-2 5V16"/></g>
+<g transform="translate(130 715) rotate(6) scale(1.36)"><path d="M12 -14L-2 4M-2 4C-8 4 -10 10 -14 14C-8 16 -2 14 -2 4Z"/></g>
+<g transform="translate(260 715) rotate(-18) scale(1.58)"><circle cx="-3" cy="-3" r="9"/><path d="M4 4L14 14"/></g>
+<g transform="translate(390 715) rotate(-18) scale(1.39)"><path d="M11.3 -2.2L15.8 -2.2L15.8 2.2L11.3 2.2L9.5 6.4L12.8 9.6L9.6 12.8L6.4 9.5L2.2 11.3L2.2 15.8L-2.2 15.8L-2.2 11.3L-6.4 9.5L-9.6 12.8L-12.8 9.6L-9.5 6.4L-11.3 2.2L-15.8 2.2L-15.8 -2.2L-11.3 -2.2L-9.5 -6.4L-12.8 -9.6L-9.6 -12.8L-6.4 -9.5L-2.2 -11.3L-2.2 -15.8L2.2 -15.8L2.2 -11.3L6.4 -9.5L9.6 -12.8L12.8 -9.6L9.5 -6.4Z"/><circle r="4.5"/></g>
+<g transform="translate(520 715) rotate(-18) scale(1.55)"><path d="M10 -14L14 -10L-8 12L-14 14L-12 8ZM7 -11L11 -7M-12 8L-8 12"/></g>
+<g transform="translate(650 715) rotate(0) scale(1.6)"><circle cy="-14" r="2"/><path d="M0 -12L-9 16M0 -12L9 16M-14 14Q0 20 14 14M-5 4H5"/></g>
+<g transform="translate(780 715) rotate(0) scale(1.36)"><path d="M-12 14V-2A12 12 0 0 1 12 -2V14H6V-2A6 6 0 0 0 -6 -2V14ZM-12 8H-6M6 8H12"/></g>
+<g transform="translate(0 715) rotate(0) scale(1.36)"><path d="M-12 14V-2A12 12 0 0 1 12 -2V14H6V-2A6 6 0 0 0 -6 -2V14ZM-12 8H-6M6 8H12"/></g>
+<circle cx="165" cy="510" r="3"/>
+<circle cx="50" cy="694" r="2"/>
+<circle cx="618" cy="518" r="4"/>
+<circle cx="105" cy="286" r="3"/>
+<circle cx="723" cy="690" r="2"/>
+<circle cx="72" cy="758" r="4"/>
+<circle cx="327" cy="672" r="4"/>
+<circle cx="707" cy="466" r="3"/>
+<circle cx="743" cy="405" r="4"/>
+<circle cx="365" cy="33" r="3"/>
+<circle cx="635" cy="129" r="3"/>
+<circle cx="70" cy="233" r="3"/>
+<circle cx="142" cy="766" r="2"/>
+<circle cx="417" cy="410" r="3"/>
+<circle cx="469" cy="421" r="4"/>
+<circle cx="294" cy="150" r="3"/>
+<circle cx="399" cy="246" r="2"/>
+<circle cx="164" cy="247" r="4"/>
+<circle cx="248" cy="22" r="3"/>
+<circle cx="279" cy="298" r="2"/>
+<circle cx="557" cy="388" r="4"/>
+<circle cx="537" cy="642" r="4"/>
+<circle cx="702" cy="767" r="2"/>
+<circle cx="413" cy="116" r="3"/>
+<circle cx="461" cy="176" r="2"/>
+<circle cx="358" cy="625" r="2"/>
+<circle cx="114" cy="10" r="4"/>
+<circle cx="113" cy="382" r="4"/>
+<circle cx="222" cy="638" r="3"/>
+<circle cx="162" cy="659" r="3"/>
+<circle cx="135" cy="128" r="3"/>
+<circle cx="487" cy="501" r="3"/>
+<circle cx="360" cy="768" r="3"/>
+<circle cx="668" cy="103" r="4"/>
+<circle cx="277" cy="540" r="3"/>
+<circle cx="181" cy="374" r="2"/>
+<circle cx="524" cy="347" r="4"/>
+<circle cx="209" cy="255" r="3"/>
+<circle cx="767" cy="242" r="2"/>
+<circle cx="540" cy="514" r="3"/>
+<circle cx="758" cy="39" r="2"/>
+<circle cx="296" cy="493" r="3"/>
+<circle cx="208" cy="719" r="4"/>
+<circle cx="235" cy="114" r="2"/>
+<circle cx="634" cy="11" r="3"/>
+<circle cx="678" cy="362" r="4"/>
+<circle cx="738" cy="214" r="3"/>
+<circle cx="192" cy="454" r="4"/>
+<circle cx="486" cy="681" r="2"/>
+<circle cx="636" cy="620" r="3"/>
+<circle cx="571" cy="144" r="2"/>
+<circle cx="256" cy="610" r="3"/>
+<circle cx="523" cy="143" r="4"/>
+<circle cx="532" cy="29" r="3"/>
+<circle cx="186" cy="154" r="3"/>
+<circle cx="133" cy="579" r="2"/>
+<circle cx="53" cy="110" r="4"/>
+<circle cx="530" cy="556" r="3"/>
+<circle cx="529" cy="263" r="4"/>
+<circle cx="582" cy="217" r="3"/>
+<circle cx="417" cy="508" r="2"/>
+<circle cx="693" cy="239" r="2"/>
+<circle cx="29" cy="356" r="4"/>
+<circle cx="403" cy="349" r="4"/>
+<circle cx="648" cy="312" r="4"/>
+<circle cx="27" cy="659" r="2"/>
+<circle cx="276" cy="95" r="4"/>
+<circle cx="474" cy="21" r="3"/>
+<circle cx="576" cy="437" r="3"/>
+<circle cx="195" cy="216" r="3"/>
+</g>
+</pattern></defs>
+<rect width="100%" height="100%" fill="url(#wp)"/>
+</svg>
+<div class="wrap">
+<header>
+  <div class="topo"><button type="button" id="tema-btn" aria-label="Alternar entre tema claro e escuro"></button><button type="button" id="tab-sobre" aria-controls="p-sobre" data-tab="sobre">Sobre</button></div>
+  <h1><a href="#para-todos" id="home" class="home" title="Ir para o início"><svg class="logo" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M74.8 -13.2L91.3 -11.2L91.3 11.2L74.8 13.2L71.4 26.0L84.7 35.9L73.5 55.4L58.2 48.9L48.9 58.2L55.4 73.5L35.9 84.7L26.0 71.4L13.2 74.8L11.2 91.3L-11.2 91.3L-13.2 74.8L-26.0 71.4L-35.9 84.7L-55.4 73.5L-48.9 58.2L-58.2 48.9L-73.5 55.4L-84.7 35.9L-71.4 26.0L-74.8 13.2L-91.3 11.2L-91.3 -11.2L-74.8 -13.2L-71.4 -26.0L-84.7 -35.9L-73.5 -55.4L-58.2 -48.9L-48.9 -58.2L-55.4 -73.5L-35.9 -84.7L-26.0 -71.4L-13.2 -74.8L-11.2 -91.3L11.2 -91.3L13.2 -74.8L26.0 -71.4L35.9 -84.7L55.4 -73.5L48.9 -58.2L58.2 -48.9L73.5 -55.4L84.7 -35.9L71.4 -26.0Z"/><circle r="66"/><g transform="translate(0 34)"><path transform="rotate(-62)" d="M0 0C-14.88 -10.10 -11.75 -35.80 0 -45.90C11.75 -35.80 14.88 -10.10 0 0Z"/><path transform="rotate(62)" d="M0 0C-14.88 -10.10 -11.75 -35.80 0 -45.90C11.75 -35.80 14.88 -10.10 0 0Z"/><path transform="rotate(-30)" d="M0 0C-15.90 -13.66 -12.56 -48.44 0 -62.10C12.56 -48.44 15.90 -13.66 0 0Z"/><path transform="rotate(30)" d="M0 0C-15.90 -13.66 -12.56 -48.44 0 -62.10C12.56 -48.44 15.90 -13.66 0 0Z"/><path transform="rotate(0)" d="M0 0C-16.42 -16.34 -12.96 -57.91 0 -74.25C12.96 -57.91 16.42 -16.34 0 0Z"/></g></svg><span>Officina STEAM</span></a></h1>
+  <p class="sub">Ciência, tecnologia, engenharia, arte, matemática e cultura: leituras, ferramentas e indicações selecionadas para quem quer entender melhor o mundo, na universidade e fora dela.</p>
+  <div class="gbusca"><input type="search" id="q-geral" placeholder="Buscar em toda a página" aria-label="Buscar em toda a página" autocomplete="off"></div>
+  <nav role="tablist" aria-label="Seções">
+    <button role="tab" id="tab-disciplinas" aria-controls="p-disciplinas" data-tab="disciplinas">2026/2</button>
+    <button role="tab" id="tab-assuntos" aria-controls="p-assuntos" data-tab="assuntos">Assuntos</button>
+    <button role="tab" id="tab-bem-estar" aria-controls="p-bem-estar" data-tab="bem-estar">Bem-estar</button>
+    <button role="tab" id="tab-cultura" aria-controls="p-cultura" data-tab="cultura">Cultura</button>
+    <button role="tab" id="tab-para-todos" aria-controls="p-para-todos" data-tab="para-todos">Divulgação</button>
+    <button role="tab" id="tab-estudar" aria-controls="p-estudar" data-tab="estudar">Estudos</button>
+    <button role="tab" id="tab-shorts" aria-controls="p-shorts" data-tab="shorts">Pílulas</button>
+    <button role="tab" id="tab-textos" aria-controls="p-textos" data-tab="textos">Textos</button>
+  </nav>
+</header>
+
+<section id="p-busca" aria-label="Resultados da busca" hidden>
+  <p class="intro" id="busca-info"></p>
+  <ul class="list" id="list-busca"></ul>
+</section>
+
+<section id="p-para-todos" role="tabpanel" aria-labelledby="tab-para-todos">
+  <p class="intro">Divulgação científica para o público geral, sem exigir formação na área. Cada item traz o motivo de valer a leitura e uma indicação de nível, para você escolher por onde começar.</p>
+  <div class="tools"><input type="search" id="q-todos" placeholder="Buscar por assunto" aria-label="Buscar por assunto"></div>
+  <div class="chips" id="chips-todos" role="group" aria-label="Filtrar por tema"></div>
+  <ul class="list" id="list-todos"></ul>
+</section>
+
+<section id="p-disciplinas" role="tabpanel" aria-labelledby="tab-disciplinas" hidden>
+  <div class="chips" id="chips-disc" role="group" aria-label="Filtrar por tipo"></div>
+  <ul class="list" id="list-disc"></ul>
+</section>
+
+<section id="p-estudar" role="tabpanel" aria-labelledby="tab-estudar" hidden>
+  <p class="intro">Cursos, canais e playlists abertos para aprender Matemática, Física, Geologia, Idiomas e outras áreas, indicados por quem ensina. Os links do semestre corrente ficam na aba 2026/2.</p>
+  <div class="tools"><input type="search" id="q-estudar" placeholder="Buscar por assunto" aria-label="Buscar por assunto"></div>
+  <div class="chips" id="chips-estudar" role="group" aria-label="Filtrar por tema"></div>
+  <ul class="list" id="list-estudar"></ul>
+</section>
+
+<section id="p-assuntos" role="tabpanel" aria-labelledby="tab-assuntos" hidden>
+  <p class="intro">Ferramentas e referências técnicas, organizadas por assunto, para quem estuda ou trabalha na área.</p>
+  <div class="tools"><input type="search" id="q-assuntos" placeholder="Buscar por assunto" aria-label="Buscar por assunto"></div>
+  <div class="chips" id="chips-assuntos-bloco" role="group" aria-label="Filtrar por grupo"></div>
+  <div class="chips" id="chips-assuntos" role="group" aria-label="Filtrar por tema"></div>
+  <ul class="list" id="list-assuntos"></ul>
+</section>
+
+<section id="p-bem-estar" role="tabpanel" aria-labelledby="tab-bem-estar" hidden>
+  <p class="intro">Saúde mental, saúde da mulher, alimentação, serotonina e práticas de cuidado, de origem científica e tradicional.</p>
+  <div class="chips" id="chips-bem-estar" role="group" aria-label="Filtrar por tema"></div>
+  <p class="aviso aviso-topo">Conteúdo informativo; não substitui orientação de profissional de saúde.</p>
+  <ul class="list" id="list-bem-estar"></ul>
+</section>
+
+<section id="p-shorts" role="tabpanel" aria-labelledby="tab-shorts" hidden>
+  <p class="intro">Pílulas de conhecimento: vídeos curtos sobre ciência, engenharia e tecnologia, para ver em poucos minutos.</p>
+  <div class="chips" id="chips-shorts" role="group" aria-label="Filtrar por tema"></div>
+  <ul class="list" id="list-shorts"></ul>
+</section>
+
+<section id="p-cultura" role="tabpanel" aria-labelledby="tab-cultura" hidden>
+  <p class="intro">Filmes, jogos, documentários, podcasts, livros e reportagens. As entradas mais recentes aparecem primeiro.</p>
+  <div class="chips" id="chips-cultura" role="group" aria-label="Filtrar por tipo"></div>
+  <ul class="list" id="list-cultura"></ul>
+</section>
+
+<section id="p-sobre" role="tabpanel" aria-labelledby="tab-sobre" hidden>
+  <div class="list" id="list-sobre"></div>
+</section>
+
+<section id="p-textos" role="tabpanel" aria-labelledby="tab-textos" hidden>
+  <div class="list" id="list-textos"></div>
+</section>
+
+<footer id="foot"></footer>
+</div>
+
+<script>
+/* ===== CONTEÚDO =====
+   Para acrescentar algo, inclua um objeto novo na lista certa.
+   TODOS:  t título, u link, d o que é, p por que importa, tema, nivel (Para começar | Intermediário | Aprofundar), l idioma, f fonte
+   CULTURA: data (AAAA-MM-DD), tipo, t título, ano, onde, u link, texto (descrição), nota (opinião do autor, opcional), tags
+   DICAS: t título, u link, d descrição (parágrafos separados por linha em branco), tema, f fonte, l idioma
+   SEMESTRE: itens {t,u,d,tipo,f}  */
+var SITE={atualizado:"22/11/2026"};
+
+var TODOS=[
+{t:"3Blue1Brown",u:"https://www.youtube.com/c/3blue1brown/featured",d:"Excelente canal produzido por Grant Sanderson. É uma combinação de matemática e entretenimento.",p:"Ajuda a enxergar a ideia por trás da matemática, e não só as fórmulas.",tema:"Divulgação científica",nivel:"Para começar",l:"en",f:"YouTube"},
+{t:"Steve Mould",u:"https://www.youtube.com/c/SteveMould/featured",d:"Excelente canal do youtuber educacional britânico Steve Mould, sobre ciência.",p:"Mostra a ciência de forma curiosa e acessível, para quem não é da área.",tema:"Divulgação científica",nivel:"Para começar",l:"en",f:"YouTube"},
+{t:"Veritasium",u:"https://www.youtube.com/c/veritasium/featured",d:"Canal sobre ciência de Derek Muller, Ph.D. em Física e criador do Snatoms, kits de modelagem molecular magnéticos.",p:"Conta temas de ciência de forma clara, por alguém que é doutor na área.",tema:"Divulgação científica",nivel:"Para começar",l:"en",f:"YouTube"},
+{t:"Veritasium em Português",u:"https://www.youtube.com/@VeritasiumPT/featured",d:"Versão em português do canal Veritasium.",p:"Permite acompanhar os vídeos do Veritasium em português.",tema:"Divulgação científica",nivel:"Para começar",l:"pt",f:"YouTube"},
+{t: "A Biografia Científica de João Manso Pereira e a contribuição africana e afro-brasileira para o desenvolvimento da Química no Brasil", u: "https://revistas.pucsp.br/index.php/hcensino/article/view/64514", d: "Artigo de Priscila Lira e Ettore Paredes Antunes (UFAM) publicado na revista História da Ciência e Ensino, sobre a trajetória do químico negro João Manso Pereira, no Brasil colonial.", p: "Apresenta uma parte da história da Química que o ensino costuma deixar de fora e propõe um olhar contextual e antirracista sobre a ciência.", tema: "História da ciência", nivel: "Intermediário", l: "pt", f: "História da Ciência e Ensino (PUC-SP)"},
+{t:"Revista Pesquisa FAPESP: edições anteriores",u:"https://revistapesquisa.fapesp.br/revista/edicoes-anteriores/",d:"Arquivo da revista de divulgação científica da FAPESP, com reportagens sobre pesquisa feita no Brasil.",p:"É uma das melhores portas de entrada para saber o que a ciência brasileira está produzindo, em texto de jornalismo e sem jargão.",tema:"Divulgação científica",nivel:"Para começar",l:"pt",f:"Revista Pesquisa FAPESP"},
+{t:"Agricultura urbana: o que é, benefícios e como colocá-la em prática",u:"https://pactocontrafome.org/agricultura-urbana/",d:"Texto do Pacto Contra a Fome explicando o que é agricultura urbana e como começar.",p:"Mostra que produzir alimento dentro da cidade é possível e pode ajudar na segurança alimentar e na renda.",tema:"Água, solo e agricultura",nivel:"Para começar",l:"pt",f:"Pacto Contra a Fome"},
+{t:"This gift of nature is the best way to save us from climate catastrophe",u:"https://www.theguardian.com/commentisfree/2009/mar/27/biochar",d:"Artigo de opinião de 2009, no jornal The Guardian, que defende o biocarvão diante da crise climática.",p:"Mostra como a ideia chegou ao debate público. É um texto de opinião, de 2009, então vale ler junto com fontes mais recentes.",tema:"Biocarvão e clima",nivel:"Para começar",l:"en",f:"The Guardian"},
+];
+
+var DICAS=[
+{t:"Infoterras: inteligência territorial para propriedades rurais",u:"https://infoterras.com.br/entrar?next=/mapa",d:"Plataforma que se apresenta como inteligência territorial ambiental, fundiária, agronômica e de risco, reunida em um relatório sobre qualquer propriedade rural do Brasil. É preciso criar uma conta para acessar os relatórios; a página indica conta gratuita para testar, e relatórios avulsos ou planos, que sugerem recursos pagos. O link leva à página de entrada, e não descrevi o mapa porque a página não o detalha. Site comercial, citado como exemplo de aplicação, sem recomendação ou vínculo. O conteúdo é de responsabilidade da empresa e pode conter erros ou estar desatualizado.",tema:"Aplicações e empresas",f:"Infoterras",l:"pt"},
+{t:"Visual MINTEQ",u:"https://vminteq.com/",d:"Programa gratuito de equilíbrio químico para calcular a especiação de metais, a solubilidade e a sorção em águas naturais, com menus simples e exportação de dados para o Excel. Foi construído sobre o MINTEQA2, da agência ambiental americana (USEPA), e é mantido desde 2000 por Jon Petter Gustafsson, da Universidade Sueca de Ciências Agrárias (SLU). Não trata transporte nem processos fora do equilíbrio, e foi otimizado para temperaturas de 0 a 40 °C. Roda no Windows e depende do .NET Framework.",tema:"Ferramentas",f:"Visual MINTEQ",l:"en"},
+{t:"PHREEQC versão 3 (USGS)",u:"https://www.usgs.gov/software/phreeqc-version-3/",d:"Programa em C++ para cálculos geoquímicos de soluções aquosas, com vários modelos aquosos, incluindo dois de associação iônica. A versão 3 traz cálculos de alta pressão, modelos de coeficiente de atividade Pitzer e SIT, complexação de superfície e capacidades isotópicas. A página, hospedada no site do Serviço Geológico dos Estados Unidos (USGS), oferece o download e cita o PhreeqcRM, módulo de reações para simuladores de transporte reativo. A página não informa os termos de licença.",tema:"Ferramentas",f:"USGS",l:"en"},
+{t:"Compraco: formação retardada de etringita (causas, efeitos e prevenção)",u:"https://compraco.com.br/ar/blogs/construcao-civil/formacao-retardada-de-etringita-causas-efeitos-e-prevencao",d:"Artigo do blog de uma empresa sobre a formação retardada de etringita (DEF), reação que ocorre no concreto endurecido, geralmente muito depois da cura, e pode causar fissuras, expansão e perda de resistência. Cita como fatores de risco as altas temperaturas na cura, o teor elevado de álcalis e as fontes de sulfato. Atenção: as equações químicas apresentadas parecem incorretas e não devem ser usadas como referência técnica; para projetos reais, confira os parâmetros em normas técnicas. Site comercial, citado como exemplo de aplicação, sem recomendação ou vínculo. O conteúdo é de responsabilidade da empresa e pode conter erros ou estar desatualizado.",tema:"Aplicações e empresas",f:"Compraco",l:"pt"},
+{t:"Pedreira Anhanguera",u:"https://www.pedreiraanhanguera.com.br/",d:"Site de uma empresa de mineração que produz e comercializa brita, usada na construção civil em edificações, vigas, pontes e lajes e em usinas de concreto. Site comercial, citado como exemplo de aplicação, sem recomendação ou vínculo. O conteúdo é de responsabilidade da empresa e pode conter erros ou estar desatualizado.",tema:"Aplicações e empresas",f:"Pedreira Anhanguera",l:"pt"},
+{t:"Ophicina Orgânica: pó de rocha",u:"https://www.ophicinaorganica.com.br/po-rocha",d:"Página de uma empresa sobre pó de rocha, adubo de origem natural obtido pela moagem de rochas ricas em minerais, que libera nutrientes ao solo aos poucos e é usado na agricultura orgânica. A empresa também vende outros fertilizantes. Site comercial, citado como exemplo de aplicação, sem recomendação ou vínculo. O conteúdo é de responsabilidade da empresa e pode conter erros ou estar desatualizado.",tema:"Aplicações e empresas",f:"Ophicina Orgânica",l:"pt"},
+{t:"Biochar Pelletisation",u:"https://www.youtube.com/watch?v=_sHaWXlopMw",d:"Vídeo sobre a peletização de biochar.",tema:"Biocarvão",f:"YouTube",l:"en"},
+{t:"Prof. Reddy: autorizações para a produção de biochar (Short)",u:"https://www.youtube.com/shorts/tkZMpX67Wgw",d:"Vídeo curto do Prof. Reddy sobre a importância das autorizações do conselho de controle de poluição e do departamento florestal para a produção de biochar.",tema:"Biocarvão",f:"YouTube",l:"en"},
+{t:"Y Combinator: This Startup Is Trying To Delete 29% Of All CO2 Emissions",u:"https://www.ycombinator.com/library/Mz-this-startup-is-trying-to-delete-29-of-all-co2-emissions",d:"Vídeo da biblioteca da Y Combinator sobre a Remora, startup liderada por Paul Gross. A empresa desenvolve dispositivos móveis de captura de carbono para caminhões comerciais e trens, que capturam o CO2 dos veículos em movimento. O gás é vendido, na forma liquefeita, a clientes que o transformam em novos produtos.",tema:"Captura de carbono",f:"Y Combinator",l:"en"},
+{t:"Sai Bhaskar Reddy Nakka (site pessoal)",u:"https://www.saibhaskar.com/",d:"Site pessoal de Sai Bhaskar Reddy Nakka, que reúne seu trabalho em meio ambiente, clima e desenvolvimento: livros, apresentações, podcasts, canais no YouTube, cursos e blog. O site o apresenta como pioneiro do biochar na Índia e traz suas iniciativas educacionais, como a Biochar Academy, a Biochar Education e o Biochar Channel.",tema:"Biocarvão",f:"saibhaskar.com",l:"en"},
+{t:"GEF Biogás Brasil: página inicial da comunidade (6895)",u:"https://repositorio.mcti.gov.br/handle/mctic/6895",d:"Página inicial da comunidade GEF Biogás Brasil no Repositório Digital do Ministério da Ciência, Tecnologia e Inovação (MCTI), que reúne os documentos do projeto.",tema:"Biogás",f:"MCTI",l:"pt"},
+{t:"GEF Biogás Brasil: coleções da comunidade (6896)",u:"https://repositorio.mcti.gov.br/handle/mctic/6896",d:"Página do Repositório Digital do Ministério da Ciência, Tecnologia e Inovação (MCTI) que lista as coleções da comunidade GEF Biogás Brasil: estudos de potencial e desenvolvimento do biogás, ferramentas e recursos adicionais, guias e manuais técnicos, notas técnicas sobre operações específicas, relatórios econômicos e de financiamento, e segurança e operação de plantas de biogás.",tema:"Biogás",f:"MCTI",l:"pt"},
+{t:"GEF Biogás Brasil: guias e manuais técnicos (6897)",u:"https://repositorio.mcti.gov.br/handle/mctic/6897/browse?type=dateissued&submit_browse=Data+do+documento",d:"Coleção com 24 documentos da UNIDO, publicados entre 2019 e 2025 pelo projeto GEF Biogás Brasil no Repositório Digital do Ministério da Ciência, Tecnologia e Inovação (MCTI), listados em ordem cronológica. Os títulos cobrem panorama de tecnologias e compilação de informações para projetos de biogás e biometano, geração de energia elétrica e microrredes, marco legal e regulação (Paraná, Distrito Federal e ANEEL), percepções de mercado, digestato como biofertilizante, dessulfurização, equipamentos e segurança de plantas, metodologias de integração na agroindústria, sistema de MRV de emissões, guia de empresas e tecnologias, e o Cenário Foresight. Resumo feito a partir da lista de títulos; os documentos não foram abertos.",tema:"Biogás",f:"MCTI",l:"pt"},
+{t:"GEF Biogás Brasil: Unidades de Demonstração",u:"https://www.gefbiogas.org.br/uds.html",d:"Página do projeto GEF Biogás Brasil que explica as Unidades de Demonstração, plantas de biogás com propósito demonstrativo, alta replicabilidade e inovação. Centra-se no edital de 2021 para o Sul do Brasil. Atenção: a página não é mais atualizada, o projeto terminou em dezembro de 2025, e ela é inconsistente quanto ao número de plantas aprovadas (sete em um trecho, nove em outro).",tema:"Biogás",f:"GEF Biogás Brasil",l:"pt"},
+{t:"Manual para criadores de suínos: suinocultura e biogás, benefícios e desafios",u:"https://cibiogas.org/blog/manualpara-criadores-de-suinos-suinocultura-e-biogas-beneficios-e-desafios/",d:"Manual do CIBiogás sobre como aproveitar dejetos da suinocultura para gerar biogás. Dejeto de animal pode virar energia e fertilizante, e o manual explica as vantagens e as dificuldades.",tema:"Biogás",f:"CIBiogás",l:"pt"},
+{t:"GEF Biogás Brasil: Pacote Multiplicador do curso de digestão anaeróbia (6905)",u:"https://repositorio.mcti.gov.br/handle/mctic/6905/simple-search?query=&filter_field_1=subject&filter_type_1=equals&filter_value_1=Biog%C3%A1s&sort_by=score&order=desc&rpp=10&etal=0&start=30",d:"Resultado de busca no Repositório Digital do MCTI pelo assunto Biogás. A página traz o Pacote Multiplicador, publicado pela UNIDO em agosto de 2020: segmentos do material do curso \"Fundamentos da digestão anaeróbia de substratos agroindustriais\", do projeto GEF Biogás Brasil, para quem quer replicar o workshop. Os segmentos incluem plano estratégico, instruções gerais, dinâmica de aprendizagem, checklist de execução, critérios para definição de parceiros, pesquisas de expectativa e de satisfação e modelos de certificado de participante e de palestrante.",tema:"Biogás",f:"MCTI",l:"pt"},
+{t:"Mundi (IFSul): cursos online gratuitos",u:"https://mundi.ifsul.edu.br/portal/acesso.php",d:"Portal do Instituto Federal Sul-rio-grandense que reúne informações sobre cursos online gratuitos, com carga horária e certificados. É preciso se cadastrar para ter acesso completo.",tema:"Cursos online",f:"IFSul",l:"pt"},
+{t:"Biochar inoculado com micróbios e nitrogênio atenua o estresse salino em arroz",u:"https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2026.1751156/full",d:"Artigo de Abbas, Liu, Khan, Sultan, Shah, Rasul, Tahir, Nafees-Ur-Rehman e Nie, publicado na Frontiers in Plant Science (2026, volume 17). Os autores usaram biochar de palha de arroz, puro ou inoculado com uma bactéria (Mycobacterium sp.) ou com um fungo (Penicillium sp.), em arroz sob salinidade. O melhor tratamento, biochar com bactéria e 120 kg/ha de nitrogênio, reduziu o sódio nas folhas em cerca de 60% a 64% em relação ao biochar simples e melhorou o crescimento. Foi um experimento em vasos, com um único solo e um ciclo de cultivo, o que limita a generalização para lavouras. O resumo cita casca de arroz e os métodos falam em palha, uma inconsistência do próprio artigo.",tema:"Artigos",f:"Frontiers in Plant Science",l:"en"},
+{t:"Development of Boron-Doped Mesoporous Carbon Materials for Use in CO2 Capture and Electrochemical Generation of H2O2",u:"https://pubs.acs.org/acsodf/article/6/12/8438/490900/Development-of-Boron-Doped-Mesoporous-Carbon",d:"Artigo de Jinhao Li, Chao Shi, Agula Bao e Jingchun Jia, publicado na ACS Omega (2021, volume 6, páginas 8438–8446). Os autores prepararam, por síntese hidrotérmica, uma série de materiais de carbono mesoporoso dopado com boro, que mostraram bom desempenho eletrocatalítico e capacidade de adsorção de CO2, com potencial para problemas ambientais.",tema:"Artigos",f:"ACS Omega",l:"en"},
+{t:"Feasta: obituário do Dr. Peter Read (2009)",u:"https://www.feasta.org/2009/12/08/obituary-dr-peter-read/",d:"Obituário publicado pela Feasta em 8 de dezembro de 2009. Peter Read, da Massey University (Nova Zelândia), defendia o uso da bioenergia para mitigar as mudanças climáticas e propôs que a gestão da fotossíntese em escala global e as emissões negativas (bioenergia com captura e armazenamento de carbono) fossem usadas para ir além de limitar as emissões de combustíveis fósseis. O texto menciona um cenário de emissões negativas baseado em biochar no processo do quinto relatório do IPCC, alinhado às ideias dele. Não diz que Read trabalhou diretamente com biochar.",tema:"Biocarvão",f:"Feasta",l:"en"},
+{t:"Biochar Today: biochar dopado com N e S e adsorção de antibióticos",u:"https://biochartoday.com/news/n-s-co-doped-biochar-1480-10-mg-g-and-dft-modeling-drive-17-5x-improvement-in-antibiotic-adsorption-capacity/",d:"Notícia do Biochar Today (11 de outubro de 2025) sobre biochar de resíduos agrícolas e lodo, modificado quimicamente para remover antibióticos de águas residuais. O biochar dopado com nitrogênio e enxofre chegou a 1480,10 mg/g de capacidade de adsorção de tetraciclina, cerca de 17,5 vezes acima dos biochars tradicionais. Simulações de DFT indicam adsorção principalmente por quimissorção. Os valores vêm de uma revisão publicada na Materials Advances (2025), de Nguyen, Luu, Chang-Chien e Le, e não de um experimento único.",tema:"Biocarvão",f:"Biochar Today",l:"en"},
+{t:"Feasta: Beyond GDP, novas abordagens para medir o bem-estar",u:"https://www.feasta.org/beyond-gdp-new-approaches-to-measuring-well-being/",d:"Página da Feasta, organização irlandesa, sobre o projeto de desenvolver um indicador composto de bem-estar econômico para a Irlanda, inspirado no Índice de Bem-Estar Econômico Sustentável (ISEW). O texto destaca as limitações do PIB como medida de bem-estar e a busca por indicadores alternativos, e relata atividades como webinars sobre Beyond GDP e a participação na Wellbeing Economy Alliance.",tema:"Indicadores de qualidade de vida",f:"Feasta",l:"en"},
+{t:"Innovative Biochar Technology Offers Breakthrough in Soil Remediation and Crop Protection",u:"https://bioengineer.org/innovative-biochar-technology-offers-breakthrough-in-soil-remediation-and-crop-protection/",d:"Notícia do Bioengineer.org (1º de outubro de 2025) sobre um biochar de galhos de macieira modificado com fósforo, que imobiliza cádmio e chumbo no solo. Em estufa, a fração biodisponível dos dois metais caiu mais de 28%, e o acúmulo nos grãos de milho diminuiu 36% para o cádmio e 62% para o chumbo. Os autores ressaltam que são necessários testes de campo. Estudo original: Wang et al., Biochar 7, 93 (2025).",tema:"Biocarvão",f:"Bioengineer.org",l:"en"},
+{t:"Biochar for Environmental Management: Science and Technology",u:"https://www.css.cornell.edu/faculty/lehmann/research/biochar/biocharbook.html",d:"Página do livro editado por Johannes Lehmann (Cornell University) e Stephen Joseph (University of New South Wales), publicado pela Earthscan em 2009. Reúne autores de ciências básicas, economia, marketing e política para resumir o conhecimento sobre biochar no manejo ambiental. É resultado de um esforço da International Biochar Initiative.",tema:"Biocarvão",f:"Cornell University",l:"en"},
+{t:"GRAIN: Real problems, false solutions (2009)",u:"https://grain.org/es/article/774-real-problems-false-solutions",d:"Texto crítico de 2009, de Grupo de Reflexión Rural, Biofuelwatch, EcoNexus e NOAH (FoE Dinamarca), em versão resumida pela GRAIN, sobre três práticas apresentadas como soluções climáticas: plantio direto, biochar e pecuária intensiva com menor emissão de metano. Sobre o biochar, os autores afirmam que não há prova inequívoca de que funcione e apontam riscos, como perda de carbono e expansão de monoculturas de árvores. É um ponto de vista crítico, útil para contrastar com os textos favoráveis.",tema:"Biocarvão",f:"GRAIN"},
+{t:"Green Chemistry Series (Royal Society of Chemistry)",u:"https://books.rsc.org/collection/83/Green-Chemistry-Series",d:"Série de livros da Royal Society of Chemistry sobre química verde, com James H. Clark (University of York) como editor-chefe. Os títulos tratam de biomassa e biorrefinarias, biocombustíveis, materiais de base biológica, alternativas mais seguras (como substitutos de PFAS), química analítica verde e ecocatálise. A página mostra 20 títulos de 2023 a 2026, e algumas funções são exclusivas para assinantes.",tema:"Química verde",f:"Royal Society of Chemistry",l:"en"},
+{t:"Chemical Recycling (West Virginia University)",u:"https://scitechpolicy.wvu.edu/science-and-technology-notes-articles/2024/10/28/chemical-recycling",d:"Nota de política científica do Bridge Initiative da West Virginia University, escrita por Ryan Nesselrodt (2024), sobre reciclagem química, que usa calor e reações químicas para transformar resíduos plásticos em combustíveis e insumos para novos plásticos. Discute os limites técnicos e econômicos, a oposição de moradores por causa de poluição e opções de política para o estado.",tema:"Química verde",f:"West Virginia University",l:"en"},
+{t:"IAC: Laboratório de Análise Química de Fertilizantes e Resíduos",u:"https://www.iac.sp.gov.br/produtoseservicos/analisedosolo/analisefertilizante.php",d:"Serviço do Instituto Agronômico de Campinas (IAC) que faz análises químicas de calcário, compostos orgânicos, derivados de cana, resíduos, fertilizantes e, para teores totais de metais, solos. A página traz a lista de ensaios, com os métodos usados. As amostras só devem ser enviadas depois de contato prévio com o laboratório.",tema:"Solo",f:"IAC",l:"pt"},
+{t:"Embrapa (Ageitec): Coco",u:"https://www.embrapa.br/en/web/agencia-de-informacao-tecnologica/cultivos/coco",d:"Página sobre a cultura do coco na Agência de Informação Tecnológica da Embrapa.",tema:"Coco",f:"Embrapa (Ageitec)",l:"pt"},
+{t:"Embrapa: Sistema de produção da cultura do coqueiro",u:"https://www.embrapa.br/en/busca-de-solucoes-tecnologicas/-/produto-servico/15/sistema-de-producao-da-cultura-do-coqueiro",d:"Sistema de produção da Embrapa Tabuleiros Costeiros (2002) com recomendações práticas para a cadeia do coco: produção (clima e solo, cultivares, manejo, irrigação, pragas e doenças) e pós-colheita, com foco no aproveitamento de casca, fibra e pó de coco.",tema:"Coco",f:"Embrapa",l:"pt"},
+{t:"Embrapa: Produção integrada de coco, normas técnicas e documentos de acompanhamento",u:"https://www.embrapa.br/en/busca-de-solucoes-tecnologicas/-/produto-servico/2878/producao-integrada-de-coco-normas-tecnicas-especificas-e-documentos-de-acompanhamento",d:"Normas técnicas (2004) para o cultivo do coqueiro, ligadas à política pública de certificação e rastreabilidade na produção integrada de frutas. A adesão é voluntária e quem cumpre as normas recebe selo de conformidade.",tema:"Coco",f:"Embrapa",l:"pt"},
+{t:"Embrapa (Ageitec): Pó da casca do coco",u:"https://www.embrapa.br/en/web/agencia-de-informacao-tecnologica/cultivos/coco/pos-producao/coprodutos/casca-fibras-e-po-/po-da-casca-do-coco",d:"Página sobre o pó da casca do coco, na seção de coprodutos da pós-produção do coco.",tema:"Coco",f:"Embrapa (Ageitec)",l:"pt"},
+{t:"Embrapa: Manual de análises químicas de solos, plantas e fertilizantes",u:"https://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/330496",d:"Livro técnico da Embrapa, 2ª edição revisada e ampliada (2009), com 627 páginas. Cobre amostragem para estudos de fertilidade e contaminação, análise de tecido vegetal, métodos de fertilidade do solo, materiais minerais, organominerais e corretivos, análise de metais por ICP-MS e controle de qualidade em laboratório.",tema:"Solo",f:"Embrapa",l:"pt"},
+{t:"Biochar Today: María Pimenta da Costa Ocampo, uma década de descobertas",u:"https://biochartoday.com/blog/a-decade-of-discovery-a-conversation-with-biochar-innovator-maria-pimenta-da-costa-ocampo/",d:"Entrevista de 13 de agosto de 2025 com a engenheira ambiental María Pimenta da Costa Ocampo, pesquisadora da Aston University, com doutorado pela Cranfield sobre pirochar e hidrochar de lodo de esgoto. Fala de análise de ciclo de vida, de aplicações do biochar além do solo e de compósitos como termoplásticos.",tema:"Biocarvão",f:"Biochar Today",l:"en"},
+{t:"Biochar Today: Dr. Qazi Shoaib Ali, biochar para solos sustentáveis",u:"https://biochartoday.com/blog/the-future-voice-of-soil-health-an-interview-with-biochar-researcher-dr-qazi-shoaib-ali-on-biochar-based-sustainable-soil-remediation/",d:"Entrevista de 29 de outubro de 2025 com o pesquisador Qazi Shoaib Ali sobre biochar na remediação de solos. Segundo ele, 2% de biochar com 3% de esterco ou composto de cogumelos deu os melhores resultados em tomates cultivados em solo com metais pesados. Ele alerta que o biochar não é solução universal e recomenda começar com um pequeno teste de campo.",tema:"Biocarvão",f:"Biochar Today",l:"en"},
+{t:"Loja de e-books da FEALQ",u:"https://loja.fealq.org.br/e-books/",d:"Loja da Fundação de Estudos Agrários Luiz de Queiroz (Fealq), de Piracicaba (SP), com livros e e-books de ciências agrárias: agronomia, entomologia, estatística, meio ambiente, agricultura familiar e livros infantis. Cerca de 14 títulos têm download gratuito, como Pronaf 30 Anos, História da Agricultura e Biomas Brasileiros.",tema:"Livros e e-books",f:"Fealq",l:"pt"},
+{t:"WikiSDA: Manuais SDA",u:"https://wikisda.agricultura.gov.br/pt-br/home",d:"Site de manuais ligado à Secretaria de Defesa Agropecuária, do Ministério da Agricultura.",tema:"Agropecuária",f:"Ministério da Agricultura",l:"pt"},
+{t:"Biochar – an overview",u:"https://www.sciencedirect.com/topics/engineering/biochar",d:"Verbete do ScienceDirect Topics que reúne trechos de pesquisas sobre biocarvão. O biocarvão é um carvão feito de resíduos que pode melhorar o solo e reter carbono, e o verbete dá uma visão geral antes de ler artigos técnicos.",tema:"Biocarvão",f:"ScienceDirect",l:"en"},
+{t:"SoilGrids250m 2.0",u:"https://soilgrids.org/",d:"Mapas globais de propriedades do solo, com resolução de 250 metros. Permite explorar como o solo varia pelo planeta e pela sua região, com dados abertos.",tema:"Solo",f:"ISRIC",l:"en"},
+{t:"Carbon Standards: European Biochar Certificate (EBC)",u:"https://www.carbon-standards.com/en/standards/european-biochar-certificate-ebc/",d:"Página que apresenta o EBC, padrão de certificação para a produção, o processamento e o uso de biochar, criado em 2012. Trata da origem da matéria-prima, dos limites de emissões e dos critérios de qualidade por classe de uso. Explica também o processo de certificação, com pré-auditoria técnica, análise de cada lote em laboratórios credenciados e inspeção anual, e reúne documentos para download.",tema:"Biocarvão",f:"Carbon Standards",l:"en"},
+{t:"European Biochar Certificate (EBC) e World Biochar Certificate (WBC): diretrizes e documentos",u:"https://www.european-biochar.org/en/ct/2-EBC-and-WBC-guidelines-documents",d:"Página com os links para as diretrizes de certificação de biochar (EBC e WBC) e para os padrões Global Biochar C-Sink e Global Artisan C-Sink. O EBC é um padrão voluntário publicado pelo Ithaka Institut e garantido pela Carbon Standards International. Os documentos ficam em outro site.",tema:"Biocarvão",f:"European Biochar",l:"en"},
+{t:"Permachar: Activated Biochar System (ABS)",u:"https://www.permachar.net/activated-biochar-system-abs/",d:"Conceito proposto de sistema de ativação de biochar por vapor, que seria construído sobre o fogão TLUD Navigator Stove. Atenção: o autor informa que o sistema ainda não foi prototipado e avisa que há risco no uso por conta própria, porque o equipamento esquenta muito.",tema:"Biocarvão",f:"permachar.net",l:"en"},
+{t:"Nelson-Obert Compressibility Charts",u:"https://energy.sdsu.edu/testhome/tablesModule/tablesRG/zNO.html",d:"Página com gráficos de compressibilidade de Nelson-Obert, em imagens e sem texto explicativo.",tema:"Físico-Química",f:"SDSU",l:"en"},
+{t:"glTF Viewer",u:"https://gltf-viewer.donmccurdy.com/",d:"Ferramenta de arrastar e soltar para pré-visualizar modelos 3D no formato glTF 2.0, de Don McCurdy.",tema:"Ferramentas",f:"Don McCurdy",l:"en"},
+{t:"SIDRA/IBGE",u:"https://sidra.ibge.gov.br/home/ipp/brasil",d:"Página de dados do SIDRA, o Sistema IBGE de Recuperação Automática, que reúne estatísticas do IBGE.",tema:"Dados e estatísticas",f:"IBGE",l:"pt"},
+{t:"Roberto Rosa: Geologia (vídeos)",u:"https://www.youtube.com/playlist?list=PLwc-NifisWWaoOwkPZ5Ii8bM_5CVaIpKr",d:"Playlist com 6 vídeos de geologia.",tema:"Geologia",f:"Roberto Rosa (YouTube)",l:"pt"},
+{t:"Roberto Rosa: Geo Petróleo",u:"https://www.youtube.com/playlist?list=PLwc-NifisWWZznWVY0SZNbYG6a-Js_aIU",d:"Playlist com 51 vídeos sobre geologia do petróleo.",tema:"Geologia",f:"Roberto Rosa (YouTube)",l:"pt"},
+{t:"Roberto Rosa: Perfilagem",u:"https://www.youtube.com/playlist?list=PLwc-NifisWWaQafdzkDU65qFsaiVLja9E",d:"Playlist com 33 vídeos sobre perfilagem.",tema:"Geologia",f:"Roberto Rosa (YouTube)",l:"pt"},
+{t:"Roberto Rosa: Idiomas",u:"https://www.youtube.com/playlist?list=PLwc-NifisWWZGejcMTxtdlVOMn-hYX1Cn",d:"Playlist com 94 vídeos para o estudo de idiomas.",tema:"Idiomas",f:"Roberto Rosa (YouTube)",l:"pt"},
+{t:"Well Kick vs. Blowout: Understanding the Difference in Oil and Gas Drilling",u:"https://www.youtube.com/shorts/OA1-oUll9ws",d:"Vídeo curto, em inglês, sobre a diferença entre kick e blowout na perfuração de poços de petróleo e gás.",tema:"Geologia",f:"YouTube",l:"en"},
+{t:"Editor online de equações LaTeX (Lagrida)",u:"https://latexeditor.lagrida.com/",d:"Editor online e gratuito de equações LaTeX. Permite exportar a fórmula em PNG, PDF e MathML e traz atalhos para funções, matrizes, símbolos de física e equações químicas (mhchem). Não precisa de cadastro para o uso básico.",tema:"Ferramentas",f:"Lagrida",l:"en"},
+{t:"CNPq: Política de Integridade na Atividade Científica (Portaria nº 2.664/2026)",u:"https://www.gov.br/cnpq/pt-br/assuntos/noticias/cnpq-em-acao/cnpq-publica-portaria-que-institui-politica-de-integridade-na-atividade-cientifica",d:"Notícia do CNPq sobre a portaria de 6 de março de 2026 que institui a política de integridade para as atividades científicas apoiadas pelo Conselho. Traz o Código de Conduta, os deveres de bolsistas e avaliadores, as regras para o uso de inteligência artificial generativa (que deve ser declarada) e as sanções para má conduta.",tema:"Pesquisa e ética",f:"CNPq",l:"pt"},
+{t:"A História do Cálculo",u:"https://www.youtube.com/watch?v=6HI47rcOiAE",d:"Vídeo sobre a história do cálculo, do canal Solução Matemática, para acompanhar os cursos de Cálculo desta lista.",tema:"Matemática e Cálculo",f:"Solução Matemática (YouTube)",l:"pt"},
+{t:"Univesp: Cálculo I",u:"https://www.youtube.com/playlist?list=PL2D9B691A704C6F7B",d:"Playlist com 55 vídeos do curso de Cálculo I.",tema:"Matemática e Cálculo",f:"UNIVESP (YouTube)",l:"pt"},
+{t:"Univesp: Cálculo II",u:"https://www.youtube.com/playlist?list=PLxI8Can9yAHeZfF4HwiVmv4D6n3acKLER",d:"Playlist com 70 vídeos do curso de Cálculo II.",tema:"Matemática e Cálculo",f:"UNIVESP (YouTube)",l:"pt"},
+{t:"Univesp: Cálculo III",u:"https://www.youtube.com/playlist?list=PLFBA21F349930F92F",d:"Playlist com 58 vídeos do curso de Cálculo III.",tema:"Matemática e Cálculo",f:"UNIVESP (YouTube)",l:"pt"},
+{t:"Univesp: Matemática, 1º bimestre (2016), Engenharia",u:"https://www.youtube.com/playlist?list=PLxI8Can9yAHfkC-n82rUOWb-A6LYi7U4a",d:"Aulas de matemática do curso de Engenharia da UNIVESP, com o Prof. Cláudio Possani. Playlist com 28 vídeos.",tema:"Matemática e Cálculo",f:"UNIVESP (YouTube)",l:"pt"},
+{t:"Matemática Universitária (Prof. Renan)",u:"https://www.youtube.com/c/Matem%C3%A1ticaUniversit%C3%A1riaProfRenan/playlists",d:"Canal com playlists de matemática universitária do Prof. Renan.",tema:"Matemática e Cálculo",f:"YouTube",l:"pt"},
+{t:"Prof. Grings: O Matemático",u:"https://omatematico.com/",d:"Site do Prof. Grings com conteúdo de matemática.",tema:"Matemática e Cálculo",f:"omatematico.com",l:"pt"},
+{t:"Prof. Possani (canal no YouTube)",u:"https://www.youtube.com/channel/UC4u4Dx3pMKJeamnYaavfLUQ/playlists",d:"Canal do Prof. Possani, com playlists de matemática.",tema:"Matemática e Cálculo",f:"YouTube",l:"pt"},
+{t:"Solução Matemática",u:"https://www.youtube.com/user/solucaomatematica/playlists",d:"Canal com playlists de matemática.",tema:"Matemática e Cálculo",f:"YouTube",l:"pt"},
+{t:"The Mechanical Universe",u:"https://www.youtube.com/playlist?list=PL8_xPU5epJddRABXqJ5h5G0dk-XGtA5cZ",d:"Aclamada série televisiva de 1985 produzida pelo Caltech e pela Intelcom, Inc., com 52 episódios de 30 minutos sobre tópicos básicos do curso universitário introdutório de física.\n\nCada episódio conta com a participação do Professor David Goodstein (Caltech) e apresenta aspectos filosóficos e históricos, além de animações computacionais criadas pelo Dr. James F. Blinn, que atuam como ferramenta primária de instrução.",tema:"Física",f:"Caltech (YouTube)",l:"en"},
+{t:"Physics Videos by Eugene Khutoryansky",u:"https://www.youtube.com/user/EugeneKhutoryansky/about",d:"Canal de física produzido por Eugene Khutoryansky (Senior Electrical Engineer), com ótimas animações computacionais sobre tópicos de física, matemática e engenharia. Os vídeos são narrados por Kira Vincent.",tema:"Física",f:"YouTube",l:"en"},
+{t:"Lectures by Walter Lewin",u:"https://www.youtube.com/channel/UCiEHVhv0SBMpP75JbzJShqw/about",d:"Canal com vários cursos completos de física, como Mecânica Clássica, Eletricidade e Magnetismo e Ondas, com o excelente Professor Walter Lewin, já aposentado, do MIT.",tema:"Física",f:"MIT (YouTube)",l:"en"},
+{t:"UFF: Eletromagnetismo",u:"https://www.youtube.com/channel/UCk8Xq2_YwSmCUg8hQCCef1g/featured",d:"Canal do excelente Professor Kaled Dechoum, da UFF, com aulas de eletromagnetismo.",tema:"Física",f:"UFF (YouTube)",l:"pt"},
+{t:"UFF: Física moderna",u:"https://www.youtube.com/user/FisicaModernaUFF",d:"Canal do Professor Jorge Sá Martins, da UFF, com aulas de Física Moderna.",tema:"Física",f:"UFF (YouTube)",l:"pt"},
+{t:"UFF: Mecânica clássica",u:"https://www.youtube.com/channel/UCDCjVyYcYjnuNHNJImUGh9A",d:"Aulas da disciplina de Mecânica Clássica da graduação em Física da UFF, do Professor Jorge Sá Martins, com o livro de John Taylor como texto principal.",tema:"Física",f:"UFF (YouTube)",l:"pt"},
+{t:"UFF: Termodinâmica",u:"https://www.youtube.com/channel/UCsTouk9yeAbJc2X27OnMb-A",d:"Aulas da disciplina de Termodinâmica da graduação em Física da UFF, do Professor Jorge Sá Martins, com o livro Thermal Physics, de D. Schroeder, como texto principal.",tema:"Física",f:"UFF (YouTube)",l:"pt"},
+{t:"Aprendendo a aprender (livro, Amazon Brasil)",u:"https://www.amazon.com.br/Aprendendo-Aprender-Matem%C3%A1tica-Ci%C3%AAncias-Qualquer/dp/8586622451",d:"Página de venda do livro *Aprendendo a Aprender*, de Barbara Oakley, a mesma autora do curso listado abaixo. Foca em como aprender matemática e ciências. A página não foi aberta; a descrição se baseia no título do endereço. Site comercial, citado como exemplo, sem recomendação ou vínculo. O conteúdo é de responsabilidade da empresa e pode conter erros ou estar desatualizado.",tema:"Aprender a aprender",f:"Amazon Brasil",l:"pt"},
+{t:"Aprendendo a aprender: ferramentas mentais poderosas para dominar assuntos difíceis (curso)",u:"https://www.classcentral.com/course/aprender-4227",d:"Curso em português do Coursera, ministrado pela própria autora, Barbara Oakley, em parceria com Terrence Sejnowski. Apresenta técnicas de aprendizagem usadas por especialistas, como os dois modos de pensar do cérebro, a formação de blocos de memória, ilusões de aprendizagem, procrastinação, memória de longo prazo e dicas para provas. O link leva à página do curso no Class Central.",tema:"Aprender a aprender",f:"Coursera (via Class Central)",l:"pt"},
+{t:"A Mind for Numbers: How to Excel at Math and Science (Barbara Oakley, 2014)",u:"https://archive.org/details/isbn_9780399165245/mode/2up",d:"Edição original em inglês do livro de Barbara Oakley, professora de engenharia que, após ir mal em matemática e ciências no ensino médio, voltou à universidade para retreinar o cérebro. Usa neurociência e psicologia cognitiva para explicar como aprender matemática e ciências. Cópia digitalizada no Internet Archive, com acesso restrito.",tema:"Aprender a aprender",f:"Internet Archive",l:"en"},
+{t:"Curso Geral de Propriedade Intelectual (DL-101P-BR)",u:"https://www.gov.br/inpi/pt-br/servicos/a-academia/solucoes-de-ensino/distance-learning-em-parceria-com-a-ompi/DL-101P-BR",d:"Curso a distância, em português, oferecido pelo INPI em parceria com a OMPI (WIPO). Gratuito, com 75 horas, tutoria e certificado, sem pré-requisito. Dá uma visão geral dos mecanismos de proteção da propriedade intelectual, com foco na lei brasileira, em 14 módulos que vão de direitos autorais, marcas e patentes a contratos de tecnologia. As edições listadas na página são de 2025; confira as datas de inscrição vigentes.",tema:"Propriedade intelectual",f:"INPI / OMPI",l:"pt"},
+{t:"Centro de eLearning da OMPI (Academia da OMPI)",u:"https://welc.wipo.int/?lang=pt",d:"Plataforma de cursos sobre propriedade intelectual da Academia da OMPI, centro de formação e treinamento da organização para seus Estados membros, em especial países em desenvolvimento. Reúne catálogo de cursos, inscrições e ambiente virtual de aprendizagem; os cursos a distância estão disponíveis em dez idiomas. A página não informa quais cursos são gratuitos.",tema:"Propriedade intelectual",f:"OMPI (WIPO)",l:"pt"},
+{t:"CRQ-IV: canal no YouTube",u:"https://www.youtube.com/@CRQSP",d:"Canal do Conselho Regional de Química IV Região no YouTube, onde ficam as lives e os vídeos do conselho, vários deles listados nesta página. Indicado pelo autor desta página como canal de bom conteúdo. A página do canal não foi aberta.",tema:"Formação profissional",f:"CRQ-IV (YouTube)",l:"pt"},
+{t:"CRQ-IV: Inteligência artificial na produção de textos acadêmicos (VIII Fórum do Ensino Técnico)",u:"https://www.youtube.com/live/IKqGpsykU78",d:"Live do CRQ-IV, transmitida em 25/8/2025, com atividade prática sobre o uso de ferramentas de IA generativa, como ChatGPT, Gemini e Copilot, em relatórios de laboratório, resumos, artigos técnicos e TCCs, com atenção à clareza, à ética e à confiabilidade, incluindo o que exige revisão humana cuidadosa.",tema:"Pesquisa e ética",f:"CRQ-IV (YouTube)",l:"pt"},
+{t:"CRQ-IV: Liderança na química, como inspirar e gerir equipes técnicas com excelência",u:"https://www.youtube.com/live/Y05txFUawBk",d:"Live do Conselho Regional de Química IV Região (CRQ-IV), transmitida em 14/8/2025, sobre liderança de equipes técnicas da química em laboratórios, indústrias ou universidades: comunicação, gestão de conflitos e habilidades comportamentais. Parte do portal CONECTA, voltado ao mercado de trabalho.",tema:"Formação profissional",f:"CRQ-IV (YouTube)",l:"pt"},
+{t:"CRQ-IV: Limpeza de vidrarias para ensaios químicos",u:"https://www.youtube.com/watch?v=wCHe-yw28DY",d:"Vídeo do canal do Conselho Regional de Química IV Região (CRQ-IV) sobre a limpeza de vidrarias para ensaios químicos.",tema:"Formação profissional",f:"CRQ-IV (YouTube)",l:"pt"},
+{t:"CRQ-IV: Matriz energética e recuperação de resíduos",u:"https://www.youtube.com/live/sJde6coKiPo",d:"Live do CRQ-IV, transmitida em 7/8/2025, sobre as principais fontes de energia (hídrica, eólica, solar, biogás, petróleo e gás natural) com foco no papel da química, a recuperação energética de resíduos sólidos urbanos e os impactos ambientais da produção e do uso de energia.",tema:"Formação profissional",f:"CRQ-IV (YouTube)",l:"pt"},
+{t:"CRQ-IV: Plataforma de petróleo, operação e desafios da vida a bordo",u:"https://www.youtube.com/live/d5pJC952X58",d:"Live do CRQ-IV, transmitida em 29/9/2025, que corresponde ao 4º Seminário do Dia Mundial do Petróleo do CRQ-SP. Trata das jazidas marítimas brasileiras, dos processos de perfuração, extração, armazenamento e transporte em alto-mar, da segurança, do meio ambiente, da rotina a bordo e das oportunidades para profissionais da química.",tema:"Energia",f:"CRQ-IV (YouTube)",l:"pt"},
+{t:"Canal Ningyue Machinery (princípios mecânicos)",u:"https://www.youtube.com/@xxvv-b7s",d:"Canal em inglês que se apresenta como espaço para aprender e trocar conhecimentos sobre princípios mecânicos e projeto mecânico. Indicado pelo autor desta página como ótimo canal sobre projetos e princípios mecânicos.",tema:"Engenharia mecânica",f:"Ningyue Machinery (YouTube)",l:"en"},
+{t:"ANP: canal no YouTube",u:"https://www.youtube.com/@ANPgovbr",d:"Canal da Agência Nacional do Petróleo, Gás Natural e Biocombustíveis no YouTube, onde ficam gravações de eventos da agência, como o Encontro Nacional do PRH-ANP. A página do canal não foi aberta.",tema:"Energia",f:"ANP (YouTube)",l:"pt"},
+{t:"ANP: 3º Fórum de Tecnologia, Inovação e Programas (TIP ANP), 2º dia, parte 1",u:"https://www.youtube.com/watch?v=w3iWMzuNhtI",d:"Gravação da primeira parte do segundo dia do 3º Fórum de Tecnologia, Inovação e Programas da ANP.",tema:"Energia",f:"ANP (YouTube)",l:"pt"},
+{t:"ANP: 3º Fórum de Tecnologia, Inovação e Programas (TIP ANP), 2º dia, parte 2",u:"https://www.youtube.com/watch?v=O0iAMTOdGYg",d:"Gravação da segunda parte do segundo dia do 3º Fórum de Tecnologia, Inovação e Programas da ANP.",tema:"Energia",f:"ANP (YouTube)",l:"pt"},
+{t:"Materials Selection (Advanced Metallic System CDT)",u:"https://www.youtube.com/watch?v=g1BpNasM-os",d:"Introduz os fundamentos da seleção de materiais no design de produtos, usando um automóvel como exemplo. Mostra como cada componente exige combinações específicas de propriedades: vidro laminado no para-brisa (segurança), borracha com cintas de aço nos pneus (aderência e resistência), plásticos no painel (estética e facilidade de moldagem) e a escolha entre aço, alumínio, fibra de carbono ou ligas de titânio na carroceria e na suspensão, equilibrando custo, peso e desempenho.",tema:"Ciência dos materiais",f:"Advanced Metallic System CDT (YouTube)",l:"en"},
+{t:"How To Select The Right Material For Your Product Design? (Adhesive and Die Cutting University)",u:"https://www.youtube.com/watch?v=qkXfV02wFtU",d:"Seis dicas práticas para escolher materiais na fabricação e conversão industrial: definir a função principal da peça (isolamento, vedação, absorção de choque), prever condições ambientais (temperatura e umidade), estabelecer tolerâncias funcionais sem encarecer o projeto, envolver fornecedores desde o início, considerar o formato do material (rolos ou folhas para corte rotativo) e manter flexibilidade para testar protótipos.",tema:"Ciência dos materiais",f:"Adhesive and Die Cutting University (YouTube)",l:"en"},
+{t:"How to select materials using Ashby plots and performance indexes (Billy Wu)",u:"https://www.youtube.com/watch?v=9RQkvcsRzbo",d:"Mostra como aplicar gráficos de Ashby e índices de desempenho para escolher o material de um quadro de bicicleta leve, rígido e acessível. Deduz o índice de rigidez específica, filtra famílias de materiais no gráfico logarítmico de módulo de Young por densidade e incorpora o custo normalizado. Mostra por que compósitos de fibra de carbono lideram em desempenho puro, enquanto madeira, bambu e ligas de alumínio se destacam na relação custo-benefício, com destaque também para a manufaturabilidade.",tema:"Ciência dos materiais",f:"Billy Wu (YouTube)",l:"en"},
+{t:"Materials Selection for Mechanical Design: Ashby Map for Stiffness-based and Strength-based Design (Engineering Materials-Tribology-Design)",u:"https://www.youtube.com/watch?v=iNVmoSDoufk",d:"Aula aprofundada sobre seleção de materiais para projetos mecânicos leves e eficientes, como asas de aviões, pontes e bicicletas. Deduz, passo a passo, os índices de desempenho para critérios de rigidez e de resistência mecânica usando o modelo de uma viga em balanço, e ensina a traçar linhas de inclinação nos mapas de Ashby para isolar os melhores candidatos.",tema:"Ciência dos materiais",f:"Engineering Materials-Tribology-Design (YouTube)",l:"en"},
+{t:"Engineers Academy: Material Selection, Level 4 Engineering",u:"https://www.youtube.com/playlist?list=PLN5hTakqSrfGRpKYASXHQbRG1rMlkA2kU",d:"Playlist: série de aulas estruturadas, de nível universitário, sobre princípios, metodologias e estudos de caso de seleção de materiais na engenharia.",tema:"Ciência dos materiais",f:"Engineers Academy (YouTube)",l:"en"},
+{t:"Ansys Learning: Basic Systematic Materials Selection",u:"https://www.youtube.com/playlist?list=PLtt6-ZgUFmMLRRoyyLNKlvGaXmCsp4xYS",d:"Playlist do canal Ansys Learning, dos cursos de inovação da Ansys, sobre a seleção sistemática de materiais em nível básico.",tema:"Ciência dos materiais",f:"Ansys Learning (YouTube)",l:"en"},
+{t:"Ansys Learning: Materials Selection Using Ashby Charts",u:"https://www.youtube.com/playlist?list=PLtt6-ZgUFmMJBplNWHCvxsosM6WZuv2pK",d:"Playlist do canal Ansys Learning sobre seleção de materiais com o uso de gráficos de Ashby.",tema:"Ciência dos materiais",f:"Ansys Learning (YouTube)",l:"en"},
+{t:"Canal Smart Engineering (mecanismos e SolidWorks)",u:"https://www.youtube.com/@smartengineering531",d:"Canal de engenharia mecânica com animações 3D de mecanismos, tutoriais de modelagem em SolidWorks, montagem e simulação de movimento, e conteúdos sobre engrenagens, acoplamentos, rolamentos, articulações, chapas metálicas e estruturas soldadas. Voltado a estudantes de engenharia mecânica, projetistas de CAD e entusiastas.",tema:"Engenharia mecânica",f:"Smart Engineering (YouTube)",l:"en"},
+{t:"2025, O Ano Quântico: Tecnologias Quânticas, Origens e Desafios (Prof. Luiz Davidovich)",u:"https://www.youtube.com/watch?v=EuPNbhdVXZg",d:"Webinar do Ciclo de Webinars do Ministério da Ciência, Tecnologia e Inovação (MCTI) em alusão ao Ano Internacional da Ciência e da Tecnologia Quântica, declarado pela ONU para 2025 no centenário da mecânica quântica. Apresentação do Prof. Dr. Luiz Davidovich, professor emérito da UFRJ e ex-presidente da Academia Brasileira de Ciências. O ciclo aborda informação, computação, sensoriamento e materiais quânticos, além de formação de pessoal, inovação e cooperação internacional.",tema:"Tecnologia quântica",f:"MCTI (YouTube)",l:"pt"},
+{t:"CRQ-IV: Sustentabilidade na formulação de tintas e revestimentos (live de 08/09/2025)",u:"https://www.youtube.com/live/Mk6-N3vCQBw",d:"Live sobre como a sustentabilidade impacta a formulação de tintas e revestimentos e o papel da Química nessa transformação, apresentada por dois especialistas, em 08/09/2025. Aborda matérias-primas verdes disponíveis, o equilíbrio entre produtividade, saúde ocupacional e meio ambiente, e exemplos práticos como hiperdispersantes, aditivos líquidos, anticorrosivos líquidos e pigmentos isentos de metais pesados. Voltada a profissionais da indústria química, formuladores, gestores ambientais, técnicos de laboratório e estudantes.",tema:"Química verde",f:"CRQ-IV (YouTube)",l:"pt"},
+{t:"China: a nova terra do agro? País vai transformar 90 milhões de hectares em terras agrícolas com foco em grãos (Click Petróleo e Gás)",u:"https://clickpetroleoegas.com.br/china-a-nova-terra-do-agro-pais-vai-transformar-90-milhoes-de-hectares-em-terras-agricolas-com-foco-em-producao-de-graos-afch/",d:"Notícia do Click Petróleo e Gás sobre a iniciativa da China de transformar 90 milhões de hectares em terras agrícolas, com foco na produção de grãos. Para o Brasil, a iniciativa representa um desafio estratégico: a redução da demanda chinesa por grãos, principalmente a soja, pode afetar a economia brasileira, o que reforça a necessidade de diversificar os mercados de exportação e investir em inovação para manter a relevância do país no agronegócio global.",tema:"Agropecuária",f:"Click Petróleo e Gás",l:"pt"},
+{t:"Metalofármacos no diagnóstico e no tratamento do câncer (live de 03/11/2025, Prof. Dr. Pedro Paulo Corbi)",u:"https://www.youtube.com/live/yyY5_lVMdEU",d:"Live sobre a relação entre a química inorgânica e a medicina no tratamento do câncer. Aborda conceitos básicos sobre o câncer, o papel histórico dos metais na medicina, o desenvolvimento de metalofármacos para diagnóstico e tratamento e as perspectivas dos sistemas bioconjugados. O instrutor é o Prof. Dr. Pedro Paulo Corbi, do Instituto de Química da UNICAMP e pesquisador principal do CancerThera, centro de pesquisas voltado a novos fármacos contra o câncer.",tema:"Química medicinal",f:"YouTube (live)",l:"pt"},
+{t:"Master Organic Chemistry",u:"https://www.masterorganicchemistry.com/",d:"Site de estudo de química orgânica, em inglês.",tema:"Química orgânica",f:"masterorganicchemistry.com",l:"en"},
+{t:"Química Orgánica (versão em português)",u:"https://www.quimicaorganica.org/pt",d:"Site de estudo de química orgânica, em versão em português.",tema:"Química orgânica",f:"quimicaorganica.org",l:"pt"},
+{t:"Deu Tilt (UOL): Marcelo Zuffo e a PocketFab, fábrica de chips da USP",u:"https://www.youtube.com/watch?v=7rarQ4tNkR0",d:"Episódio do podcast Deu Tilt (UOL), de 10/02/2026, com Marcelo Zuffo, professor da Escola Politécnica da USP e diretor do InovaUSP. Discute o paradoxo brasileiro de ser um dos maiores consumidores de chips do mundo e importar quase tudo, apesar de ter minerais críticos, silício, energia e água. Apresenta a PocketFab, desenvolvida na USP, como uma proposta de fábricas menores, replicáveis, abertas e sustentáveis, em vez de unidades centralizadas e caríssimas, ligada à ideia de soberania tecnológica. Aos 9min35, o episódio cita também um grupo do Hospital Universitário da USP que desenvolve uma mão biônica.",tema:"Semicondutores",f:"Deu Tilt, UOL (YouTube)",l:"pt"},
+{t:"Elevador espacial: o projeto japonês que promete chegar ao espaço (vídeo de 2023)",u:"https://youtu.be/JpNrtcbGpp0",d:"Vídeo de abril de 2023, em inglês, sobre o conceito de elevador espacial, que parece ficção científica, mas que uma empresa do Japão promete tornar realidade. A ideia seria reduzir o custo e a dificuldade de lançar foguetes, e o vídeo pergunta se um protótipo funcional é viável e quando poderia surgir. Como no caso de outros conceitos futuristas, exigiria avanços significativos de engenharia.",tema:"Engenharia e tecnologias do futuro",f:"YouTube",l:"en"},
+{t:"O Método Militar Para Nunca Mais Desperdiçar um Dia",u:"https://www.youtube.com/watch?v=8nNgxTNd7wc",d:"Vídeo que apresenta um sistema de gestão do tempo inspirado em métodos das Forças Especiais, com cinco ferramentas: definir a missão principal do dia, usar blocos de operação para entrar em foco profundo e evitar a multitarefa, aplicar a Técnica Pomodoro, fazer um planejamento semanal de 20 minutos e descarregar a mente no papel para reduzir a ansiedade. Voltado a quem enfrenta procrastinação e dificuldade de organização.",tema:"Aprender a aprender",f:"YouTube",l:"pt"},
+{t:"Desafio: uma corrente de moléculas de água chega ao Cinturão de Kuiper? (theplanets.org)",u:"https://theplanets.org/kuiper-belt/",d:"O Cinturão de Kuiper é uma vasta região em forma de disco no sistema solar exterior, além da órbita de Netuno, a cerca de 30 a 50 UA do Sol. Com base na leitura da página, resolva a questão a seguir.\n\nEm um copo de café há aproximadamente 18 mL de água. Se todas as moléculas de água presentes nesse volume fossem organizadas de forma retilínea, tocando-se uma na outra (como as contas de um colar), seria possível, com essa “corrente” de moléculas, fazer uma viagem de ida e volta entre a Terra e o Cinturão de Kuiper? Justifique sua resposta com cálculos.\n\nCaso o objetivo fosse atingir a Nuvem de Oort, qual seria a quantidade mínima necessária de água, em mL? (Leitura de apoio na página da Nuvem de Oort, indicada no item seguinte.)\n\nDica: o navegador pode traduzir a página do inglês para o português.",tema:"Astronomia",f:"theplanets.org",l:"en"},
+{t:"Nuvem de Oort (theplanets.org), leitura de apoio ao desafio",u:"https://theplanets.org/oort-cloud/",d:"Página de apoio para a última pergunta do desafio do Cinturão de Kuiper, com as distâncias da Nuvem de Oort ao Sol.\n\nDica: o navegador pode traduzir a página do inglês para o português.",tema:"Astronomia",f:"theplanets.org",l:"en"},
+{t:"Sergipe ganha nova usina termelétrica e se consolida como polo nacional energético (Governo de Sergipe)",u:"https://www.se.gov.br/agencia/noticias/governo/sergipe_ganha_nova_usina_termeletrica_e_se_consolida_como_polo_nacional_energetico",d:"Notícia da Agência de Notícias do Governo de Sergipe sobre uma nova usina termelétrica a gás no estado, que, segundo o título, consolida Sergipe como polo nacional energético. Descrição baseada apenas no título; o conteúdo não foi conferido.",tema:"Energia",f:"Agência de Notícias do Governo de Sergipe",l:"pt"},
+{t:"Vídeo: China apresenta máquina de guerra futurista no estilo de Star Wars (Veja)",u:"https://veja.abril.com.br/mundo/video-china-apresenta-maquina-de-guerra-futurista-no-estilo-de-star-wars/",d:"Notícia da Veja sobre um conceito chinês de máquina futurista. Um conceito desse tipo exigiria avanços significativos de engenharia, em diversas áreas.\n\nVeja também, na aba Pílulas, o [vídeo da decolagem do Luanniao](https://g.co/gemini/share/e100c01cdd7b), criado por inteligência artificial.",tema:"Engenharia e tecnologias do futuro",f:"Veja",l:"pt"},
+];
+
+var SEMESTRE=[
+/* exemplo: {t:"Título",u:"https://...",d:"Descrição",tipo:"Vídeo",f:"Fonte"} */
+];
+
+var SOBRE={
+ "t": "Sobre a Officina STEAM",
+ "data": "2026-11-20",
+ "partes": [
+  {
+   "p": "Esta página reúne leituras, vídeos, ferramentas e indicações selecionadas para quem quer entender melhor o mundo, na universidade e fora dela. Nasceu de uma prática simples: guardar e organizar o que encontro ao longo do estudo e da pesquisa, e compartilhar com estudantes e curiosos alguns temas que fazem parte do meu campo de interesse."
+  },
+  {
+   "h": "Por que Officina?",
+   "p": "*Officina* é a palavra latina para oficina, o lugar onde se trabalha com as mãos e com a cabeça, onde as coisas são feitas, testadas e consertadas. É essa a ideia da página: um espaço de informações, aberto e em constante transformação. A grafia em latim dá um tom mais clássico, embora a página se sustente na ideia central de que o conhecimento deve estar ao alcance de todos."
+  },
+  {
+   "h": "Por que STEAM?",
+   "p": "A sigla STEAM une Ciência, Tecnologia, Engenharia, Artes e Matemática. Aqui ela é lida de forma um pouco mais ampla, com duas ideias em cada letra: Ciência e Espiritualidade, Tecnologia e Tradições, Engenharia e Educação, Arte e Arquitetura, Matemática e Música (*Science and Spirituality, Technology and Traditions, Engineering and Education, Art and Architecture, Mathematics and Music*). Não é uma sigla nova, e sim uma leitura do que cada área pode abranger. Ela explica por que a página mistura vídeos de física, manuais de biogás, filmes e práticas de bem-estar: quem entra por uma porta pode sair por outra."
+  },
+  {
+   "h": "Como a página se organiza?",
+   "p": "Cada aba tem um foco:\n*2026/2* apresenta vídeos, notícias e leituras do semestre em curso. *Assuntos* reúne referências técnicas e ferramentas, como biocarvão, solo, biogás e dados. *Bem-estar* reúne conteúdos sobre saúde mental, alimentação e práticas de cuidado. *Cultura* indica filmes, livros, documentários e podcasts. *Divulgação* é para quem não tem formação na área. *Estudos* oferece cursos, canais e playlists abertos. *Textos* aborda temas importantes de forma geral."
+  },
+  {
+   "h": "Um aviso.",
+   "p": "Os links levam a sites de terceiros, cujo conteúdo é de responsabilidade de cada fonte e pode conter erros ou estar desatualizado. Sites comerciais aparecem como exemplos, sem recomendação ou vínculo. A seleção é pessoal e em constante processo de construção."
+  }
+ ],
+ "autoria": "Texto de Glauber Silva Godoi, com apoio do Claude (IA da Anthropic) em pesquisa, redação e revisão."
+};
+
+var TEXTOS=[{
+ "t": "Por que é tão difícil aceitar que estamos errados?",
+ "data": "2026-11-22",
+ "fim": true,
+ "pub": "2026-11-22",
+ "partes": [
+  {
+   "p": "Quem já tentou corrigir alguém numa conversa conhece a cena. A informação é simples, fácil de verificar, e mesmo assim a outra pessoa se irrita, desconfia ou insiste no que pensava. Na sala de aula a mesma correção passaria sem atrito. Por que a diferença?"
+  },
+  {
+   "p": "A resposta mais comum, “a pessoa é teimosa” ou “não entendeu”, quase sempre está errada. A psicologia mostra que resistir a uma correção raramente é falta de inteligência. Na maioria das vezes é uma forma de proteção."
+  },
+  {
+   "h": "Proteger a coerência.",
+   "p": "O psicólogo Leon Festinger chamou de dissonância cognitiva o desconforto de manter uma crença e, ao mesmo tempo, ver uma evidência contra ela. Para aliviar esse desconforto podemos mudar de ideia, mas também podemos desconfiar da fonte, achar que o dado não importa tanto ou simplesmente evitar o assunto. Quanto mais a crença faz parte de quem somos, mais caro fica abandoná-la."
+  },
+  {
+   "h": "Proteger o grupo.",
+   "p": "Pesquisas mostram que, em temas ligados à identidade de grupo, pessoas mais instruídas nem sempre concordam mais entre si. Às vezes discordam mais, porque usam sua habilidade para defender a posição do grupo. Errar sobre um fato custa pouco; romper com os seus pode custar muito."
+  },
+  {
+   "h": "Proteger a liberdade.",
+   "p": "Quando uma explicação soa como ordem, a recusa vira um jeito de afirmar autonomia. Psicólogos chamam isso de reatância. Frases como “é óbvio que” ou “você precisa entender” podem fazer a pessoa rejeitar uma informação correta só para não se sentir controlada."
+  },
+  {
+   "h": "Quem fala também importa.",
+   "p": "O sociólogo Pierre Bourdieu mostrou que um discurso só tem efeito quando quem ouve reconhece quem fala como alguém autorizado. Na sala de aula esse reconhecimento já vem combinado. Fora dela, precisa ser construído a cada conversa."
+  },
+  {
+   "h": "Nem os cientistas escapam.",
+   "p": "Em 1847, o médico Ignaz Semmelweis percebeu que lavar as mãos reduzia drasticamente a morte de mulheres no parto. Foi ignorado por anos. Aceitar sua ideia significava admitir que os próprios médicos transmitiam a doença. E Semmelweis não ajudou: respondia às críticas com ataques, chegando a chamar colegas de assassinos. Uma ideia ameaçadora, comunicada com hostilidade, teve pouca chance."
+  },
+  {
+   "h": "Uma história de lealdade.",
+   "p": "No Japão de 1703, quarenta e sete samurais vingaram a morte de seu senhor desafiando a decisão do governo, sabendo que pagariam com a vida. A história, conhecida como os 47 Ronins, mostra como a fidelidade a um grupo pode valer mais que qualquer ordem externa. O [filme de 2013](https://www.youtube.com/watch?v=WSZ8KJfCkgg) inventou um personagem, Kai, desprezado pelos samurais por ser mestiço. Ele só passa a ser ouvido quando o líder do grupo o reconhece e quando sua ajuda se mostra útil a todos. A barreira nunca esteve no que ele sabia, mas em quem ele era para o grupo."
+  },
+  {
+   "h": "A boa notícia.",
+   "p": "Apesar de tudo isso, corrigir funciona mais do que parece. Estudos com milhares de pessoas mostram que, na maioria das vezes, uma correção bem feita aproxima as pessoas dos fatos. E algumas atitudes ajudam bastante:\n• respeitar a pessoa antes de corrigir a ideia;\n• oferecer a informação, em vez de impô-la;\n• perguntar e ouvir antes de explicar;\n• explicar o porquê, e não apenas dizer “isso está errado”;\n• conversar, em vez de dar uma palestra."
+  },
+  {
+   "h": "Humildade dos dois lados.",
+   "p": "Todas essas atitudes têm algo em comum: pedem humildade epistêmica, que é reconhecer os limites do próprio conhecimento, inclusive de quem está corrigindo. Quem explica também pode estar errado ou incompleto. Uma correção que mostra essa disposição convida o outro a fazer o mesmo. Uma que a nega convida à defesa."
+  },
+  {
+   "p": "E vale lembrar: nem toda resistência é ruim. Desconfiar de afirmações sem fundamento é parte do pensamento crítico. O desafio é que essa desconfiança se volte contra o que é mal fundamentado, e não contra o que é bem fundamentado."
+  }
+ ]
+},{
+ "t": "Por que STEAM, e o que cabe em cada letra?",
+ "data": "2026-11-21",
+ "fim": true,
+ "pub": "2026-11-21",
+ "partes": [
+  {
+   "p": "A sigla STEAM usualmente reúne as áreas de ciência, tecnologia, engenharia, artes e matemática. Aqui resolvemos dar um sentido mais amplo para cada letra."
+  },
+  {
+   "h": "S: Ciência e espiritualidade (Science and Spirituality)",
+   "p": "Cabe a ciência em sentido amplo, da química à agropecuária, e também a pergunta sobre sentido, presente em práticas contemplativas. Está em Assuntos e em Bem-estar."
+  },
+  {
+   "h": "T: Tecnologia e tradição (Technology and Tradition)",
+   "p": "Ao lado das ferramentas e dos métodos modernos, ficam os saberes tradicionais e as práticas de cuidado, como o qigong. Está em Assuntos e em Bem-estar."
+  },
+  {
+   "h": "E: Engenharia e educação (Engineering and Education)",
+   "p": "Projetar e construir, mas também aprender e ensinar. Está em Estudos."
+  },
+  {
+   "h": "A: Artes e arquitetura (Arts and Architecture)",
+   "p": "Cinema, música, literatura e o desenho dos espaços onde vivemos. Está em Cultura."
+  },
+  {
+   "h": "M: Matemática e música (Mathematics and Music)",
+   "p": "A linguagem que organiza as outras áreas e uma das mais antigas formas de arte. Está em Estudos e em Cultura."
+  }
+ ],
+ "autoria": "Texto de Glauber Silva Godoi, com apoio do Claude (IA da Anthropic) em pesquisa, redação e revisão."
+},{
+ "t": "Química do cérebro",
+ "data": "2025-07-07",
+ "fim": true,
+ "pub": "2026-11-20",
+ "partes": [
+  {
+   "p": "Outro aspecto importante da saúde mental é a química do cérebro. O que você entende por esse termo? Pare um pouco e reflita com base no que você já sabe."
+  },
+  {
+   "p": "Com outras palavras, mas com significado parecido, você pode ter pensado na complexa rede de reações químicas e interações entre neurotransmissores que ocorrem no nosso cérebro."
+  },
+  {
+   "p": "Um aspecto interessante dessa química é a relação entre o consumo de açúcar e os circuitos de recompensa do cérebro. Ao comer algo doce, o cérebro libera dopamina, um neurotransmissor ligado à motivação e ao prazer, o que ajuda a explicar por que buscamos doces quando precisamos de um “impulso” emocional. A serotonina, que ajuda a regular humor, sono e apetite, também participa desses circuitos, mas a relação direta entre açúcar e serotonina é mais complexa do que se costuma dizer."
+  },
+  {
+   "p": "O consumo elevado de açúcar tem sido associado a maior risco de depressão. Para a ansiedade, a associação não foi estatisticamente significativa em uma revisão recente. São associações observadas em estudos com populações, o que não prova que o açúcar seja a causa. Estudos em animais sugerem que o consumo crônico de açúcar altera circuitos cerebrais, mas esses resultados nem sempre se aplicam a pessoas."
+  },
+  {
+   "p": "Entender a química do cérebro pode nos ajudar a fazer escolhas mais conscientes sobre a dieta, buscando equilíbrio no açúcar e atenção à qualidade do que comemos, que afeta o bem-estar físico, emocional e cognitivo. A alimentação ajuda a cuidar da saúde, mas não substitui o acompanhamento de profissionais."
+  },
+  {
+   "p": "Neste momento vale relembrar a célebre frase atribuída a Hipócrates, considerado o “pai da medicina”: “Faça do alimento o seu remédio, e o seu remédio, o seu alimento”."
+  },
+  {
+   "p": "Alguns links sobre o tema estão na aba Bem-estar."
+  }
+ ],
+ "autoria": "Texto de Glauber Silva Godoi, com apoio do Claude (IA da Anthropic) em pesquisa, redação e revisão."
+}];
+
+var CULTURA=[
+{data:"2026-11-22",tipo:"Filme",t:"47 Ronin (2013)",ano:"",onde:"YouTube, trailer",u:"https://www.youtube.com/watch?v=WSZ8KJfCkgg",texto:"Título no Brasil: 47 Ronins. Trailer do filme de aventura em 3D inspirado em um dos contos mais conhecidos da cultura japonesa. Keanu Reeves interpreta Kai, um excluído que se une a Oishi, líder dos 47 ronins, na busca de vingança contra o soberano que matou o mestre do grupo. É uma versão fantasiosa da história, e o personagem Kai foi criado para o filme.",nota:"",tags:["História","Japão"]},
+{data:"2026-11-20",tipo:"Jogo",t:"ClassicGameZone: jogos de arcade",ano:"",onde:"classicgamezone.com",u:"https://classicgamezone.com/games?platform=arcade&page=8",texto:"Site que oferece jogos retrô clássicos para jogar gratuitamente no navegador, por meio de emuladores, sem download. Esta página é a 8ª de uma lista de 424 jogos de arcade, com filtros por plataforma, gênero e série.",nota:"",tags:["Jogos retrô"]},
+{data:"2026-11-20",tipo:"Livro",t:"O Chão que Pisamos: 250 milhões de anos de rochas e paisagens em Portugal",ano:"2023",onde:"Casa das Ciências",u:"https://casadasciencias.nloja.com/produto/numero-especial-o-chao-que-pisamos-250-milhoes-de-anos-de-rochas-e-paisagens-em-portugal-2a-edicao/",texto:"Livro de divulgação científica de Nuno Pimentel (2.ª edição, 130 páginas) sobre a evolução geológica de Portugal nos últimos 250 milhões de anos. Mostra como esse percurso ficou registado nas rochas e deu origem às paisagens do país.",nota:"",tags:["Geologia","Portugal"]},
+{data:"2026-11-20",tipo:"Livro",t:"Livros de perfumaria (Perfume Explorations)",ano:"",onde:"perfumeexplorations.com",u:"https://perfumeexplorations.com/perfume-books",texto:"Coleção de livros sobre perfumaria reunida ao longo de 11 anos por James Peterson, um perfumista iniciante, com clássicos e títulos raros em francês e inglês. A lista, com mais de 50 títulos, cobre química do perfume, perfumaria natural, história, matérias-primas e ingredientes sintéticos. Cada livro leva a uma página de venda.",nota:"",tags:["Química","Perfumaria"]},
+{data:"2026-11-20",tipo:"Filme",t:"Between Eras (2026)",ano:"",onde:"YouArt, série com 10 episódios",u:"https://youart.ai/originals/between-eras",texto:"Série fictícia, de cinema autoral, baseada em contextos históricos reais. Um guerreiro anônimo atravessa o campo de batalha mais lembrado da história, enquanto Aquiles começa a questionar o que acreditava sobre força e glória.",nota:"A página informa que a série foi produzida com inteligência artificial como ferramenta, sob direção criativa humana.",tags:["História","Mitologia","Inteligência artificial"]},
+{data:"2026-11-20",tipo:"Filme",t:"The Battle at Lake Changjin (2021)",ano:"",onde:"YouTube, playlist legendada com 7 vídeos",u:"https://www.youtube.com/playlist?list=PLkdDpo5jeHLmER22YZmKvclAcQJ10ybXX",texto:"Título no Brasil: A Batalha no Lago Changjin. Superprodução chinesa sobre a Batalha do Reservatório de Chosin, na Guerra da Coreia (1950), contada do ponto de vista chinês. Vale assistir sabendo que é uma versão apoiada pelo Estado e de tom patriótico.",nota:"",tags:["História","Guerra da Coreia"]},
+{data:"2026-11-20",tipo:"Reportagem",t:"A luta pela abolição (BBC News Brasil)",ano:"",onde:"BBC News Brasil",u:"https://www.bbc.com/portuguese/resources/idt-sh/lutapelaabolicao",texto:"Conteúdo especial da BBC News Brasil sobre a luta pela abolição. Para o Dia da Consciência Negra, vale ler junto com o artigo sobre João Manso Pereira, na aba Para todos.",nota:"",tags:["História"]},
+{data:"2026-11-20",tipo:"Documentário (série)",t:"Legendas da Ciência (La Légende des Sciences)",ano:"",onde:"YouTube, playlist com 12 vídeos",u:"https://www.youtube.com/playlist?list=PLez3LOJfq_QJuaBOTBIZsRPiye6f5Lth4",texto:"A Química é uma das ciências básicas que formam o alicerce do nosso conhecimento científico, investigando as propriedades, composição e transformações da matéria, e permitindo a compreensão dos fenômenos naturais e a criação de novas substâncias.\n\nComo ciência central, a Química interage com outras disciplinas das Ciências Básicas, como a Física, a Biologia, e a Geologia, além daquelas das Ciências Aplicadas, tais como, Engenharias, Medicina, Farmácia, entre outras, desempenhando um papel crucial no avanço tecnológico e na solução de problemas globais.\n\nCom o objetivo de trazer uma visão mais ampla da Ciência, e de como ela se entrelaça com a arte e a filosofia, convido você a explorar a série francesa “La Légende des Sciences”, escrita pelo filósofo Michel Serres e pelo cineasta Robert Pansard-Besson, e com trilha sonora do compositor Éric Demarsan.\n\n“La Légende des Sciences” é uma magnífica produção que busca apresentar de maneira filosófica e poética o desenvolvimento da ciência ao longo da história humana.\n\nNão apenas a História da Ciência, como vemos nesta produção, mas também a própria Ciência, um produto da capacidade da mente humana em interpretar a realidade, podem se manifestar diante de nós como Arte.",nota:"",tags:["História da ciência","Filosofia","Química"]},
+{data:"2026-11-20",tipo:"Podcast",t:"100 anos da Mecânica Quântica",ano:"",onde:"Spotify",u:"https://open.spotify.com/show/7x30R6FavnsmhZl6cPB5Gy",texto:"Podcast sobre o centenário da mecânica quântica, a teoria que sustenta da química à eletrônica.",nota:"",tags:["Física","Química"]},
+{data:"2026-11-20",tipo:"Filme",t:"The Boy Who Harnessed the Wind (2019)",ano:"",onde:"YouTube, canal da Netflix",u:"https://www.youtube.com/watch?v=nPkr9HmglG0",texto:"Título no Brasil: O Menino que Descobriu o Vento. Trailer oficial do filme da Netflix baseado na história real de William Kamkwamba, um menino de 13 anos no Malawi que cria uma solução pouco convencional para proteger a família e a aldeia da fome. Dirigido e estrelado por Chiwetel Ejiofor, com estreia em 1º de março de 2019. Vale como ponto de partida para falar de engenharia e energia a partir da criatividade e da curiosidade.",nota:"",tags:["Engenharia","Energia"]},
+{data:"2026-11-20",tipo:"Evento (playlist)",t:"Simpósio em Homenagem ao Prof. Milton Ferreira de Souza",ano:"",onde:"YouTube, playlist",u:"https://www.youtube.com/playlist?list=PLHGTE7kMVpWU",texto:"Playlist do YouTube criada e organizada pelo autor desta página, reunindo vídeos do Simpósio em Homenagem ao Prof. Milton Ferreira de Souza.",nota:"",tags:[]},
+];
+var SHORTS=[
+{data:"2026-11-22",grupo:"Engenharia e segurança",t:"Equipamento (Renato edifica)",ano:"",onde:"Renato Edifica (YouTube Shorts)",u:"https://www.youtube.com/shorts/V3fqnA4F9Uc",texto:"Teste prático de um equipamento de segurança em altura conhecido como \"escorpião\" (trava-quedas retrátil/guiado). O apresentador demonstra como o dispositivo permite subir e descer com facilidade por meio de cliques e como ele trava automaticamente para dar sustentação e permitir o trabalho com as mãos livres em qualquer posição.",nota:"",tags:["Segurança do trabalho","Trabalho em altura"]},
+{data:"2026-11-22",grupo:"Próteses e exoesqueletos",t:"Garota biônica (Física Flávio)",ano:"",onde:"Física Flávio (YouTube Shorts)",u:"https://www.youtube.com/shorts/dGSFDX7RXeA",texto:"Apresenta uma jovem equipada com próteses de mãos biônicas de última geração, controladas pelos estímulos musculares dos braços e antebraços para realizar movimentos naturais. O destaque fica para o fato de as mãos continuarem funcionando mesmo quando desacopladas do corpo, lembrando o personagem \"Mãozinha\" da Família Addams.",nota:"",tags:["Próteses","Biônica","Física"]},
+{data:"2026-11-22",grupo:"Próteses e exoesqueletos",t:"A million-dolar bussiness idea (Viral Vibes)",ano:"",onde:"Viral Vibes (YouTube Shorts)",u:"https://www.youtube.com/shorts/VVo9pPAAiVg",texto:"Conta a história de um homem que perdeu a perna devido a um câncer ósseo e, ao descobrir que uma prótese custava mais de 20 mil dólares, decidiu fabricar a sua própria usando marcenaria. Ele esculpiu a perna e o pé em madeira maciça e adicionou um amortecedor de bicicleta para absorver o impacto, criando uma solução funcional por menos de 100 dólares.",nota:"",tags:["Próteses","Baixo custo"]},
+{data:"2026-11-22",grupo:"Próteses e exoesqueletos",t:"Exoesqueleto industrial russo (ХАМАРИ)",ano:"",onde:"ХАМАРИ (YouTube Shorts)",u:"https://www.youtube.com/shorts/jyuSaZhZtV4",texto:"Demonstra um exoesqueleto industrial russo em ação dentro de uma fábrica. Um trabalhador veste a estrutura mecânica e consegue agachar e levantar uma peça metálica pesada com facilidade, mostrando como o equipamento ajuda a reduzir o esforço físico em tarefas pesadas.",nota:"",tags:["Exoesqueleto","Indústria"]},
+{data:"2026-11-22",grupo:"Agricultura e ergonomia",t:"A lazy farming machine you can work on while lying down (CurioScope)",ano:"",onde:"CurioScope (YouTube Shorts)",u:"https://www.youtube.com/shorts/N1OmikHve8E",texto:"Explica o funcionamento de uma máquina agrícola ergonômica criada na Alemanha, que permite capinar e colher (como cenouras e morangos) deitado de bruços, evitando dores nas costas. Mostra a evolução do equipamento, que começou como uma espécie de \"cadeira de rodas deitada\" com guarda-sol e evoluiu para plataformas rebocadas por tratores que comportam várias pessoas.",nota:"",tags:["Agricultura","Ergonomia"]},
+{data:"2026-11-22",grupo:"Próteses e exoesqueletos",t:"Amazing prosthetic arm setup for mountain biking",ano:"",onde:"YouTube Shorts",u:"https://www.youtube.com/shorts/11tGJP2_5qQ",texto:"Short que mostra uma montagem de prótese de braço adaptada para a prática de mountain bike.",nota:"",tags:["Próteses","Esporte adaptado"]},
+{data:"2026-11-22",grupo:"Superação e ciência",t:"Superação com apoio de profissionais e da ciência",ano:"",onde:"YouTube Shorts",u:"https://www.youtube.com/shorts/RklluxZaa4w",texto:"Short que ilustra a capacidade humana de superar desafios, com a contribuição de diferentes profissionais e da própria ciência.",nota:"",tags:["Superação","Ciência"]},
+{data:"2026-11-22",grupo:"Superação e ciência",t:"Superação com apoio de profissionais e da ciência",ano:"",onde:"Instagram (reel)",u:"https://www.instagram.com/reel/DOZb48nD0ZW",texto:"Reel que ilustra a capacidade humana de superar desafios, com a contribuição de diferentes profissionais e da própria ciência.",nota:"",tags:["Superação","Ciência"]},
+{data:"2026-11-22",grupo:"Superação e ciência",t:"Bombeiro daltônico vê o mundo colorido pela primeira vez",ano:"",onde:"Terra Notícias (YouTube Shorts)",u:"https://www.youtube.com/shorts/poIBxKEXfyA",texto:"Short de notícia sobre Lincoln Rafael Rosales, bombeiro de 35 anos de São José do Rio Preto (SP), que tem uma forma rara de daltonismo e enxergava apenas em preto e branco. Presenteado pelos colegas da corporação com óculos de correção de cores, ele reagiu com emoção ao ver o mundo colorido pela primeira vez.\n\nAlém do aspecto humano, a tecnologia levanta possibilidades de uso em outras áreas, como farmácia e indústria farmacêutica (medicamentos e rótulos codificados por cor, reações colorimétricas), engenharia mecânica e manufatura (fios, componentes e soldas identificados por cor, visão de máquina), drones e agricultura de precisão, medicina, eletrônica e design. São possibilidades para reflexão, não aplicações já consolidadas.\n\nO daltonismo vermelho-verde atinge cerca de 8% dos homens de ascendência europeia. Pesquisas já testam lentes de contato com nanopartículas de ouro para esse tipo de daltonismo, ainda em protótipos de laboratório, e filtros e iluminação colorida já são usados na visão de máquina industrial para criar contraste na inspeção de peças, como descreve a fabricante Cognex em seu site, o que inspira, por analogia, aplicações de apoio a profissionais daltônicos.",nota:"",tags:["Daltonismo","Tecnologia assistiva","Óptica"]},
+{data:"2026-11-22",grupo:"Tecnologia e futuro",t:"Decolagem do Luanniao (vídeo criado por IA)",ano:"",onde:"Gemini (vídeo compartilhado)",u:"https://g.co/gemini/share/e100c01cdd7b",texto:"Vídeo criado por inteligência artificial que mostra a decolagem do Luanniao.",nota:"",tags:["Inteligência artificial","Tecnologia"]},
+{data:"2026-11-22",grupo:"Psicologia social",t:"O Efeito Köhler: trabalhar melhor ao lado de pessoas engajadas",ano:"",onde:"YouTube Shorts",u:"https://www.youtube.com/shorts/YDtq86dryQw",texto:"Short sobre o Efeito Köhler, identificado em estudos da psicologia social: trabalhamos mais e melhor quando estamos cercados por pessoas engajadas e muito competentes. Em equipes, o esforço conjunto e o exemplo de colegas motivados elevam o desempenho coletivo, pois quem poderia se acomodar é levado a contribuir mais para não ser o elo mais fraco. No ambiente corporativo, isso reforça a importância de ambientes que promovam bons hábitos e troca de conhecimento.\n\nEm comparação com o Experimento de Asch (próximo item), o Efeito Köhler mostra o grupo como motor de motivação: quem é o integrante com menos experiência de uma equipe de desenvolvimento ou de um laboratório de química tende a se esforçar mais para acompanhar o ritmo e não atrasar os outros. O foco é o esforço: “eu preciso produzir mais porque estou em grupo”.",nota:"",tags:["Psicologia social","Trabalho em equipe"]},
+{data:"2026-11-22",grupo:"Psicologia social",t:"Experimento de Conformidade de Asch: a influência da pressão do grupo",ano:"",onde:"YouTube Shorts",u:"https://www.youtube.com/shorts/jYo5EpQjkw8",texto:"Short sobre o Experimento de Conformidade de Asch (1951), que mostra a influência da pressão do grupo sobre o julgamento individual. Referência: Asch, S. E. (1951). Effects of group pressure upon the modification and distortion of judgments. In H. Guetzkow (Ed.), Groups, leadership and men (pp. 177–190). Carnegie Press.\n\nAqui o grupo atua como pressão social, e o foco não é o quanto se trabalha, mas o que se diz acreditar. Mesmo vendo uma verdade clara, como no teste das linhas, a presença de uma maioria que afirma o contrário gera um conflito interno tão grande que a pessoa pode silenciar a própria percepção para não ser o ponto fora da curva: “vou concordar com eles para não ser excluído ou parecer errado”.\n\nOutros quatro fenômenos mostram como o coletivo e a autoridade moldam o comportamento individual: a obediência à autoridade (experimento de Milgram), a desindividuação (experimento da Prisão de Stanford), a vadiagem social (experimento de Ringelmann) e o efeito espectador, em que a presença de muitas pessoas dilui a responsabilidade de ajudar.",nota:"",tags:["Psicologia social","Conformidade"]},
+{data:"2026-11-22",grupo:"Energia",t:"Você sabia? Sergipe e a Petrobras: investimentos em energia",ano:"",onde:"Instagram (reel)",u:"https://www.instagram.com/reel/DWPVZJzCJWO/",texto:"Reel sobre os investimentos da Petrobras em Sergipe. Segundo o vídeo, são mais de 25 bilhões de reais investidos no mar do estado, além da retomada da FAFEN em terra, o que faria de Sergipe o “novo pré-sal” e a capital da energia no Brasil.",nota:"",tags:["Sergipe","Petrobras","Energia"]},
+];
+
+var BEMESTAR=[
+{data:"2026-11-20",grupo:"Saúde mental",t:"Guia de Etiqueta na Saúde Mental",ano:"",onde:"Cruz Vermelha Portuguesa (projeto EU4Health)",u:"https://eu4health.cruzvermelha.pt/sobre-o-guia-de-etiqueta-na-saude-mental/",texto:"Guia da Cruz Vermelha Portuguesa, no âmbito do projeto EU4Health, com apoio financeiro da União Europeia. Reúne os temas da etiqueta e da saúde mental e apresenta estratégias simples de primeiros socorros psicológicos, mostrando como pequenas mudanças na comunicação podem ajudar quem atravessa um momento difícil. Cada capítulo traz o testemunho de um especialista ou figura pública.",nota:"",tags:["Saúde mental"]},
+{data:"2026-11-20",grupo:"Alimentação e cérebro",t:"O impacto do açúcar no cérebro (Blog Eurekka)",ano:"",onde:"blog.eurekka.me",u:"https://blog.eurekka.me/o-impacto-do-acucar-no-cerebro",texto:"Artigo do Blog Eurekka sobre o impacto do açúcar no cérebro. Conteúdo informativo; não substitui orientação de profissional de saúde.",nota:"",tags:["Alimentação", "Cérebro"]},
+{data:"2026-11-20",grupo:"Serotonina",t:"Serotonina baixa: sintomas, tratamento e causas",ano:"",onde:"MundoBoaForma",u:"https://www.mundoboaforma.com.br/serotonina-baixa-sintomas-tratamento-e-causas",texto:"Texto que descreve a serotonina como uma substância que ajuda as células nervosas a se comunicarem e associa seus níveis baixos a quadros de depressão. Aponta possíveis causas, sintomas físicos e emocionais e abordagens como exercício, exposição ao sol, alimentação e, sob orientação médica, medicamentos. Conteúdo informativo; não substitui orientação de profissional de saúde.",nota:"",tags:["Serotonina", "Saúde mental"]},
+{data:"2026-11-20",grupo:"Serotonina",t:"6 sinais que evidenciam baixos níveis de serotonina e o que fazer neste caso",ano:"2018",onde:"Fãs da Psicanálise",u:"https://www.fasdapsicanalise.com.br/6-sinais-que-evidenciam-baixos-niveis-de-serotonina-e-o-que-fazer-neste-caso",texto:"Artigo que lista seis sinais associados à baixa serotonina, explica o papel dessa substância no humor, no sono, na digestão e na energia, e sugere medidas como tomar sol, praticar exercícios, alimentar-se de forma equilibrada, limitar a cafeína e meditar. Conteúdo informativo; não substitui orientação de profissional de saúde.",nota:"",tags:["Serotonina"]},
+{data:"2026-11-20",grupo:"Serotonina",t:"7 sinais que evidenciam baixos níveis de serotonina",ano:"2017",onde:"A mente é maravilhosa",u:"https://amenteemaravilhosa.com.br/7-sinais-baixos-niveis-de-serotonina",texto:"Texto da revista brasileira sobre psicologia, filosofia e arte que explica a ligação da serotonina com humor, sono, memória e apetite, lista sete sinais de déficit e sugere formas naturais de elevar os níveis, como exercício, sono, luz solar e meditação. Conteúdo informativo; não substitui orientação de profissional de saúde.",nota:"",tags:["Serotonina"]},
+{data:"2026-11-20",grupo:"Serotonina",t:"Serotonina, soro (exame)",ano:"",onde:"Fleury Medicina e Saúde",u:"https://www.fleury.com.br/medico/exames/serotonina-soro",texto:"Página do laboratório Fleury sobre o exame de serotonina no soro, com nomes alternativos do exame e prazo de entrega. Não explica o que o exame mede. Site comercial, citado como exemplo, sem recomendação ou vínculo. Conteúdo informativo; não substitui orientação de profissional de saúde.",nota:"",tags:["Serotonina", "Exames"]},
+{data:"2026-11-20",grupo:"Serotonina",t:"Serotonina: o que é, para que serve, quando está baixa (e como aumentar)",ano:"",onde:"Tua Saúde",u:"https://www.tuasaude.com/serotonina/",texto:"Artigo do Tua Saúde, com revisão médica, que explica o que é a serotonina, como ela é produzida (principalmente no intestino e, em menor quantidade, no cérebro), o que pode indicar níveis baixos e formas de aumentá-la, como alimentos ricos em triptofano, exercício, sono e luz solar. Conteúdo informativo; não substitui orientação de profissional de saúde.",nota:"",tags:["Serotonina"]},
+{data:"2026-11-20",grupo:"Serotonina",t:"Serotonina alta: sintomas, o que pode ser e como tratar",ano:"2024",onde:"Tua Saúde",u:"https://www.tuasaude.com/serotonina-alta/",texto:"Artigo do Tua Saúde sobre o excesso de serotonina: sintomas como agitação, tremores, febre e diarreia, causas (como doses altas de antidepressivos e alguns suplementos) e a síndrome serotoninérgica, que pode ser grave. Conteúdo informativo; não substitui orientação de profissional de saúde.",nota:"",tags:["Serotonina"]},
+{data:"2026-11-20",grupo:"Práticas e tradições",t:"Qigong Taoista",ano:"",onde:"qigongtaoista.com.br",u:"https://qigongtaoista.com.br/",texto:"Projeto brasileiro que compartilha conhecimento tradicional chinês, incluindo filosofia taoista, práticas de saúde e medicina chinesa, na linhagem Pailin trazida ao Brasil pelo Mestre Liu Pailin. Oferece aulas presenciais e online de Qigong, Daoyin, meditação, Taijiquan e Baguazhang, cursos online sobre o I Ching e o Daodejing, além de blog e publicações acadêmicas. O projeto é conduzido por José Bizerril, antropólogo e instrutor da linhagem.",nota:"",tags:["Qigong", "Taoismo"]},
+{data:"2026-11-20",grupo:"Práticas e tradições",t:"Chi Center: tecnologias de cura pelo som (materiais)",ano:"",onde:"chicenter.com",u:"https://chicenter.com/sound-healing-technologies-deliverables/",texto:"Página do The Chi Center, centro dedicado ao Wisdom Healing Qigong, criado pelo Mestre Mingtong Gu, com materiais gratuitos de introdução às Sound Healing Technologies: um e-book, um áudio de prática e três vídeos introdutórios, além de um quiz para escolher por onde começar.",nota:"A própria página avisa que o Qigong não substitui aconselhamento ou tratamento médico.",tags:["Qigong"]},
+{data:"2026-11-20",grupo:"Práticas e tradições",t:"Chi Center: Watch Now",ano:"",onde:"chicenter.com",u:"https://chicenter.com/watchnow/",texto:"Página do The Chi Center com práticas e informações gratuitas de Qigong. Reúne gravações de sessões do Chi-TV de janeiro e fevereiro de 2026 e uma playlist de lançamento do livro Coming Home to Embodied Awakening.",nota:"",tags:["Qigong"]},
+{data:"2026-11-22",grupo:"Saúde da mulher",t:"Millions Are Misdiagnosed and I Was One of Them (Today I Learned Science)",ano:"2025",onde:"Canal Today I Learned Science (YouTube)",u:"https://www.youtube.com/watch?v=wqL7_5O-KgE",texto:"Vídeo de 31/07/2025 em que a Dra. Harini Bhat, farmacêutica, visita o Laboratório ROSE (Research OutSmarts Endometriosis) e apresenta uma pesquisa sobre o uso do sangue menstrual como caminho para diagnosticar a endometriose sem cirurgia, o que permitiria um diagnóstico mais precoce. A descrição do vídeo menciona quatro biomarcadores identificados pelos pesquisadores e informa que pessoas na América do Norte com laparoscopia agendada podem ser elegíveis para participar do estudo. Conteúdo informativo; não substitui orientação de profissional de saúde.",nota:"",tags:["Saúde da mulher", "Endometriose", "Pesquisa"]},
+{data:"2026-11-22",grupo:"Ciência e saúde",t:"Células de gordura contra o câncer: uma abordagem promissora (Dr. Ben Miles)",ano:"",onde:"Canal do Dr. Ben Miles (YouTube)",u:"https://youtu.be/ze2rmsLiTfA",texto:"Vídeo do canal do Dr. Ben Miles sobre uma descoberta promissora no tratamento do câncer a partir das próprias células de gordura do paciente. A estratégia busca transformar células de gordura branca em células de gordura bege, que se comportam como a gordura marrom e queimam energia, para privar as células cancerosas dos nutrientes de que precisam para crescer e se espalhar. Diferente da quimioterapia e da radioterapia, que atingem também células saudáveis, a proposta é um método menos invasivo. Trata-se de pesquisa em andamento, não de tratamento disponível. Conteúdo informativo; não substitui orientação de profissional de saúde.",nota:"",tags:["Câncer", "Pesquisa"]},
+{data:"2026-11-22",grupo:"Ciência e saúde",t:"Lítio e Alzheimer: pesquisa sobre envelhecimento do cérebro (Dr. Brad Stanfield)",ano:"",onde:"Canal do Dr. Brad Stanfield (YouTube)",u:"https://youtu.be/h0b3EfuKaYQ",texto:"Vídeo do canal do Dr. Brad Stanfield sobre uma pesquisa recente a respeito do potencial do lítio no combate ao envelhecimento do cérebro e à demência, incluindo a doença de Alzheimer. O estudo, publicado na revista Nature, sugere que a deficiência de lítio pode estar ligada à progressão do Alzheimer e aponta que as placas amiloides, uma característica da doença, podem acumular lítio e reduzir os níveis disponíveis no cérebro. Trata-se de pesquisa científica, não de recomendação de uso de lítio. Conteúdo informativo; não substitui orientação de profissional de saúde.",nota:"",tags:["Alzheimer","Lítio","Pesquisa"]},
+{data:"2026-11-22",grupo:"Saúde da mulher",t:"Endometriose: o que é, sintomas, diagnóstico e tratamento (vídeo de 28/08/2025)",ano:"2025",onde:"YouTube",u:"https://www.youtube.com/watch?v=HAFfPWM4mKM",texto:"Vídeo explicativo sobre a endometriose, doença inflamatória crônica que afeta milhões de mulheres e pode causar dor intensa, infertilidade e impacto na qualidade de vida. Aborda o que é a doença, os principais sintomas (cólicas fortes, dor na relação sexual, infertilidade, alterações intestinais e urinárias), como é feito o diagnóstico, incluindo o ultrassom para mapeamento, a diferença entre o tratamento clínico e o cirúrgico e a importância do acompanhamento médico especializado. Complementa o vídeo \"Millions Are Misdiagnosed and I Was One of Them\", desta mesma seção. Conteúdo informativo; não substitui orientação de profissional de saúde.",nota:"",tags:["Endometriose","Saúde da mulher"]},
+{data:"2026-11-22",grupo:"Saúde da mulher",t:"Endometriose: uma a cada 10 mulheres sofre com os sintomas (Ministério da Saúde)",ano:"2022",onde:"gov.br/saude",u:"https://www.gov.br/saude/pt-br/assuntos/noticias/2022/marco/endometriose-uma-a-cada-10-mulheres-sofre-com-os-sintomas",texto:"Notícia do Ministério da Saúde, de 15/03/2022, que alerta para as complicações da endometriose quando não diagnosticada e estima que uma em cada dez mulheres convive com os sintomas. Informa que as Unidades Básicas de Saúde oferecem exames ginecológicos e atendimento de diagnóstico, e que a detecção precoce é recomendada para evitar a infertilidade, com encaminhamento a hospital quando há necessidade de cirurgia. Conteúdo informativo; não substitui orientação de profissional de saúde.",nota:"",tags:["Endometriose","Saúde pública"]},
+{data:"2026-11-22",grupo:"Saúde da mulher",t:"Saiba mais sobre a doença que afeta 1 em cada 10 mulheres (Ebserh)",ano:"",onde:"gov.br/ebserh (HC-UFU)",u:"https://www.gov.br/ebserh/pt-br/hospitais-universitarios/regiao-sudeste/hc-ufu/comunicacao/noticias/saiba-mais-sobre-a-doenca-que-afeta-1-em-cada-10-mulheres",texto:"Notícia da Empresa Brasileira de Serviços Hospitalares (Ebserh), publicada pelo Hospital de Clínicas da UFU, sobre a endometriose, doença que, segundo o título, afeta uma em cada dez mulheres. A página exige autenticação para ser visualizada. Conteúdo informativo; não substitui orientação de profissional de saúde.",nota:"",tags:["Endometriose","Saúde pública"]},
+{data:"2026-11-22",grupo:"Saúde da mulher",t:"Perfil epidemiológico de mulheres com endometriose: um estudo descritivo retrospectivo (SciELO)",ano:"2020",onde:"Revista Brasileira de Saúde Materno Infantil (SciELO Brasil)",u:"https://www.scielo.br/j/rbsmi/a/VvLYZ9XdYDsLjYvYgh9GmgG/?lang=pt",texto:"Artigo científico (Cardoso e colaboradores, 2020) com 237 mulheres atendidas em dois hospitais de referência no Rio de Janeiro entre 2011 e 2017. Verificou que a maioria estava em idade reprodutiva, quase metade era infértil, o diagnóstico levava em média cerca de cinco anos e mais da metade dos casos estava em estágio avançado. Relaciona sintomas específicos à localização das lesões. Em inglês, com resumo em português. Conteúdo informativo; não substitui orientação de profissional de saúde.",nota:"",tags:["Endometriose","Artigo científico"]},
+{data:"2026-11-22",grupo:"Saúde mental",t:"Dia Mundial de Prevenção ao Suicídio 2025 (OMS)",ano:"2025",onde:"Organização Mundial da Saúde",u:"https://www.who.int/campaigns/world-suicide-prevention-day/2025",texto:"Página da campanha da OMS para o Dia Mundial de Prevenção ao Suicídio, celebrado em 10 de setembro. O tema de 2024–2026 é “Mudando a Narrativa sobre o Suicídio”, com foco em “Começar a Conversa”. O objetivo é reduzir o estigma, promover diálogos abertos e apoiar políticas de saúde mental.",nota:"Em situação de crise no Brasil, o CVV atende pelo telefone 188, 24 horas por dia, de forma gratuita.",tags:["Setembro Amarelo","Prevenção"]},
+{data:"2026-11-22",grupo:"Saúde mental",t:"Cinema e diálogo promovem conscientização pelo Setembro Amarelo na UFS",ano:"2025",onde:"Universidade Federal de Sergipe (UFS)",u:"https://www.ufs.br/conteudo/77647-cinema-e-dialogo-promovem-conscientizacao-pelo-setembro-amarelo-na-ufs",texto:"Notícia da UFS sobre as ações do Setembro Amarelo no campus São Cristóvão, incluindo o Ânima Cine Psi, com exibição do filme “Um Homem Chamado Ove” e debates mediados por psicólogos. Outras iniciativas citadas são plantão psicológico, oficinas e visitas aos núcleos residenciais, com foco na prevenção ao suicídio e no apoio aos estudantes.",nota:"Atendimento psicológico para a graduação presencial, informado em setembro de 2025: WhatsApp (79) 98126-7961, às segundas e quartas, das 8h às 10h. Confirme a disponibilidade no site da UFS.",tags:["Setembro Amarelo","UFS","Apoio ao estudante"]},
+{data:"2026-11-22",grupo:"Sentido e propósito",t:"O que é ética e moral? Clóvis de Barros Filho (Jota Jota Podcast #103)",ano:"",onde:"Jota Jota Podcast (YouTube)",u:"https://www.youtube.com/watch?v=P-ZD0zC0UwQ",texto:"Episódio do podcast em que o professor Clóvis de Barros Filho discute ética e moral e, entre outros temas, o propósito da vida. Destaques: encontrar sentido na vida serve de motor para superar dificuldades; a areté (excelência) como valorização da própria existência, buscando aprimoramento e superação; e a ajuda mútua, pois o valor da vida está também em ajudar o próximo, e não só em buscar apoio nos momentos críticos.",nota:"",tags:["Ética","Filosofia","Propósito"]},
+{data:"2026-11-22",grupo:"Sentido e propósito",t:"Projeto de Vida (Clóvis de Barros Filho)",ano:"",onde:"Editora Citadel",u:"https://www.citadel.com.br/releases/clovis-de-barros-filho-questiona-os-valores-da-existencia-humana",texto:"Obra recente do professor Clóvis de Barros Filho, em que ele aplica conceitos da filosofia para refletir sobre valores, desejos, prazeres e dores. O link leva ao lançamento na página da editora.",nota:"",tags:["Livro","Filosofia","Propósito"]},
+];
+
+/* ===== CÓDIGO ===== */
+function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");}
+function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n;}
+function link(txt,u){var a=el("a",null,txt);a.href=u;a.target="_blank";a.rel="noopener noreferrer";return a;}
+function host(u){try{return new URL(u).hostname.replace(/^www\./,"");}catch(e){return "";}}
+function uniq(a){return a.filter(function(x,i){return x&&a.indexOf(x)===i;});}
+function fmtDate(s){var p=s.split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:s;}
+var LANG={pt:"português",en:"inglês",de:"alemão",es:"espanhol"};
+
+function chips(box,values,current,onpick,allLabel,rot){
+  box.textContent="";
+  values=values.slice().sort(function(x,y){return String(rot&&rot[x]?rot[x]:x).localeCompare(String(rot&&rot[y]?rot[y]:y),"pt-BR",{sensitivity:"base"});});
+  [allLabel].concat(values).forEach(function(v,i){
+    var b=el("button","chip",i&&rot&&rot[v]?rot[v]:v);b.type="button";
+    var val=i===0?"":v;
+    b.setAttribute("aria-pressed",String(current===val));
+    b.onclick=function(){onpick(val);};
+    box.appendChild(b);
+  });
+}
+
+/* Para todos */
+var sT={tema:"",q:""};
+function renderTodos(){
+  chips(document.getElementById("chips-todos"),uniq(TODOS.map(function(i){return i.tema;})),sT.tema,function(v){sT.tema=v;renderTodos();},"Tudo");
+  var ul=document.getElementById("list-todos");ul.textContent="";
+  var words=norm(sT.q).split(/\s+/).filter(Boolean);
+  var n=0;
+  TODOS.forEach(function(it){
+    if(sT.tema&&it.tema!==sT.tema)return;
+    var hay=norm([it.t,it.d,it.p,it.tema,it.f].join(" "));
+    for(var i=0;i<words.length;i++){if(hay.indexOf(words[i])<0)return;}
+    n++;
+    var li=el("li","item");
+    var h=el("h3");h.appendChild(link(it.t,it.u));li.appendChild(h);
+    li.appendChild(el("p",null,it.d));
+    var w=el("p","why");w.appendChild(el("b",null,"Por que importa: "));w.appendChild(document.createTextNode(it.p));li.appendChild(w);
+    var m=el("div","meta");
+    [it.nivel,it.tema,it.f||host(it.u),LANG[it.l]||it.l].forEach(function(t){if(t)m.appendChild(el("span","tag",t));});
+    li.appendChild(m);ul.appendChild(li);
+  });
+  if(!n)ul.appendChild(el("li","empty","Nada encontrado com esse filtro."));
+}
+document.getElementById("q-todos").addEventListener("input",function(e){sT.q=e.target.value.trim();renderTodos();});
+
+/* Texto com links no formato [texto](destino); destino "#aba" abre outra aba da página */
+function comLinks(parent,txt){
+  var re=/\[([^\]]+)\]\(([^)\s]+)\)/g,ult=0,m;
+  while((m=re.exec(txt))){
+    if(m.index>ult)parent.appendChild(document.createTextNode(txt.slice(ult,m.index)));
+    var a=document.createElement("a");a.textContent=m[1];a.href=m[2];
+    if(m[2].charAt(0)!=="#"){a.target="_blank";a.rel="noopener noreferrer";}
+    parent.appendChild(a);ult=m.index+m[0].length;
+  }
+  if(ult<txt.length)parent.appendChild(document.createTextNode(txt.slice(ult)));
+}
+
+/* Estudar e Assuntos (mesma lista DICAS, separada por grupo) */
+var BLOCOS={"Matemática e Cálculo":"Estudar","Física":"Estudar","Físico-Química":"Estudar","Geologia":"Estudar","Idiomas":"Estudar","Ferramentas":"Ferramentas","Biocarvão":"Referências técnicas","Coco":"Referências técnicas","Pesquisa e ética":"Referências técnicas","Dados e estatísticas":"Referências técnicas","Biogás":"Referências técnicas","Solo":"Referências técnicas","Livros e e-books":"Referências técnicas","Agropecuária":"Referências técnicas","Química verde":"Referências técnicas","Indicadores de qualidade de vida":"Referências técnicas","Artigos":"Referências técnicas","Captura de carbono":"Referências técnicas","Cursos online":"Estudar","Aplicações e empresas":"Referências técnicas","Energia":"Referências técnicas","Laboratório":"Estudar","Aprender a aprender":"Estudar","Propriedade intelectual":"Estudar","Formação profissional":"Estudar","Engenharia mecânica":"Referências técnicas","Ciência dos materiais":"Estudar","Tecnologia quântica":"Referências técnicas","Química medicinal":"Referências técnicas","Química orgânica":"Estudar","Astronomia":"Estudar","Semicondutores":"Referências técnicas","Engenharia e tecnologias do futuro":"Referências técnicas"};
+function blocoDe(it){return BLOCOS[it.tema]||"Referências técnicas";}
+function listaTemas(cfg){
+  var st={bloco:"",tema:"",q:""};
+  var base=DICAS.filter(cfg.filtro);
+  function render(){
+    if(cfg.blocos){
+      chips(document.getElementById("chips-"+cfg.id+"-bloco"),cfg.blocos.filter(function(b){return base.some(function(i){return blocoDe(i)===b;});}),st.bloco,function(v){st.bloco=v;st.tema="";render();},"Tudo");
+    }
+    var temas=uniq(base.filter(function(i){return !st.bloco||blocoDe(i)===st.bloco;}).map(function(i){return i.tema;}));
+    chips(document.getElementById("chips-"+cfg.id),temas,st.tema,function(v){st.tema=v;render();},"Todos os temas");
+    var ul=document.getElementById("list-"+cfg.id);ul.textContent="";
+    var words=norm(st.q).split(/\s+/).filter(Boolean);var n=0;
+    base.forEach(function(it){
+      if(st.bloco&&blocoDe(it)!==st.bloco)return;
+      if(st.tema&&it.tema!==st.tema)return;
+      var hay=norm([it.t,it.d,it.tema,it.f].join(" "));
+      for(var i=0;i<words.length;i++){if(hay.indexOf(words[i])<0)return;}
+      n++;
+      var li=el("li","item");var h=el("h3");h.appendChild(link(it.t,it.u));li.appendChild(h);
+      String(it.d||"").split(/\n\n/).forEach(function(par){if(par){var pp=el("p");comLinks(pp,par);li.appendChild(pp);}});
+      var m=el("div","meta");
+      [it.tema,it.f||host(it.u),LANG[it.l]||it.l].forEach(function(t){if(t)m.appendChild(el("span","tag",t));});
+      li.appendChild(m);ul.appendChild(li);
+    });
+    if(!n)ul.appendChild(el("li","empty","Nada encontrado com esse filtro."));
+  }
+  document.getElementById("q-"+cfg.id).addEventListener("input",function(e){st.q=e.target.value.trim();render();});
+  return render;
+}
+var renderEstudar=listaTemas({id:"estudar",filtro:function(i){return blocoDe(i)==="Estudar";}});
+var renderAssuntos=listaTemas({id:"assuntos",blocos:["Ferramentas","Referências técnicas"],filtro:function(i){return blocoDe(i)!=="Estudar";}});
+
+/* Semestre corrente */
+var sD={tipo:""};
+function renderDisc(){
+  var cd=document.getElementById("chips-disc"),ul=document.getElementById("list-disc");
+  ul.textContent="";cd.textContent="";
+  if(!SEMESTRE.length){
+    ul.appendChild(el("li","empty","Aguarde..."));
+    return;
+  }
+  chips(cd,uniq(SEMESTRE.map(function(i){return i.tipo||"Outros";})),sD.tipo,function(v){sD.tipo=v;renderDisc();},"Tudo");
+  SEMESTRE.forEach(function(it){
+    if(sD.tipo&&(it.tipo||"Outros")!==sD.tipo)return;
+    var li=el("li","item");var h=el("h3");h.appendChild(link(it.t,it.u));li.appendChild(h);
+    if(it.d)li.appendChild(el("p",null,it.d));
+    if(it.f)li.appendChild(el("p","meta",it.f));
+    ul.appendChild(li);
+  });
+}
+
+/* Textos */
+function rich(parent,txt){
+  var re=/\[([^\]]+)\]\(([^)\s]+)\)/g;
+  function ital(box,s){s.split("*").forEach(function(seg,k){if(!seg)return;if(k%2){box.appendChild(el("em",null,seg));}else{box.appendChild(document.createTextNode(seg));}});}
+  txt.split("\n").forEach(function(linha,n){
+    if(n)parent.appendChild(document.createElement("br"));
+    var ult=0,m;re.lastIndex=0;
+    while((m=re.exec(linha))){
+      if(m.index>ult)ital(parent,linha.slice(ult,m.index));
+      var a=document.createElement("a");a.textContent=m[1];a.href=m[2];
+      if(m[2].charAt(0)!=="#"){a.target="_blank";a.rel="noopener noreferrer";}
+      parent.appendChild(a);ult=m.index+m[0].length;
+    }
+    if(ult<linha.length)ital(parent,linha.slice(ult));
+  });
+}
+function textoArtigo(x,recolher){
+  var art=el("article","item texto");
+  if(!x.fim)art.appendChild(el("div","date",fmtDate(x.data)));
+  art.appendChild(el("h2",null,x.t));
+  var corpo=recolher?el("div","corpo"):art;
+  x.partes.forEach(function(pt){
+    var p=el("p");
+    if(pt.h){corpo.appendChild(el("div","sec",pt.h));p.className="recuo";}
+    rich(p,pt.p);corpo.appendChild(p);
+  });
+  if(x.fim)corpo.appendChild(el("p","datafim","Escrito em "+fmtDate(x.data)+(x.pub?" · Publicado em "+fmtDate(x.pub):"")));
+  if(x.autoria)corpo.appendChild(el("p","autoria",x.autoria));
+  if(recolher){
+    var pre=String(x.partes[0].p).replace(/\[([^\]]+)\]\([^)\s]+\)/g,"$1").replace(/\*/g,"").replace(/\s+/g," ");
+    if(pre.length>230){pre=pre.slice(0,230);pre=pre.slice(0,pre.lastIndexOf(" "))+"…";}
+    var prev=el("p","previa",pre);
+    var b=el("button","mais","Ler mais");b.type="button";b.setAttribute("aria-expanded","false");
+    corpo.hidden=true;
+    b.onclick=function(){var abre=corpo.hidden;corpo.hidden=!abre;prev.hidden=abre;b.textContent=abre?"Recolher":"Ler mais";b.setAttribute("aria-expanded",abre?"true":"false");};
+    art.appendChild(prev);art.appendChild(corpo);art.appendChild(b);
+  }
+  return art;
+}
+function renderTextos(){
+  var box=document.getElementById("list-textos");box.textContent="";
+  if(!TEXTOS.length){box.appendChild(el("p","empty","Aguarde..."));return;}
+  TEXTOS.slice().sort(function(a,b){return a.data<b.data?1:a.data>b.data?-1:0;}).forEach(function(x){box.appendChild(textoArtigo(x,true));});
+}
+function renderSobre(){
+  var box=document.getElementById("list-sobre");box.textContent="";
+  box.appendChild(textoArtigo(SOBRE));
+}
+
+/* Cultura */
+var sC={tipo:""};
+var PLURAL={"Jogo":"Jogos","Livro":"Livros","Filme":"Filmes","Reportagem":"Reportagens","Documentário (série)":"Documentários (séries)","Podcast":"Podcasts","Evento (playlist)":"Eventos (playlists)"};
+function renderCultura(){
+  chips(document.getElementById("chips-cultura"),uniq(CULTURA.map(function(i){return i.tipo;})),sC.tipo,function(v){sC.tipo=v;renderCultura();},"Tudo",PLURAL);
+  var ul=document.getElementById("list-cultura");ul.textContent="";
+  var chave=function(x){return norm(String(x.t).replace(/^(the|a|an)\s+/i,""));};
+  CULTURA.slice().sort(function(a,b){
+    if(sC.tipo==="Filme"){var ka=chave(a),kb=chave(b);return ka<kb?-1:ka>kb?1:0;}
+    return a.data<b.data?1:a.data>b.data?-1:0;
+  }).forEach(function(it){
+    if(sC.tipo&&it.tipo!==sC.tipo)return;
+    var li=el("li","item");
+    li.appendChild(el("div","date",fmtDate(it.data)+" · "+it.tipo));
+    var h=el("h3");h.appendChild(link(it.t,it.u));li.appendChild(h);
+    String(it.texto||"").split(/\n\n/).forEach(function(par){if(par)li.appendChild(el("p",null,par));});
+    if(it.nota)li.appendChild(el("p","note",it.nota));
+    var m=el("div","meta");
+    [it.ano,it.onde?"Onde: "+it.onde:""].concat(it.tags||[]).forEach(function(t){if(t)m.appendChild(el("span","tag",String(t)));});
+    li.appendChild(m);ul.appendChild(li);
+  });
+}
+
+/* Shorts */
+var sS={grupo:""};
+function renderShorts(){
+  chips(document.getElementById("chips-shorts"),uniq(SHORTS.map(function(i){return i.grupo;})),sS.grupo,function(v){sS.grupo=v;renderShorts();},"Tudo");
+  var ul=document.getElementById("list-shorts");ul.textContent="";
+  SHORTS.forEach(function(it){
+    if(sS.grupo&&it.grupo!==sS.grupo)return;
+    var li=el("li","item");
+    li.appendChild(el("div","date",fmtDate(it.data)+" · "+it.grupo));
+    var h=el("h3");h.appendChild(link(it.t,it.u));li.appendChild(h);
+    String(it.texto||"").split(/\n\n/).forEach(function(par){if(par)li.appendChild(el("p",null,par));});
+    if(it.nota)li.appendChild(el("p","note",it.nota));
+    var m=el("div","meta");
+    [it.ano,it.onde?"Onde: "+it.onde:""].concat(it.tags||[]).forEach(function(x){if(x)m.appendChild(el("span","tag",String(x)));});
+    li.appendChild(m);ul.appendChild(li);
+  });
+}
+
+/* Bem-estar */
+var sB={grupo:""};
+function renderBemEstar(){
+  chips(document.getElementById("chips-bem-estar"),uniq(BEMESTAR.map(function(i){return i.grupo;})),sB.grupo,function(v){sB.grupo=v;renderBemEstar();},"Tudo");
+  var ul=document.getElementById("list-bem-estar");ul.textContent="";
+  BEMESTAR.forEach(function(it){
+    if(sB.grupo&&it.grupo!==sB.grupo)return;
+    var li=el("li","item");
+    li.appendChild(el("div","date",fmtDate(it.data)+" · "+it.grupo));
+    var h=el("h3");h.appendChild(link(it.t,it.u));li.appendChild(h);
+    var AV="Conteúdo informativo; não substitui orientação de profissional de saúde.";
+    var tx=String(it.texto||""),temAv=tx.indexOf(AV)>-1;
+    tx=tx.replace(AV,"").replace(/\s+$/,"");
+    tx.split(/\n\n/).forEach(function(par){if(par)li.appendChild(el("p",null,par));});
+    if(it.nota)li.appendChild(el("p","note",it.nota));
+    var m=el("div","meta");
+    [it.ano,it.onde?"Onde: "+it.onde:""].concat(it.tags||[]).forEach(function(x){if(x)m.appendChild(el("span","tag",String(x)));});
+    li.appendChild(m);
+    if(temAv&&/^(Serotonina|Saúde da mulher|Ciência e saúde)$/.test(it.grupo))li.appendChild(el("p","aviso",AV));
+    ul.appendChild(li);
+  });
+}
+
+/* Busca geral */
+function abaDe(tema){return (BLOCOS[tema]||"Referências técnicas")==="Estudar"?"estudar":"assuntos";}
+var NOMEABA={"disciplinas":"2026/2","assuntos":"Assuntos","bem-estar":"Bem-estar","shorts":"Pílulas","cultura":"Cultura","para-todos":"Divulgação","estudar":"Estudos","textos":"Textos"};
+function indice(){
+  var r=[];
+  TODOS.forEach(function(i){r.push({tab:"para-todos",t:i.t,u:i.u,d:i.d,x:[i.p,i.tema,i.f].join(" "),m:i.tema});});
+  SEMESTRE.forEach(function(i){r.push({tab:"disciplinas",t:i.t,u:i.u,d:i.d,x:[i.tipo,i.f].join(" "),m:i.tipo});});
+  DICAS.forEach(function(i){r.push({tab:abaDe(i.tema),t:i.t,u:i.u,d:i.d,x:[i.tema,i.f].join(" "),m:i.tema});});
+  CULTURA.forEach(function(i){r.push({tab:"cultura",t:i.t,u:i.u,d:i.texto,x:[i.tipo,i.onde,i.nota,(i.tags||[]).join(" ")].join(" "),m:i.tipo});});
+  SHORTS.forEach(function(i){r.push({tab:"shorts",t:i.t,u:i.u,d:i.texto,x:[i.grupo,i.onde,i.nota,(i.tags||[]).join(" ")].join(" "),m:i.grupo});});
+  BEMESTAR.forEach(function(i){r.push({tab:"bem-estar",t:i.t,u:i.u,d:i.texto,x:[i.grupo,i.onde,i.nota,(i.tags||[]).join(" ")].join(" "),m:i.grupo});});
+  TEXTOS.forEach(function(i){r.push({tab:"textos",t:i.t,u:"",d:i.partes.map(function(p){return p.p.replace(/\[([^\]]+)\]\([^)\s]+\)/g,"$1");}).join(" "),x:"",m:"Texto"});});
+  return r;
+}
+function buscar(){
+  var q=document.getElementById("q-geral").value.trim();
+  var painel=document.getElementById("p-busca");
+  if(q.length<2){painel.hidden=true;show(location.hash.replace("#",""),true);return;}
+  TABS.forEach(function(t){document.getElementById("p-"+t).hidden=true;document.getElementById("tab-"+t).setAttribute("aria-selected","false");});
+  painel.hidden=false;
+  var termos=norm(q).split(/\s+/).filter(Boolean);
+  var achados=indice().map(function(i){
+    var tt=norm(i.t),ds=norm(i.d),xx=norm(i.x),pts=0;
+    for(var k=0;k<termos.length;k++){
+      var s=termos[k];
+      if(tt.indexOf(s)>=0)pts+=3;else if(xx.indexOf(s)>=0)pts+=2;else if(ds.indexOf(s)>=0)pts+=1;else return null;
+    }
+    i.pts=pts;return i;
+  }).filter(Boolean).sort(function(a,b){return b.pts-a.pts;});
+  var info=document.getElementById("busca-info");
+  info.textContent=achados.length?achados.length+(achados.length===1?" resultado":" resultados")+" para “"+q+"”.":"Nenhum resultado para “"+q+"”. Tente outra palavra.";
+  var ul=document.getElementById("list-busca");ul.textContent="";
+  achados.slice(0,60).forEach(function(i){
+    var li=el("li","item");
+    var b=el("button","rtab",NOMEABA[i.tab]+(i.m?" · "+i.m:""));b.type="button";
+    b.onclick=function(){document.getElementById("q-geral").value="";show(i.tab);try{history.replaceState(null,"","#"+i.tab);}catch(e){}window.scrollTo(0,0);};
+    li.appendChild(b);
+    var h=el("h3");if(i.u)h.appendChild(link(i.t,i.u));else h.textContent=i.t;li.appendChild(h);
+    var d=String(i.d||"").replace(/\n+/g," ").replace(/\*/g,"");
+    if(d)li.appendChild(el("p",null,d.length>240?d.slice(0,237).replace(/\s+\S*$/,"")+"…":d));
+    ul.appendChild(li);
+  });
+  if(achados.length>60)ul.appendChild(el("li","empty","Mostrando os 60 primeiros. Refine a busca para ver os demais."));
+}
+var qg=document.getElementById("q-geral");
+qg.addEventListener("input",buscar);
+qg.addEventListener("keydown",function(e){if(e.key==="Escape"){qg.value="";buscar();}});
+
+/* Abas */
+var TABS=["disciplinas","assuntos","bem-estar","cultura","para-todos","estudar","shorts","textos","sobre"];
+function show(tab,keep){
+  if(TABS.indexOf(tab)<0)tab="para-todos";
+  document.getElementById("p-busca").hidden=true;
+  var g=document.getElementById("q-geral");if(g&&!keep)g.value="";
+  TABS.forEach(function(t){
+    document.getElementById("p-"+t).hidden=(t!==tab);
+    document.getElementById("tab-"+t).setAttribute("aria-selected",String(t===tab));
+  });
+}
+TABS.forEach(function(t){
+  document.getElementById("tab-"+t).onclick=function(){
+    show(t);
+    try{history.replaceState(null,"","#"+t);}catch(e){try{location.hash=t;}catch(e2){}}
+  };
+});
+document.getElementById("home").onclick=function(e){
+  e.preventDefault();show("para-todos");
+  try{history.replaceState(null,"","#para-todos");}catch(x){}
+  window.scrollTo(0,0);
+};
+window.addEventListener("hashchange",function(){show(location.hash.replace("#",""));});
+document.getElementById("foot").textContent="Atualizado em "+SITE.atualizado+". Os links levam a sites de terceiros, cujo conteúdo é de responsabilidade de cada fonte e pode conter erros ou estar desatualizado. Sites comerciais são citados como exemplo, sem recomendação ou vínculo.";
+renderTodos();renderDisc();renderEstudar();renderAssuntos();renderCultura();renderBemEstar();renderShorts();renderSobre();renderTextos();
+show(location.hash.replace("#",""));
+
+/* Tema claro/escuro */
+(function(){
+  var root=document.documentElement,btn=document.getElementById("tema-btn");
+  function atual(){
+    var d=root.getAttribute("data-theme");
+    if(d==="dark"||d==="light")return d;
+    return (window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
+  }
+  function rotulo(){btn.textContent=atual()==="dark"?"\u2600 Tema claro":"\u263E Tema escuro";}
+  try{var s=localStorage.getItem("officina-tema");if(s==="dark"||s==="light")root.setAttribute("data-theme",s);}catch(e){}
+  btn.onclick=function(){
+    var n=atual()==="dark"?"light":"dark";
+    root.setAttribute("data-theme",n);
+    try{localStorage.setItem("officina-tema",n);}catch(e){}
+    rotulo();
+  };
+  rotulo();
+})();
+</script>
+</body>
+</html>
