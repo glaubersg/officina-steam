@@ -13,7 +13,7 @@
    Layout: cabeçalho com abas, coluna única de leitura, cartões sóbrios por item. */
 :root{
   --bg:#f2f5f2; --card:#ffffff; --ink:#16211b; --muted:#56655d; --line:#d6ddd8;
-  --accent:#0e5a4a; --accent-ink:#ffffff; --soft:#e3ece7;
+  --accent:#0e5a4a; --accent-ink:#ffffff; --soft:#e3ece7; --bad:#a3392b;
   --display:"Newsreader", Georgia, "Times New Roman", serif;
   --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: light;
@@ -21,12 +21,12 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0e1411; --card:#151e19; --ink:#e5ece7; --muted:#9aaba1; --line:#26332c;
-    --accent:#5ec4a6; --accent-ink:#0b1410; --soft:#1c2a23; color-scheme: dark;
+    --accent:#5ec4a6; --accent-ink:#0b1410; --soft:#1c2a23; --bad:#e58b7b; color-scheme: dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0e1411; --card:#151e19; --ink:#e5ece7; --muted:#9aaba1; --line:#26332c;
-  --accent:#5ec4a6; --accent-ink:#0b1410; --soft:#1c2a23; color-scheme: dark;
+  --accent:#5ec4a6; --accent-ink:#0b1410; --soft:#1c2a23; --bad:#e58b7b; color-scheme: dark;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
@@ -75,6 +75,22 @@ input[type=search]{flex:1 1 220px;min-width:0;font:inherit;padding:9px 12px;bord
 .texto .sec{font-weight:600;margin:20px 0 0}
 .texto .mais{font:inherit;font-size:14px;margin-top:14px;padding:0;border:0;background:none;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .texto .mais:hover{opacity:.8}
+.serie{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.02em;margin-bottom:2px}
+.jg-area{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.jg-prog{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:6px}
+.jg-sit{font-weight:500}
+.jg-ops{display:grid;gap:8px;margin:12px 0}
+.jg-op{font:inherit;text-align:left;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;line-height:1.4}
+.jg-op:hover:not(:disabled){border-color:var(--accent)}
+.jg-op:disabled{cursor:default;color:var(--ink);opacity:1}
+.jg-op.ok{border-color:var(--accent);background:var(--card);box-shadow:inset 0 0 0 1px var(--accent)}
+.jg-op.no{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.jg-l{font-weight:600;color:var(--accent)}
+.jg-fb .res{font-weight:600}
+.jg-fb .res.no{color:var(--bad)}
+.jg-fb .res.ok{color:var(--accent)}
+.jg-prox{font:inherit;font-weight:500;padding:8px 18px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.jg-placar{font:600 24px/1.2 var(--display);margin:4px 0 8px}
 .texto p.recuo{margin:4px 0 0 20px}
 .texto .datafim{color:var(--muted);font-size:14px;margin-top:18px}
 .item p,.texto p,.intro,.empty{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
@@ -299,9 +315,10 @@ footer::before{content:"";display:block;border-top:1px solid var(--line);margin-
    CULTURA: data (AAAA-MM-DD), tipo, t título, ano, onde, u link, texto (descrição), nota (opinião do autor, opcional), tags
    DICAS: t título, u link, d descrição (parágrafos separados por linha em branco), tema, f fonte, l idioma
    SEMESTRE: itens {t,u,d,tipo,f}  */
-var SITE={criada:"20/11/2026",atualizado:"29/11/2026"};
+var SITE={criada:"20/11/2026",atualizado:"30/11/2026"};
 
 var TODOS=[
+{t:"Jogo: que viés é esse?",u:"#jogo",d:"Situações do dia a dia para você identificar o conceito da psicologia por trás de cada uma, com alternativas de a) a e) e explicações com os autores.",p:"Ajuda a reconhecer, em você e nos outros, os mecanismos que dificultam aceitar um erro.",tema:"Divulgação científica",nivel:"Para jogar",l:"pt",f:"Officina STEAM"},
 {t:"3Blue1Brown",u:"https://www.youtube.com/c/3blue1brown/featured",d:"Excelente canal produzido por Grant Sanderson. É uma combinação de matemática e entretenimento.",p:"Ajuda a enxergar a ideia por trás da matemática, e não só as fórmulas.",tema:"Divulgação científica",nivel:"Para começar",l:"en",f:"YouTube"},
 {t:"Steve Mould",u:"https://www.youtube.com/c/SteveMould/featured",d:"Excelente canal do youtuber educacional britânico Steve Mould, sobre ciência.",p:"Mostra a ciência de forma curiosa e acessível, para quem não é da área.",tema:"Divulgação científica",nivel:"Para começar",l:"en",f:"YouTube"},
 {t:"Veritasium",u:"https://www.youtube.com/c/veritasium/featured",d:"Canal sobre ciência de Derek Muller, Ph.D. em Física e criador do Snatoms, kits de modelagem molecular magnéticos.",p:"Conta temas de ciência de forma clara, por alguém que é doutor na área.",tema:"Divulgação científica",nivel:"Para começar",l:"en",f:"YouTube"},
@@ -451,10 +468,60 @@ var SOBRE={
 };
 
 var TEXTOS=[{
+ "t": "Como conversar quando discordamos?",
+ "serie": "Psicologia da resistência · Parte 2",
+ "id": "parte-2",
+ "chave": "2026-11-29.1",
+ "data": "2026-11-29",
+ "fim": true,
+ "jogo": true,
+ "pub": "2026-11-29",
+ "atual": "2026-11-30",
+ "partes": [
+  {
+   "p": "Na [Parte 1](#parte-1), “Por que é tão difícil aceitar que estamos errados?”, vimos por que corrigir alguém é tão difícil: protegemos a coerência, o grupo, a liberdade e a autoridade de quem fala. Mas saber disso não basta. O que fazer na prática, quando queremos corrigir alguém e também quando somos nós que estamos errados?"
+  },
+  {
+   "h": "O erro está sempre no outro?",
+   "p": "Primeiro, um aviso sobre nós mesmos. Os psicólogos Emily Pronin, Daniel Lin e Lee Ross descreveram, em 2002, o ponto cego do viés (*bias blind spot*): reconhecemos com facilidade o efeito dos vieses nos outros, mas quase nunca em nós. Duas razões ajudam a explicar isso. Confiamos demais na nossa própria introspecção, e temos a convicção de que enxergamos a realidade como ela é, de modo que quem vê diferente só pode estar enviesado. Tudo o que a primeira parte descreve vale, portanto, também para quem corrige."
+  },
+  {
+   "h": "Mais fatos nem sempre resolvem.",
+   "p": "Em um experimento clássico, Charles Lord, Lee Ross e Mark Lepper (1979) mostraram a pessoas com opiniões opostas sobre um tema polêmico os mesmos estudos, um a favor e outro contra. Cada lado aceitou com facilidade o que confirmava sua posição e criticou o que a contrariava, e muitos saíram ainda mais convictos. É a assimilação enviesada (*biased assimilation*). Estudos posteriores indicam que esse tipo de polarização é real, mas menos frequente do que se pensava."
+  },
+  {
+   "h": "Valorizar a pessoa abre a porta.",
+   "p": "A teoria da autoafirmação (*self-affirmation*), associada ao psicólogo Claude Steele, propõe que a defensividade diminui quando o valor da pessoa como um todo não está em jogo na discussão. Em um estudo de Geoffrey Cohen, Joshua Aronson e Steele (2000), pessoas que antes refletiram sobre algo que valorizam em si mesmas ficaram mais abertas a evidências contrárias às suas crenças. Na prática, isso sugere reconhecer as qualidades e as boas intenções do outro antes de discutir o ponto. Há indícios de que o efeito diminui quando a pessoa percebe que a afirmação foi planejada para elevar sua autoestima, então o reconhecimento precisa ser sincero."
+  },
+  {
+   "h": "Perguntar antes de explicar.",
+   "p": "A entrevista motivacional (*motivational interviewing*), desenvolvida pelos psicólogos William Miller e Stephen Rollnick, é descrita como um estilo de conversa colaborativo, que fortalece a motivação da própria pessoa para mudar. Foi criada para ajudar pessoas a mudar comportamentos de saúde, não para debater ideias, mas a lógica é útil: perguntas abertas, escuta atenta e respeito à autonomia, o que também reduz a reatância, costumam funcionar melhor do que um sermão."
+  },
+  {
+   "h": "Corrigir também é preencher um vazio.",
+   "p": "O efeito da influência contínua (*continued influence effect*) mostra que uma informação errada pode continuar afetando o raciocínio mesmo depois de claramente corrigida. Segundo a revisão de Stephan Lewandowsky e colegas (2012), uma saída é oferecer uma explicação alternativa que preencha a lacuna deixada pela correção. Dizer apenas “isso não é verdade” deixa um buraco. Explicar o que de fato aconteceu dá à mente algo em que se apoiar."
+  },
+  {
+   "h": "Na prática.",
+   "p": "Algumas atitudes que combinam essas ideias:\n• reconhecer o que há de razoável na posição do outro;\n• perguntar como a pessoa chegou àquela ideia antes de contestá-la;\n• oferecer uma explicação alternativa, e não apenas a negação;\n• deixar espaço para que a pessoa chegue sozinha à conclusão;\n• aceitar que nós também podemos estar sendo parciais.\nNada disso garante que a outra pessoa mude de ideia, e tudo bem. O objetivo é manter a conversa possível."
+  },
+  {
+   "p": "Para testar o que aprendeu, jogue o [jogo “Que viés é esse?”](#jogo), logo abaixo deste texto."
+  },
+  {
+   "h": "Para ir além.",
+   "p": "Termos para pesquisar, com os autores mais associados a eles:\n• ponto cego do viés (*bias blind spot*): Emily Pronin, Daniel Lin e Lee Ross, 2002;\n• assimilação enviesada (*biased assimilation*): Charles Lord, Lee Ross e Mark Lepper, 1979;\n• autoafirmação (*self-affirmation*): Claude Steele; Geoffrey Cohen e David Sherman;\n• entrevista motivacional (*motivational interviewing*): William Miller e Stephen Rollnick;\n• efeito da influência contínua (*continued influence effect*): Stephan Lewandowsky e colegas, 2012."
+  }
+ ]
+},{
  "t": "Por que é tão difícil aceitar que estamos errados?",
+ "serie": "Psicologia da resistência · Parte 1",
+ "id": "parte-1",
+ "chave": "2026-11-29.2",
  "data": "2026-11-22",
  "fim": true,
  "pub": "2026-11-22",
+ "atual": "2026-11-30",
  "partes": [
   {
    "p": "Quem já tentou corrigir alguém numa conversa conhece a cena. A informação é simples, fácil de verificar, e mesmo assim a outra pessoa se irrita, desconfia ou insiste no que pensava. Na sala de aula a mesma correção passaria sem atrito. Por que a diferença?"
@@ -496,6 +563,9 @@ var TEXTOS=[{
   },
   {
    "p": "E vale lembrar: nem toda resistência é ruim. Desconfiar de afirmações sem fundamento é parte do pensamento crítico. O desafio é que essa desconfiança se volte contra o que é mal fundamentado, e não contra o que é bem fundamentado."
+  },
+  {
+   "p": "Entender por que resistimos é só o primeiro passo. Na [Parte 2](#parte-2), “Como conversar quando discordamos?”, veremos o que fazer na prática, e depois você pode testar o que aprendeu no [jogo “Que viés é esse?”](#jogo)."
   },
   {
    "h": "Para ir além.",
@@ -621,7 +691,7 @@ var BEMESTAR=[
 /* ===== CÓDIGO ===== */
 function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");}
 function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n;}
-function link(txt,u){var a=el("a",null,txt);a.href=u;a.target="_blank";a.rel="noopener noreferrer";return a;}
+function link(txt,u){var a=el("a",null,txt);a.href=u;if(u.charAt(0)!=="#"){a.target="_blank";a.rel="noopener noreferrer";}return a;}
 function host(u){try{return new URL(u).hostname.replace(/^www\./,"");}catch(e){return "";}}
 function uniq(a){return a.filter(function(x,i){return x&&a.indexOf(x)===i;});}
 function fmtDate(s){var p=s.split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:s;}
@@ -747,6 +817,8 @@ function rich(parent,txt){
 function textoArtigo(x,recolher){
   var art=el("article","item texto");
   if(!x.fim)art.appendChild(el("div","date",fmtDate(x.data)));
+  if(x.id)art.id=x.id;
+  if(x.serie)art.appendChild(el("div","serie",x.serie));
   art.appendChild(el("h2",null,x.t));
   var corpo=recolher?el("div","corpo"):art;
   x.partes.forEach(function(pt){
@@ -754,7 +826,7 @@ function textoArtigo(x,recolher){
     if(pt.h){corpo.appendChild(el("div","sec",pt.h));p.className="recuo";}
     rich(p,pt.p);corpo.appendChild(p);
   });
-  if(x.fim)corpo.appendChild(el("p","datafim","Escrito em "+fmtDate(x.data)+(x.pub?" · Publicado em "+fmtDate(x.pub):"")));
+  if(x.fim)corpo.appendChild(el("p","datafim","Escrito em "+fmtDate(x.data)+(x.pub?" · Publicado em "+fmtDate(x.pub):"")+(x.atual?" · Atualizado em "+fmtDate(x.atual):"")));
   if(x.autoria)corpo.appendChild(el("p","autoria",x.autoria));
   if(recolher){
     var pre=String(x.partes[0].p).replace(/\[([^\]]+)\]\([^)\s]+\)/g,"$1").replace(/\*/g,"").replace(/\s+/g," ");
@@ -770,7 +842,67 @@ function textoArtigo(x,recolher){
 function renderTextos(){
   var box=document.getElementById("list-textos");box.textContent="";
   if(!TEXTOS.length){box.appendChild(el("p","empty","Aguarde..."));return;}
-  TEXTOS.slice().sort(function(a,b){return a.data<b.data?1:a.data>b.data?-1:0;}).forEach(function(x){box.appendChild(textoArtigo(x,true));});
+  TEXTOS.slice().sort(function(a,b){var ka=a.chave||a.data,kb=b.chave||b.data;return ka<kb?1:ka>kb?-1:0;}).forEach(function(x){box.appendChild(textoArtigo(x,true));if(x.jogo)box.appendChild(jogoCard());});
+}
+/* Jogo: que viés é esse? (o[0] é a resposta correta; as alternativas são embaralhadas) */
+var JOGO=[{"s": "Marina diz ao irmão: “Você precisa parar com esse açúcar, é óbvio que faz mal.” Ele já pensava em reduzir, mas passa a exagerar nos doces só para não parecer que obedeceu.", "o": ["Reatância psicológica", "Dissonância cognitiva", "Ponto cego do viés", "Efeito da influência contínua", "Autoafirmação"], "e": "Reatância psicológica (Jack Brehm, 1966). Quando uma explicação soa como ordem, a recusa vira um jeito de afirmar autonomia, mesmo contra o que a pessoa já pensava."}, {"s": "Depois de comprar um carro caro, Ana lê que o modelo tem problemas frequentes. Incomodada, passa a repetir que as falhas são raras e que a compra compensa. O desconforto de ter feito uma escolha que a nova informação contradiz leva Ana a reinterpretar os fatos.", "o": ["Dissonância cognitiva", "Reatância psicológica", "Raciocínio motivado", "Reflexo de Semmelweis", "Entrevista motivacional"], "e": "Dissonância cognitiva (Leon Festinger, 1957): o desconforto de manter uma crença ou escolha diante de uma evidência contrária. Para aliviá-lo, podemos mudar de ideia ou, como Ana, reinterpretar a evidência. Está próxima do raciocínio motivado, mas o que a define aqui é o desconforto entre duas ideias em conflito."}, {"s": "Lucas quer muito concluir que seu projeto é viável. Ótimo com números, monta uma planilha sofisticada que, com premissas escolhidas a dedo, justifica exatamente essa conclusão.", "o": ["Raciocínio motivado", "Viés de confirmação", "Ilusão de profundidade explicativa", "Poder simbólico", "Efeito da influência contínua"], "e": "Raciocínio motivado (Ziva Kunda, 1990): usamos a inteligência para chegar à conclusão que já queríamos, desde que consigamos construir justificativas que pareçam razoáveis. Diferente do viés de confirmação, o foco aqui é fabricar a justificativa, e não apenas selecionar o que se vê."}, {"s": "Júlia acha que o novo estagiário é desatento. Passa a notar cada pequeno deslize dele e quase não registra as vezes em que ele foi cuidadoso.", "o": ["Viés de confirmação", "Assimilação enviesada", "Reatância psicológica", "Efeito backfire", "Autoafirmação"], "e": "Viés de confirmação (termo associado a Peter Wason, que em 1960 criou a tarefa 2-4-6): tendência a buscar e valorizar o que confirma o que já pensamos. Não é assimilação enviesada, porque aqui não há dois lados lendo a mesma evidência mista."}, {"s": "Dois colegas com opiniões opostas sobre mudar o horário de trabalho leem o mesmo relatório, com dados a favor e contra. Cada um acha sólidos os dados que apoiam sua posição, critica os outros e termina ainda mais convicto.", "o": ["Assimilação enviesada", "Viés de confirmação", "Reatância psicológica", "Ilusão de profundidade explicativa", "Entrevista motivacional"], "e": "Assimilação enviesada (Charles Lord, Lee Ross e Mark Lepper, 1979): diante da mesma evidência mista, cada lado aceita o que o favorece e critica o que o contraria, e a discordância pode aumentar. Estudos posteriores indicam que essa polarização é real, mas menos frequente do que se pensava."}, {"s": "Ao discutir um tema, Rafael aponta com precisão como os interesses e as crenças do outro distorcem seu julgamento, mas está convencido de que o próprio julgamento é objetivo.", "o": ["Ponto cego do viés", "Raciocínio motivado", "Reflexo de Semmelweis", "Autoafirmação", "Entrevista motivacional"], "e": "Ponto cego do viés (Emily Pronin, Daniel Lin e Lee Ross, 2002): reconhecemos o efeito dos vieses nos outros, mas quase nunca em nós. Entre as causas estão confiar demais na própria introspecção e achar que enxergamos a realidade como ela é."}, {"s": "Perguntada se sabe como funciona um zíper, Carla diz que entende muito bem. Quando precisa explicar passo a passo, percebe que sabe bem menos do que pensava.", "o": ["Ilusão de profundidade explicativa", "Ponto cego do viés", "Dissonância cognitiva", "Efeito backfire", "Poder simbólico"], "e": "Ilusão de profundidade explicativa (Leonid Rozenblit e Frank Keil, 2002): achamos que entendemos algo em detalhes até tentarmos explicá-lo. Por isso, explicar com as próprias palavras é um bom teste de compreensão."}, {"s": "Uma equipe rejeita de imediato um novo procedimento de segurança, apenas porque ele contraria o modo como sempre trabalhou, apesar dos dados favoráveis.", "o": ["Reflexo de Semmelweis", "Reatância psicológica", "Dissonância cognitiva", "Cognição protetora da identidade", "Assimilação enviesada"], "e": "Reflexo de Semmelweis: a rejeição automática de uma ideia nova porque ela contraria o que já se sabe. O nome vem de Ignaz Semmelweis, que em 1847 propôs lavar as mãos para reduzir mortes no parto e foi ignorado. Não é reatância, porque ninguém impôs nada: a ideia é rejeitada por contrariar o hábito."}, {"s": "Um jornal publica que uma fábrica causou um incêndio. Depois, desmente a notícia, mas sem dizer qual foi a causa. Mesmo assim, muitos leitores continuam falando da fábrica ao comentar o caso.", "o": ["Efeito da influência contínua", "Efeito backfire", "Viés de confirmação", "Reflexo de Semmelweis", "Autoafirmação"], "e": "Efeito da influência contínua (revisão de Stephan Lewandowsky e colegas, 2012): uma informação errada continua afetando o raciocínio mesmo depois de corrigida. Oferecer uma explicação alternativa, que preencha a lacuna deixada pela correção, ajuda."}, {"s": "Antes de uma conversa difícil sobre erros em um projeto, a chefe lembra a Paulo, com sinceridade, o quanto sua dedicação e sua criatividade são valorizadas. Paulo, que costumava reagir na defensiva, ouve as críticas com mais abertura.", "o": ["Autoafirmação", "Entrevista motivacional", "Reatância psicológica", "Dissonância cognitiva", "Raciocínio motivado"], "e": "Autoafirmação (teoria associada a Claude Steele; estudo de Geoffrey Cohen, Joshua Aronson e Steele, 2000): quando o valor da pessoa como um todo está reconhecido, ela se sente menos ameaçada e fica mais aberta a evidências contrárias. Funciona melhor quando o reconhecimento é sincero."}, {"s": "Em vez de listar argumentos para convencer um amigo a mudar um hábito, Bruno faz perguntas abertas, escuta com atenção e deixa que o próprio amigo diga por que gostaria de mudar.", "o": ["Entrevista motivacional", "Autoafirmação", "Reatância psicológica", "Ilusão de profundidade explicativa", "Efeito da influência contínua"], "e": "Entrevista motivacional (William Miller e Stephen Rollnick): estilo de conversa colaborativo, criado para a saúde, que fortalece a motivação da própria pessoa. As razões para mudar tendem a convencer mais quando vêm de quem muda."}, {"s": "Dois grupos com identidades diferentes analisam o mesmo gráfico. Mesmo muito hábeis com números, chegam a conclusões opostas, e o domínio dos dados parece servir para defender a posição do grupo.", "o": ["Cognição protetora da identidade", "Teoria da identidade social", "Ilusão de profundidade explicativa", "Poder simbólico", "Entrevista motivacional"], "e": "Cognição protetora da identidade (Dan Kahan): usamos nossas habilidades para proteger a identidade ligada ao grupo. A teoria da identidade social, de Tajfel e Turner, explica por que o grupo é tão importante para quem somos, mas o raciocínio que defende essa identidade é o foco aqui. Esse resultado ainda é debatido na pesquisa."}, {"s": "A mesma explicação correta é aceita sem resistência quando vem de um professor, na sala de aula, mas é recusada quando vem de um desconhecido, em uma conversa. O que pesa é o reconhecimento da autoridade de quem fala.", "o": ["Poder simbólico", "Reatância psicológica", "Ponto cego do viés", "Efeito backfire", "Efeito da influência contínua"], "e": "Poder simbólico (Pierre Bourdieu): o efeito de um discurso depende da posição de quem fala e do reconhecimento coletivo da sua autoridade. Na sala de aula esse reconhecimento já vem combinado, e fora dela precisa ser construído."}, {"s": "Ao receber uma correção com dados, algumas pessoas passam a acreditar ainda mais no erro original. O fenômeno foi descrito em 2010, mas estudos posteriores, com milhares de participantes, indicam que ele é raro.", "o": ["Efeito backfire", "Efeito da influência contínua", "Assimilação enviesada", "Reatância psicológica", "Dissonância cognitiva"], "e": "Efeito backfire (Brendan Nyhan e Jason Reifler, 2010). Estudos posteriores, como o de Thomas Wood e Ethan Porter (2019), não o encontraram na maioria dos casos. Por isso, corrigir bem costuma funcionar."}, {"s": "Ao discordar de um colega, Sofia diz: “Pode ser que eu esteja errada, ou que só tenha parte da resposta. O que você viu que eu não vi?”", "o": ["Humildade epistêmica", "Autoafirmação", "Reatância psicológica", "Raciocínio motivado", "Poder simbólico"], "e": "Humildade epistêmica (ou intelectual): reconhecer os limites do próprio conhecimento, inclusive de quem está corrigindo. Uma correção que mostra essa disposição convida o outro a fazer o mesmo."}, {"s": "A dissonância cognitiva, o desconforto de manter uma crença diante de uma evidência contrária, está associada a qual autor?", "o": ["Leon Festinger", "Jack Brehm", "Ziva Kunda", "Pierre Bourdieu", "Emily Pronin"], "e": "Leon Festinger, em 1957. Jack Brehm, que foi seu orientando, propôs depois a teoria da reatância."}, {"s": "Quem propôs, em 1966, a teoria da reatância psicológica?", "o": ["Jack Brehm", "Leon Festinger", "Henri Tajfel", "Lee Ross", "Peter Wason"], "e": "Jack Brehm, em “A Theory of Psychological Reactance” (1966): quando sentimos que nossa liberdade está ameaçada, queremos recuperá-la."}, {"s": "A ilusão de profundidade explicativa foi descrita, em 2002, por quais autores?", "o": ["Leonid Rozenblit e Frank Keil", "Charles Lord e Mark Lepper", "William Miller e Stephen Rollnick", "Brendan Nyhan e Jason Reifler", "Henri Tajfel e John Turner"], "e": "Leonid Rozenblit e Frank Keil, da Universidade Yale, em um artigo de 2002 na revista Cognitive Science."}, {"s": "A ideia de que parte da nossa identidade vem dos grupos a que pertencemos é central em qual teoria?", "o": ["Teoria da identidade social, de Tajfel e Turner", "Teoria da reatância, de Brehm", "Dissonância cognitiva, de Festinger", "Ponto cego do viés, de Pronin", "Entrevista motivacional, de Miller e Rollnick"], "e": "Teoria da identidade social (Henri Tajfel e John Turner, 1979): definimos parte de quem somos pelos grupos a que pertencemos, o que ajuda a explicar por que discordar do grupo pode parecer traição."}, {"s": "Ziva Kunda, em um artigo de 1990, é lembrada por qual conceito?", "o": ["Raciocínio motivado", "Viés de confirmação", "Reatância psicológica", "Ponto cego do viés", "Poder simbólico"], "e": "Raciocínio motivado: usamos a inteligência para chegar à conclusão desejada, desde que consigamos construir justificativas que pareçam razoáveis. O artigo é “The Case for Motivated Reasoning”, de 1990."}];
+function embaralhar(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x;}return a;}
+function jogoCard(){
+  var art=el("article","item texto jogo");art.id="jogo";
+  art.appendChild(el("h2",null,"Jogo: que viés é esse?"));
+  var dsc=el("p");rich(dsc,"Baseado nos textos [Por que é tão difícil aceitar que estamos errados?](#parte-1) e [Como conversar quando discordamos?](#parte-2). Situações do dia a dia e perguntas sobre autores, com alternativas de a) a e) e a explicação de cada resposta. São 10 perguntas sorteadas a cada rodada.");art.appendChild(dsc);
+  var area=el("div","jg-area");area.hidden=true;
+  var b=el("button","mais","Jogar");b.type="button";b.setAttribute("aria-expanded","false");
+  b.onclick=function(){
+    var abre=area.hidden;area.hidden=!abre;b.textContent=abre?"Fechar":"Jogar";b.setAttribute("aria-expanded",abre?"true":"false");
+    if(abre&&!area.firstChild)jogar(area);
+  };
+  art.appendChild(b);art.appendChild(area);
+  return art;
+}
+function jogar(area){
+  var rodada=embaralhar(JOGO).slice(0,10),n=0,acertos=0,letras="abcde";
+  function pergunta(){
+    area.textContent="";
+    var q=rodada[n],respondido=false;
+    area.appendChild(el("div","jg-prog","Pergunta "+(n+1)+" de "+rodada.length));
+    area.appendChild(el("p","jg-sit",q.s));
+    var caixa=el("div","jg-ops");caixa.setAttribute("role","group");caixa.setAttribute("aria-label","Alternativas");
+    var fb=el("div","jg-fb");fb.setAttribute("aria-live","polite");
+    var prox=el("button","jg-prox",n+1<rodada.length?"Próxima":"Ver resultado");prox.type="button";prox.hidden=true;
+    var ops=embaralhar(q.o.map(function(t,i){return {t:t,ok:i===0};})),botoes=[];
+    ops.forEach(function(o,i){
+      var b=el("button","jg-op");b.type="button";
+      b.appendChild(el("span","jg-l",letras.charAt(i)+") "));b.appendChild(document.createTextNode(o.t));
+      b.onclick=function(){
+        if(respondido)return;respondido=true;
+        botoes.forEach(function(x){x.b.disabled=true;if(x.o.ok){x.b.classList.add("ok");x.b.appendChild(document.createTextNode(" ✓"));}});
+        if(!o.ok){b.classList.add("no");b.appendChild(document.createTextNode(" ✗"));}else acertos++;
+        fb.appendChild(el("p","res "+(o.ok?"ok":"no"),o.ok?"Correto.":"Não foi dessa vez."));
+        fb.appendChild(el("p",null,q.e));
+        prox.hidden=false;prox.focus();
+      };
+      botoes.push({b:b,o:o});caixa.appendChild(b);
+    });
+    prox.onclick=function(){n++;if(n<rodada.length)pergunta();else fim();};
+    area.appendChild(caixa);area.appendChild(fb);area.appendChild(prox);
+  }
+  function fim(){
+    area.textContent="";
+    area.appendChild(el("div","jg-placar","Você acertou "+acertos+" de "+rodada.length+"."));
+    var m=acertos>=8?"Excelente! Você reconhece bem esses mecanismos.":acertos>=5?"Muito bom! Vale rever os textos para fixar os conceitos que escaparam.":"Um bom começo. Os textos desta aba ajudam a entender cada conceito.";
+    area.appendChild(el("p",null,m));
+    var nova=el("button","jg-prox","Jogar de novo");nova.type="button";
+    nova.onclick=function(){jogar(area);};
+    area.appendChild(nova);
+  }
+  pergunta();
+}
+function abrirTexto(id){
+  var a=document.getElementById(id);if(!a)return;
+  var c=a.querySelector(".jg-area")||a.querySelector(".corpo");
+  if(c&&c.hidden){var b=a.querySelector(".mais");if(b)b.click();}
+  if(a.scrollIntoView)a.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function renderSobre(){
   var box=document.getElementById("list-sobre");box.textContent="";
@@ -852,7 +984,7 @@ function indice(){
   CULTURA.forEach(function(i){r.push({tab:"cultura",t:i.t,u:i.u,d:i.texto,x:[i.tipo,i.onde,i.nota,(i.tags||[]).join(" ")].join(" "),m:i.tipo});});
   SHORTS.forEach(function(i){r.push({tab:"shorts",t:i.t,u:i.u,d:String(i.texto||"").replace(/\[([^\]]+)\]\([^)\s]+\)/g,"$1"),x:[i.grupo,i.onde,i.nota,(i.tags||[]).join(" ")].join(" "),m:i.grupo});});
   BEMESTAR.forEach(function(i){r.push({tab:"bem-estar",t:i.t,u:i.u,d:i.texto,x:[i.grupo,i.onde,i.nota,(i.tags||[]).join(" ")].join(" "),m:i.grupo});});
-  TEXTOS.forEach(function(i){r.push({tab:"textos",t:i.t,u:"",d:i.partes.map(function(p){return p.p.replace(/\[([^\]]+)\]\([^)\s]+\)/g,"$1");}).join(" "),x:"",m:"Texto"});});
+  TEXTOS.forEach(function(i){r.push({tab:"textos",t:i.t,u:"",d:i.partes.map(function(p){return p.p.replace(/\[([^\]]+)\]\([^)\s]+\)/g,"$1");}).join(" "),x:i.serie||"",m:"Texto"});});
   return r;
 }
 function buscar(){
@@ -892,6 +1024,7 @@ qg.addEventListener("keydown",function(e){if(e.key==="Escape"){qg.value="";busca
 /* Abas */
 var TABS=["disciplinas","assuntos","bem-estar","cultura","para-todos","estudar","shorts","textos","sobre"];
 function show(tab,keep){
+  var alvo="";if(tab==="jogo"||tab==="parte-1"||tab==="parte-2"){alvo=tab;tab="textos";}
   if(TABS.indexOf(tab)<0)tab="para-todos";
   document.getElementById("p-busca").hidden=true;
   var g=document.getElementById("q-geral");if(g&&!keep)g.value="";
@@ -899,6 +1032,7 @@ function show(tab,keep){
     document.getElementById("p-"+t).hidden=(t!==tab);
     document.getElementById("tab-"+t).setAttribute("aria-selected",String(t===tab));
   });
+  if(alvo)abrirTexto(alvo);
 }
 TABS.forEach(function(t){
   document.getElementById("tab-"+t).onclick=function(){
