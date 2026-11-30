@@ -299,7 +299,7 @@ footer::before{content:"";display:block;border-top:1px solid var(--line);margin-
    CULTURA: data (AAAA-MM-DD), tipo, t título, ano, onde, u link, texto (descrição), nota (opinião do autor, opcional), tags
    DICAS: t título, u link, d descrição (parágrafos separados por linha em branco), tema, f fonte, l idioma
    SEMESTRE: itens {t,u,d,tipo,f}  */
-var SITE={atualizado:"22/11/2026"};
+var SITE={criada:"20/11/2026",atualizado:"29/11/2026"};
 
 var TODOS=[
 {t:"3Blue1Brown",u:"https://www.youtube.com/c/3blue1brown/featured",d:"Excelente canal produzido por Grant Sanderson. É uma combinação de matemática e entretenimento.",p:"Ajuda a enxergar a ideia por trás da matemática, e não só as fórmulas.",tema:"Divulgação científica",nivel:"Para começar",l:"en",f:"YouTube"},
@@ -908,7 +908,7 @@ document.getElementById("home").onclick=function(e){
   window.scrollTo(0,0);
 };
 window.addEventListener("hashchange",function(){show(location.hash.replace("#",""));});
-document.getElementById("foot").textContent="Atualizado em "+SITE.atualizado+". Os links levam a sites de terceiros, cujo conteúdo é de responsabilidade de cada fonte e pode conter erros ou estar desatualizado. Sites comerciais são citados como exemplo, sem recomendação ou vínculo.";
+document.getElementById("foot").textContent="Criada em "+SITE.criada+" · Atualizada em "+SITE.atualizado+". Os links levam a sites de terceiros, cujo conteúdo é de responsabilidade de cada fonte e pode conter erros ou estar desatualizado. Sites comerciais são citados como exemplo, sem recomendação ou vínculo.";
 renderTodos();renderDisc();renderEstudar();renderAssuntos();renderCultura();renderBemEstar();renderShorts();renderSobre();renderTextos();
 show(location.hash.replace("#",""));
 
