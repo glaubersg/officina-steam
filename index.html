@@ -1715,6 +1715,20 @@ qg.addEventListener("keydown",function(e){if(e.key==="Escape"){qg.value="";busca
 
 /* Abas */
 var TABS=["disciplinas","assuntos","bem-estar","cultura","para-todos","estudar","shorts","textos","sobre"];
+/* Contagem anônima de visitas (GoatCounter, sem cookies). Só no endereço do GitHub Pages. */
+var gcOn=(location.hostname==="glaubersg.github.io"),gcPend=null;
+function gcContar(p){
+  if(!gcOn)return;
+  if(window.goatcounter&&window.goatcounter.count){gcPend=null;try{window.goatcounter.count({path:"/"+p});}catch(e){}}
+  else gcPend=p;
+}
+if(gcOn){try{
+  window.goatcounter={no_onload:true};
+  var gs=document.createElement("script");gs.async=true;gs.src="//gc.zgo.at/count.js";
+  gs.setAttribute("data-goatcounter","https://officinasteam.goatcounter.com/count");
+  gs.onload=function(){if(gcPend)gcContar(gcPend);};
+  document.head.appendChild(gs);
+}catch(e){}}
 var ALVOS=["jogo","jogo-grupo","jogo-ciencia","jogo-tatuagem","tatuagem-1","tatuagem-2","parte-1","parte-2","grupo","ciencia","ronin"];
 function show(tab,keep){
   var alvo="";if(ALVOS.indexOf(tab)>=0){alvo=tab;tab="textos";}
@@ -1726,6 +1740,7 @@ function show(tab,keep){
     document.getElementById("tab-"+t).setAttribute("aria-selected",String(t===tab));
   });
   if(alvo)abrirTexto(alvo);
+  gcContar(alvo||tab);
 }
 TABS.forEach(function(t){
   document.getElementById("tab-"+t).onclick=function(){
