@@ -58,6 +58,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 input[type=search]{flex:1 1 220px;min-width:0;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
 #chips-estudar,#chips-assuntos{margin-top:18px}
+.epi{margin:6px 0 22px;padding:2px 0 2px 14px;border-left:3px solid var(--g1b);color:var(--muted)}
+.epi em{font-size:1.08em}
 .chip{font:inherit;font-size:13px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 #chips-estudar-bloco .chip,#chips-assuntos-bloco .chip{border:1.5px solid var(--g1b)}
@@ -561,6 +563,7 @@ var SEMESTRE=[
 
 var SOBRE={
  "t": "Sobre a Officina STEAM",
+ "epi": "*Conhece-te a ti mesmo.*\nInscrição do templo de Apolo, em Delfos, adotada por Sócrates.",
  "data": "2026-11-20",
  "partes": [
   {
@@ -1161,6 +1164,7 @@ function textoArtigo(x,recolher){
   if(x.id)art.id=x.id;
   if(x.serie||x.tema)art.appendChild(el("div","serie",x.serie||temasDe(x)[0]));
   art.appendChild(el("h2",null,x.t));
+  if(x.epi){var ep=el("p","epi");rich(ep,x.epi);art.appendChild(ep);}
   var corpo=recolher?el("div","corpo"):art;
   x.partes.forEach(function(pt){
     var p=el("p");
