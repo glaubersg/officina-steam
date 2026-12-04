@@ -58,8 +58,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 input[type=search]{flex:1 1 220px;min-width:0;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
 #chips-estudar,#chips-assuntos{margin-top:18px}
-.epi{margin:6px 0 22px;padding:2px 0 2px 14px;border-left:3px solid var(--g1b);color:var(--muted)}
-.epi em{font-size:1.08em}
+.epi{margin:6px 0 22px;padding:2px 0 2px 14px;border-left:3px solid var(--g1b);color:var(--muted);font-size:.9em;line-height:1.5}
+.epi em:first-child{display:inline-block;font-size:1.28em;line-height:1.4;color:var(--ink);margin-bottom:6px}
 .chip{font:inherit;font-size:13px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 #chips-estudar-bloco .chip,#chips-assuntos-bloco .chip{border:1.5px solid var(--g1b)}
@@ -277,6 +277,7 @@ footer::before{content:"";display:block;border-top:1px solid var(--line);margin-
 
 <section id="p-estudar" role="tabpanel" aria-labelledby="tab-estudar" hidden>
   <p class="intro">Cursos, canais e playlists abertos para aprender Matemática, Física, Geologia, Idiomas e outras áreas, indicados por quem ensina. Aqui estão os conteúdos para aprender uma disciplina do começo, em sequência.</p>
+  <p class="epi"><em>A mente não é um vaso a ser enchido, mas um fogo a ser aceso.</em><br>Paráfrase popular de Plutarco, em <em>Sobre o ouvir</em> (Queroneia, c. 100 d.C.).</p>
   <div class="tools"><input type="search" id="q-estudar" placeholder="Buscar por assunto" aria-label="Buscar por assunto"></div>
   <div class="chips" id="chips-estudar-bloco" role="group" aria-label="Filtrar por área"></div>
   <div class="chips" id="chips-estudar" role="group" aria-label="Filtrar por tema"></div>
@@ -293,6 +294,7 @@ footer::before{content:"";display:block;border-top:1px solid var(--line);margin-
 
 <section id="p-bem-estar" role="tabpanel" aria-labelledby="tab-bem-estar" hidden>
   <p class="intro">Saúde mental, saúde da mulher, alimentação, serotonina e práticas de cuidado, de origem científica e tradicional.</p>
+  <p class="epi"><em>Deve-se aprender a viver por toda a vida.</em><br>Sêneca, <em>Sobre a brevidade da vida</em> (Roma, c. 49 d.C.).</p>
   <div class="chips" id="chips-bem-estar" role="group" aria-label="Filtrar por tema"></div>
   <p class="aviso aviso-topo">Conteúdo informativo; não substitui orientação de profissional de saúde.</p>
   <ul class="list" id="list-bem-estar"></ul>
@@ -563,7 +565,7 @@ var SEMESTRE=[
 
 var SOBRE={
  "t": "Sobre a Officina STEAM",
- "epi": "*Conhece-te a ti mesmo.*\nInscrição do templo de Apolo, em Delfos, adotada por Sócrates.",
+ "epi": "*Dá-me um ponto de apoio e moverei o mundo.*\nFrase atribuída a Arquimedes, segundo Papo de Alexandria, em *Coleção Matemática* (Alexandria, c. 320 d.C.).",
  "data": "2026-11-20",
  "partes": [
   {
@@ -804,7 +806,8 @@ var TEXTOS=[{
  "serie": "Psicologia da resistência · Parte 2",
  "tema": "Psicologia",
  "ord": 7,
- "id": "parte-2",
+ "epi": "*Conhece-te a ti mesmo.*\nInscrição do templo de Apolo (Delfos, séc. VI a.C.), adotada por Sócrates.",
+  "id": "parte-2",
  "data": "2026-11-29",
  "fim": true,
  "jogo": "jogo",
@@ -851,7 +854,8 @@ var TEXTOS=[{
  "serie": "Psicologia da resistência · Parte 1",
  "tema": "Psicologia",
  "ord": 6,
- "id": "parte-1",
+ "epi": "*O primeiro princípio é que você não deve enganar a si mesmo, e você é a pessoa mais fácil de enganar.*\nRichard Feynman, discurso de formatura no Caltech (Pasadena, EUA, 1974).",
+  "id": "parte-1",
  "data": "2026-11-22",
  "fim": true,
  "pub": "2026-11-22",
@@ -973,6 +977,22 @@ var TEXTOS=[{
 }];
 
 var CULTURA=[
+{data:"2026-12-04",tipo:"Frase",t:"“Dá-me um ponto de apoio e moverei o mundo.”",autor:"Arquimedes (atribuída)",ord:"arquimedes",ano:"",onde:"",u:"",texto:"Segundo Papo de Alexandria, Coleção Matemática (Alexandria, c. 320 d.C.)",nota:"Atribuição indireta: não consta de obra de Arquimedes que tenha chegado até nós.",tags:["Ciência"]},
+{data:"2026-12-04",tipo:"Frase",t:"“Conhece-te a ti mesmo.”",autor:"Sócrates (atribuída: inscrição do templo de Apolo)",ord:"socrates",ano:"",onde:"",u:"",texto:"Delfos, séc. VI a.C. Adotada por Sócrates e registrada por Platão (Atenas, c. 370 a.C.)",nota:"",tags:["Filosofia"]},
+{data:"2026-12-04",tipo:"Frase",t:"“Todos os homens, por natureza, desejam conhecer.”",autor:"Aristóteles",ord:"aristoteles",ano:"",onde:"",u:"",texto:"Metafísica, livro I, 1 (Atenas, c. 350 a.C.)",nota:"",tags:["Filosofia"]},
+{data:"2026-12-04",tipo:"Frase",t:"“Aprender sem pensar é inútil; pensar sem aprender é perigoso.”",autor:"Confúcio",ord:"confucio",ano:"",onde:"",u:"",texto:"Analectos, 2.15 (China, c. 500 a.C.)",nota:"A redação varia conforme a tradução.",tags:["Aprender"]},
+{data:"2026-12-04",tipo:"Frase",t:"“A vida é breve, a arte é longa.”",autor:"Hipócrates",ord:"hipocrates",ano:"",onde:"",u:"",texto:"Aforismos, I.1 (Cós, Grécia, c. 400 a.C.)",nota:"“Arte” traduz o grego téchne, que inclui o ofício e o conhecimento.",tags:["Saúde"]},
+{data:"2026-12-04",tipo:"Frase",t:"“Que o teu alimento seja o teu remédio, e o teu remédio seja o teu alimento.”",autor:"Hipócrates (atribuição incorreta)",ord:"hipocrates2",ano:"",onde:"",u:"https://repositorio.unbosque.edu.co/items/74bea568-01d7-4a17-b7eb-234d6bb8e22a",texto:"Não consta do Corpus Hipocrático",nota:"Frase muito difundida, mas sem fonte nos textos hipocráticos: uma revisão das obras sobre dieta e alimentação não a encontrou (Cardenas, e-SPEN, 2013). Para os autores hipocráticos, alimento e medicamento eram coisas distintas.",tags:["Saúde"]},
+{data:"2026-12-04",tipo:"Frase",t:"“Deve-se aprender a viver por toda a vida.”",autor:"Sêneca",ord:"seneca",ano:"",onde:"",u:"",texto:"Sobre a brevidade da vida (Roma, c. 49 d.C.)",nota:"A redação varia conforme a tradução.",tags:["Aprender"]},
+{data:"2026-12-04",tipo:"Frase",t:"“A mente não é um vaso a ser enchido, mas um fogo a ser aceso.”",autor:"Plutarco (paráfrase popular)",ord:"plutarco",ano:"",onde:"",u:"https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Moralia/De_auditu*.html",texto:"Sobre o ouvir (Queroneia, Grécia, c. 100 d.C.)",nota:"Paráfrase popular. No original, a mente é comparada à lenha que só precisa ser acesa para pensar de forma independente.",tags:["Aprender"]},
+{data:"2026-12-04",tipo:"Frase",t:"“A dose faz o veneno.”",autor:"Paracelso",ord:"paracelso",ano:"",onde:"",u:"",texto:"Defensio tertia, em Septem Defensiones (Salzburgo, c. 1538)",nota:"Forma resumida (Sola dosis facit venenum) de uma ideia que o autor desenvolve no texto.",tags:["Química"]},
+{data:"2026-12-04",tipo:"Frase",t:"“O livro da natureza está escrito em linguagem matemática.”",autor:"Galileu Galilei",ord:"galileu",ano:"",onde:"",u:"",texto:"O Ensaiador (Roma, 1623)",nota:"Paráfrase do trecho em que ele diz que o universo está escrito em linguagem matemática.",tags:["Ciência"]},
+{data:"2026-12-04",tipo:"Frase",t:"“Nada se perde, nada se cria, tudo se transforma.”",autor:"Antoine Lavoisier",ord:"lavoisier",ano:"",onde:"",u:"",texto:"Tratado elementar de química (Paris, 1789)",nota:"Paráfrase popular do princípio de conservação da massa. Lavoisier escreveu algo próximo, mas não com essas palavras.",tags:["Química"]},
+{data:"2026-12-04",tipo:"Frase",t:"“Ouse saber! Tenha coragem de usar o seu próprio entendimento.”",autor:"Immanuel Kant",ord:"kant",ano:"",onde:"",u:"",texto:"Resposta à pergunta: o que é o Iluminismo? (Königsberg, 1784)",nota:"",tags:["Filosofia"]},
+{data:"2026-12-04",tipo:"Frase",t:"“No campo da observação, o acaso só favorece a mente preparada.”",autor:"Louis Pasteur",ord:"pasteur",ano:"",onde:"",u:"",texto:"Aula inaugural na Faculdade de Ciências de Lille (Lille, França, 1854)",nota:"",tags:["Ciência"]},
+{data:"2026-12-04",tipo:"Frase",t:"“O mais incompreensível do mundo é que ele seja compreensível.”",autor:"Albert Einstein",ord:"einstein",ano:"",onde:"",u:"",texto:"Física e realidade (Filadélfia, EUA, 1936)",nota:"Paráfrase usual de uma frase do artigo, publicado no Journal of the Franklin Institute.",tags:["Ciência"]},
+{data:"2026-12-04",tipo:"Frase",t:"“Afirmações extraordinárias exigem evidências extraordinárias.”",autor:"Carl Sagan",ord:"sagan",ano:"",onde:"",u:"",texto:"Série Cosmos (EUA, 1980)",nota:"",tags:["Ciência"]},
+{data:"2026-12-04",tipo:"Frase",t:"“O primeiro princípio é que você não deve enganar a si mesmo, e você é a pessoa mais fácil de enganar.”",autor:"Richard Feynman",ord:"feynman",ano:"",onde:"",u:"https://calteches.library.caltech.edu/51/2/CargoCult.htm",texto:"Discurso de formatura no Caltech (Pasadena, EUA, 1974)",nota:"",tags:["Ciência"]},
 {data:"2026-11-22",tipo:"Filme",t:"47 Ronin (2013)",ano:"",onde:"YouTube, trailer",u:"https://www.youtube.com/watch?v=WSZ8KJfCkgg",texto:"Título no Brasil: 47 Ronins. Trailer do filme de aventura em 3D inspirado em um dos contos mais conhecidos da cultura japonesa. Keanu Reeves interpreta Kai, um excluído que se une a Oishi, líder dos 47 ronins, na busca de vingança contra o soberano que matou o mestre do grupo. É uma versão fantasiosa da história, e o personagem Kai foi criado para o filme.",nota:"",tags:["História","Japão"]},
 {data:"2026-11-20",tipo:"Jogo",t:"ClassicGameZone: jogos de arcade",ano:"",onde:"classicgamezone.com",u:"https://classicgamezone.com/games?platform=arcade&page=8",texto:"Site que oferece jogos retrô clássicos para jogar gratuitamente no navegador, por meio de emuladores, sem download. Esta página é a 8ª de uma lista de 424 jogos de arcade, com filtros por plataforma, gênero e série.",nota:"",tags:["Jogos retrô"]},
 {data:"2026-11-20",tipo:"Livro",t:"O Chão que Pisamos: 250 milhões de anos de rochas e paisagens em Portugal",ano:"2023",onde:"Casa das Ciências",u:"https://casadasciencias.nloja.com/produto/numero-especial-o-chao-que-pisamos-250-milhoes-de-anos-de-rochas-e-paisagens-em-portugal-2a-edicao/",texto:"Livro de divulgação científica de Nuno Pimentel (2.ª edição, 130 páginas) sobre a evolução geológica de Portugal nos últimos 250 milhões de anos. Mostra como esse percurso ficou registado nas rochas e deu origem às paisagens do país.",nota:"",tags:["Geologia","Portugal"]},
@@ -1728,19 +1748,22 @@ function renderSobre(){
 
 /* Cultura */
 var sC={tipo:""};
-var PLURAL={"Jogo":"Jogos","Livro":"Livros","Filme":"Filmes","Reportagem":"Reportagens","Documentário (série)":"Documentários (séries)"};
+var PLURAL={"Jogo":"Jogos","Livro":"Livros","Filme":"Filmes","Reportagem":"Reportagens","Documentário (série)":"Documentários (séries)","Frase":"Frases"};
 function renderCultura(){
   chips(document.getElementById("chips-cultura"),uniq(CULTURA.map(function(i){return i.tipo;})),sC.tipo,function(v){sC.tipo=v;renderCultura();},"Tudo",PLURAL);
   var ul=document.getElementById("list-cultura");ul.textContent="";
   var chave=function(x){return norm(String(x.t).replace(/^(the|a|an)\s+/i,""));};
   CULTURA.slice().sort(function(a,b){
+    var fa=a.tipo==="Frase",fb=b.tipo==="Frase";
+    if(fa&&fb)return a.ord<b.ord?-1:a.ord>b.ord?1:0;
+    if(fa||fb)return fa?1:-1;
     if(sC.tipo==="Filme"){var ka=chave(a),kb=chave(b);return ka<kb?-1:ka>kb?1:0;}
     return a.data<b.data?1:a.data>b.data?-1:0;
   }).forEach(function(it){
     if(sC.tipo&&it.tipo!==sC.tipo)return;
     var li=el("li","item");
-    li.appendChild(el("div","date",fmtDate(it.data)+" · "+it.tipo));
-    var h=el("h3");h.appendChild(link(it.t,it.u));li.appendChild(h);
+    li.appendChild(el("div","date",it.tipo==="Frase"?it.autor:fmtDate(it.data)+" · "+it.tipo));
+    var h=el("h3");if(it.u)h.appendChild(link(it.t,it.u));else h.appendChild(document.createTextNode(it.t));li.appendChild(h);
     String(it.texto||"").split(/\n\n/).forEach(function(par){if(par)li.appendChild(el("p",null,par));});
     if(it.nota)li.appendChild(el("p","note",it.nota));
     var m=el("div","meta");
@@ -1798,7 +1821,7 @@ function indice(){
   TODOS.forEach(function(i){r.push({tab:"para-todos",t:i.t,u:i.u,d:i.d.replace(/\[([^\]]+)\]\([^)]*\)/g,"$1"),x:[i.p,i.tema,i.f].join(" "),m:i.tema});});
   SEMESTRE.forEach(function(i){r.push({tab:"disciplinas",t:i.t,u:i.u,d:i.d,x:[i.tipo,i.f].join(" "),m:i.tipo});});
   DICAS.forEach(function(i){r.push({tab:abaDe(i.tema),t:i.t,u:i.u,d:i.d,x:[i.tema,i.f].join(" "),m:i.tema});});
-  CULTURA.forEach(function(i){r.push({tab:"cultura",t:i.t,u:i.u,d:i.texto,x:[i.tipo,i.onde,i.nota,(i.tags||[]).join(" ")].join(" "),m:i.tipo});});
+  CULTURA.forEach(function(i){r.push({tab:"cultura",t:i.t,u:i.u,d:i.texto,x:[i.tipo,i.autor,i.onde,i.nota,(i.tags||[]).join(" ")].join(" "),m:i.tipo});});
   SHORTS.forEach(function(i){r.push({tab:"shorts",t:i.t,u:i.u,d:String(i.texto||"").replace(/\[([^\]]+)\]\([^)\s]+\)/g,"$1"),x:[i.grupo,i.onde,i.nota,(i.tags||[]).join(" ")].join(" "),m:i.grupo});});
   BEMESTAR.forEach(function(i){r.push({tab:"bem-estar",t:i.t,u:i.u,d:i.texto,x:[i.grupo,i.onde,i.nota,(i.tags||[]).join(" ")].join(" "),m:i.grupo});});
   TEXTOS.forEach(function(i){r.push({tab:"textos",t:i.t,u:"",d:i.partes.map(function(p){return p.p.replace(/\[([^\]]+)\]\([^)\s]+\)/g,"$1");}).join(" "),x:[i.serie].concat(Array.isArray(i.tema)?i.tema:[i.tema]).join(" "),m:"Texto"});});
