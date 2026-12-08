@@ -103,6 +103,28 @@ input[type=search]{flex:1 1 220px;min-width:0;font:inherit;padding:9px 12px;bord
 .jg-fb .res.ok{color:var(--accent)}
 .jg-prox{font:inherit;font-weight:500;padding:8px 18px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
 .jg-placar{font:600 24px/1.2 var(--display);margin:4px 0 8px}
+/* Conversa */
+.cv-log{display:grid;gap:8px;margin:8px 0 12px}
+.cv-b{max-width:88%;padding:9px 12px;border-radius:14px;border:1px solid var(--line);line-height:1.4}
+.cv-b small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.cv-b.ela{background:var(--soft);justify-self:start;border-bottom-left-radius:4px}
+.cv-b.eu{background:var(--card);border-color:var(--accent);justify-self:end;border-bottom-right-radius:4px}
+.cv-med{margin:6px 0 10px;font-size:13px;color:var(--muted)}
+.cv-bar{height:10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin-top:4px}
+.cv-bar i{display:block;height:100%;background:var(--accent);transition:width .4s}
+.cv-fb{margin:8px 0;padding:10px 12px;border-left:3px solid var(--accent);background:var(--soft);border-radius:0 10px 10px 0;font-size:15px}
+.cv-lic{margin:8px 0 0;padding-left:18px}
+
+/* Detetive */
+.dt-pistas{margin:8px 0 12px;padding-left:22px}
+.dt-pistas li{margin:4px 0}
+.dt-esc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+@media(max-width:520px){.dt-esc{grid-template-columns:1fr}}
+.dt-pts{font-size:13px;color:var(--muted)}
+.jg-area .res{font-weight:600;margin:6px 0}
+.jg-area .res.ok{color:var(--accent)}
+.jg-area .res.no{color:var(--bad)}
+.jg-area .res.neu{color:var(--muted)}
 .texto p.recuo{margin:4px 0 0 20px}
 .texto .datafim{color:var(--muted);font-size:14px;margin-top:18px}
 .item p,.texto p,.intro,.empty{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
@@ -338,6 +360,8 @@ var TODOS=[
 {t:"Jogo: o grupo e você",u:"#jogo-grupo",d:"Conformidade, folga social, efeito espectador e obediência: identifique o experimento ou o autor por trás de cada situação. Leia antes: [Por que seguimos o grupo?](#grupo).",p:"Mostra como o grupo influencia o que pensamos e fazemos, e quais resultados clássicos exigem cautela.",tema:"Jogos",nivel:"Para jogar",l:"pt",f:"Officina STEAM"},
 {t:"Jogo: ciência e história",u:"#jogo-ciencia",d:"Casos de ideias rejeitadas que se confirmaram, e a diferença entre fato, tradição e ficção no caso dos 47 samurais. Leia antes: [Como a ciência muda de ideia?](#ciencia) e [Fato, tradição e ficção: o caso dos 47 samurais](#ronin).",p:"Ajuda a entender como a ciência muda de ideia e a checar o que é documentado.",tema:"Jogos",nivel:"Para jogar",l:"pt",f:"Officina STEAM"},
 {t:"Jogo: tatuagem",u:"#jogo-tatuagem",d:"Da química dos pigmentos aos ritos de passagem: perguntas sobre materiais, autores e conceitos ligados à tatuagem. Leia antes: [O que há dentro da tatuagem](#tatuagem-1) e [Marca pessoal ou sinal de grupo?](#tatuagem-2).",p:"Mostra como um mesmo objeto pode ser estudado pela química e pelas ciências sociais.",tema:"Jogos",nivel:"Para jogar",l:"pt",f:"Officina STEAM"},
+{t:"Jogo: conversa difícil",u:"#jogo-conversa",d:"Converse com uma colega que resiste a mudar um hábito de estudo e veja como cada resposta sua aumenta ou diminui a abertura dela. Leia antes: [Como conversar quando discordamos?](#parte-2).",p:"Mostra, em uma simulação, como perguntas, escuta e respeito à autonomia reduzem a resistência.",tema:"Jogos",nivel:"Para jogar",l:"pt",f:"Officina STEAM"},
+{t:"Jogo: detetive de conceitos",u:"#jogo-detetive",d:"Pistas aparecem uma a uma, e você descobre o conceito ou o experimento de psicologia por trás delas. Leia antes: [Por que seguimos o grupo?](#grupo) e [Por que é tão difícil aceitar que estamos errados?](#parte-1).",p:"Ajuda a reconhecer, com poucas pistas, conceitos clássicos sobre grupo, resistência e mudança.",tema:"Jogos",nivel:"Para jogar",l:"pt",f:"Officina STEAM"},
 {t:"Pioneiras da Ciência: Da Antiguidade à Neurociência",u:"https://www.youtube.com/playlist?list=PLez3LOJfq_QLWNHV4fKQPDfr3CwCsnJ4S",d:"Uma seleção de vídeos curtos e inspiradores sobre mulheres pioneiras que quebraram barreiras na ciência, na engenharia e na exploração espacial. Da Antiguidade às descobertas contemporâneas na neurociência, conheça as trajetórias de figuras históricas e pesquisadoras que abriram caminhos na Química, Geologia, Engenharia Química, Astronomia e Ciências do Cérebro, incluindo destaques fundamentais da ciência brasileira. Playlist com 8 vídeos.",p:"Mostra que a ciência também foi construída por mulheres, inclusive no Brasil.",tema:"Divulgação científica",nivel:"Para começar",l:"pt",f:"YouTube"},
 {t:"Biologia Quântica, Cérebro e Consciência",u:"https://www.youtube.com/playlist?list=PLez3LOJfq_QLuD5HUL7m19GbKLTjRu_Rs",d:"A física quântica pode explicar os segredos da vida? Playlist que reúne palestras e relatos nas fronteiras da Biologia Quântica e da Neurociência. De um lado, o físico Jim Al-Khalili (no TED e no Big Think) mostra como efeitos subatômicos influenciam processos biológicos e a medicina; de outro, o neurocirurgião Dr. Eben Alexander compartilha uma perspectiva provocadora sobre a mente e a consciência além dos limites físicos tradicionais do cérebro. Vale ver a segunda perspectiva com espírito crítico: a ideia de uma consciência independente do cérebro não é consenso na neurociência.",p:"Separa o que a ciência já mostra sobre a quântica na vida do que ainda é especulação sobre a consciência.",tema:"Divulgação científica",nivel:"Intermediário",l:"en",f:"YouTube"},
 {t:"All Documentaries of Jim Al-Khalili",u:"https://www.youtube.com/playlist?list=PLmaqaZoEaBONdWb3BuJPHy189Us_wq1d6",d:"Coletânea com mais de 30 documentários da BBC, palestras na Royal Institution e debates científicos conduzidos pelo físico teórico Jim Al-Khalili, em cinco eixos. Física quântica e estrutura da matéria: a história do átomo (Atom), o embate entre Einstein e Bohr e o entrelaçamento quântico. Termodinâmica, energia e cosmologia: Order and Disorder, Light and Dark, Gravity and Me e a física das viagens no tempo. Biologia quântica: Quantum Life. História da ciência e legado árabe: Science & Islam, Al-Khwarizmi e o legado de Alan Turing. Fronteiras do futuro e sociedade: conversas com Brian Cox e Richard Dawkins e debates sobre inteligência artificial, astrobiologia e diversidade na ciência.",p:"Percorre a física moderna e a história da ciência com um divulgador de referência.",tema:"Divulgação científica",nivel:"Para começar",l:"en",f:"YouTube"},
@@ -810,7 +834,7 @@ var TEXTOS=[{
   "id": "parte-2",
  "data": "2026-11-29",
  "fim": true,
- "jogo": "jogo",
+ "jogo": ["jogo", "jogo-conversa"],
  "pub": "2026-11-29",
  "atual": "2026-11-30",
  "partes": [
@@ -856,6 +880,7 @@ var TEXTOS=[{
  "ord": 6,
  "epi": "*“O primeiro princípio é que você não deve enganar a si mesmo, e você é a pessoa mais fácil de enganar.”*\nRichard Feynman, discurso de formatura no Caltech (Pasadena, EUA, 1974).",
   "id": "parte-1",
+ "jogo": "jogo-detetive",
  "data": "2026-11-22",
  "fim": true,
  "pub": "2026-11-22",
@@ -1224,167 +1249,12 @@ function renderTextos(){
   TEXTOS.slice().sort(function(a,b){return (a.ord||99)-(b.ord||99);}).forEach(function(x){
     if(sTx.tema&&temasDe(x).indexOf(sTx.tema)<0)return;
     box.appendChild(textoArtigo(x,true));
-    if(x.jogo)box.appendChild(jogoCard(JOGOS[x.jogo]));
+    if(x.jogo)[].concat(x.jogo).forEach(function(id){box.appendChild(jogoCard(JOGOS[id]));});
   });
 }
 /* Jogo: que viés é esse? (o[0] é a resposta correta; as alternativas são embaralhadas) */
-var JOGO=[{"s": "Marina diz ao irmão: “Você precisa parar com esse açúcar, é óbvio que faz mal.” Ele já pensava em reduzir, mas passa a exagerar nos doces só para não parecer que obedeceu.", "o": ["Reatância psicológica", "Dissonância cognitiva", "Ponto cego do viés", "Efeito da influência contínua", "Autoafirmação"], "e": "Reatância psicológica (Jack Brehm, 1966). Quando uma explicação soa como ordem, a recusa vira um jeito de afirmar autonomia, mesmo contra o que a pessoa já pensava."}, {"s": "Depois de comprar um carro caro, Ana lê que o modelo tem problemas frequentes. Incomodada, passa a repetir que as falhas são raras e que a compra compensa. O desconforto de ter feito uma escolha que a nova informação contradiz leva Ana a reinterpretar os fatos.", "o": ["Dissonância cognitiva", "Reatância psicológica", "Raciocínio motivado", "Reflexo de Semmelweis", "Entrevista motivacional"], "e": "Dissonância cognitiva (Leon Festinger, 1957): o desconforto de manter uma crença ou escolha diante de uma evidência contrária. Para aliviá-lo, podemos mudar de ideia ou, como Ana, reinterpretar a evidência. Está próxima do raciocínio motivado, mas o que a define aqui é o desconforto entre duas ideias em conflito."}, {"s": "Lucas quer muito concluir que seu projeto é viável. Ótimo com números, monta uma planilha sofisticada que, com premissas escolhidas a dedo, justifica exatamente essa conclusão.", "o": ["Raciocínio motivado", "Viés de confirmação", "Ilusão de profundidade explicativa", "Poder simbólico", "Efeito da influência contínua"], "e": "Raciocínio motivado (Ziva Kunda, 1990): usamos a inteligência para chegar à conclusão que já queríamos, desde que consigamos construir justificativas que pareçam razoáveis. Diferente do viés de confirmação, o foco aqui é fabricar a justificativa, e não apenas selecionar o que se vê."}, {"s": "Júlia acha que o novo estagiário é desatento. Passa a notar cada pequeno deslize dele e quase não registra as vezes em que ele foi cuidadoso.", "o": ["Viés de confirmação", "Assimilação enviesada", "Reatância psicológica", "Efeito backfire", "Autoafirmação"], "e": "Viés de confirmação (termo associado a Peter Wason, que em 1960 criou a tarefa 2-4-6): tendência a buscar e valorizar o que confirma o que já pensamos. Não é assimilação enviesada, porque aqui não há dois lados lendo a mesma evidência mista."}, {"s": "Dois colegas com opiniões opostas sobre mudar o horário de trabalho leem o mesmo relatório, com dados a favor e contra. Cada um acha sólidos os dados que apoiam sua posição, critica os outros e termina ainda mais convicto.", "o": ["Assimilação enviesada", "Viés de confirmação", "Reatância psicológica", "Ilusão de profundidade explicativa", "Entrevista motivacional"], "e": "Assimilação enviesada (Charles Lord, Lee Ross e Mark Lepper, 1979): diante da mesma evidência mista, cada lado aceita o que o favorece e critica o que o contraria, e a discordância pode aumentar. Estudos posteriores indicam que essa polarização é real, mas menos frequente do que se pensava."}, {"s": "Ao discutir um tema, Rafael aponta com precisão como os interesses e as crenças do outro distorcem seu julgamento, mas está convencido de que o próprio julgamento é objetivo.", "o": ["Ponto cego do viés", "Raciocínio motivado", "Reflexo de Semmelweis", "Autoafirmação", "Entrevista motivacional"], "e": "Ponto cego do viés (Emily Pronin, Daniel Lin e Lee Ross, 2002): reconhecemos o efeito dos vieses nos outros, mas quase nunca em nós. Entre as causas estão confiar demais na própria introspecção e achar que enxergamos a realidade como ela é."}, {"s": "Perguntada se sabe como funciona um zíper, Carla diz que entende muito bem. Quando precisa explicar passo a passo, percebe que sabe bem menos do que pensava.", "o": ["Ilusão de profundidade explicativa", "Ponto cego do viés", "Dissonância cognitiva", "Efeito backfire", "Poder simbólico"], "e": "Ilusão de profundidade explicativa (Leonid Rozenblit e Frank Keil, 2002): achamos que entendemos algo em detalhes até tentarmos explicá-lo. Por isso, explicar com as próprias palavras é um bom teste de compreensão."}, {"s": "Uma equipe rejeita de imediato um novo procedimento de segurança, apenas porque ele contraria o modo como sempre trabalhou, apesar dos dados favoráveis.", "o": ["Reflexo de Semmelweis", "Reatância psicológica", "Dissonância cognitiva", "Cognição protetora da identidade", "Assimilação enviesada"], "e": "Reflexo de Semmelweis: a rejeição automática de uma ideia nova porque ela contraria o que já se sabe. O nome vem de Ignaz Semmelweis, que em 1847 propôs lavar as mãos para reduzir mortes no parto e foi ignorado. Não é reatância, porque ninguém impôs nada: a ideia é rejeitada por contrariar o hábito."}, {"s": "Um jornal publica que uma fábrica causou um incêndio. Depois, desmente a notícia, mas sem dizer qual foi a causa. Mesmo assim, muitos leitores continuam falando da fábrica ao comentar o caso.", "o": ["Efeito da influência contínua", "Efeito backfire", "Viés de confirmação", "Reflexo de Semmelweis", "Autoafirmação"], "e": "Efeito da influência contínua (revisão de Stephan Lewandowsky e colegas, 2012): uma informação errada continua afetando o raciocínio mesmo depois de corrigida. Oferecer uma explicação alternativa, que preencha a lacuna deixada pela correção, ajuda."}, {"s": "Antes de uma conversa difícil sobre erros em um projeto, a chefe lembra a Paulo, com sinceridade, o quanto sua dedicação e sua criatividade são valorizadas. Paulo, que costumava reagir na defensiva, ouve as críticas com mais abertura.", "o": ["Autoafirmação", "Entrevista motivacional", "Reatância psicológica", "Dissonância cognitiva", "Raciocínio motivado"], "e": "Autoafirmação (teoria associada a Claude Steele; estudo de Geoffrey Cohen, Joshua Aronson e Steele, 2000): quando o valor da pessoa como um todo está reconhecido, ela se sente menos ameaçada e fica mais aberta a evidências contrárias. Funciona melhor quando o reconhecimento é sincero."}, {"s": "Em vez de listar argumentos para convencer um amigo a mudar um hábito, Bruno faz perguntas abertas, escuta com atenção e deixa que o próprio amigo diga por que gostaria de mudar.", "o": ["Entrevista motivacional", "Autoafirmação", "Reatância psicológica", "Ilusão de profundidade explicativa", "Efeito da influência contínua"], "e": "Entrevista motivacional (William Miller e Stephen Rollnick): estilo de conversa colaborativo, criado para a saúde, que fortalece a motivação da própria pessoa. As razões para mudar tendem a convencer mais quando vêm de quem muda."}, {"s": "Dois grupos com identidades diferentes analisam o mesmo gráfico. Mesmo muito hábeis com números, chegam a conclusões opostas, e o domínio dos dados parece servir para defender a posição do grupo.", "o": ["Cognição protetora da identidade", "Teoria da identidade social", "Ilusão de profundidade explicativa", "Poder simbólico", "Entrevista motivacional"], "e": "Cognição protetora da identidade (Dan Kahan): usamos nossas habilidades para proteger a identidade ligada ao grupo. A teoria da identidade social, de Tajfel e Turner, explica por que o grupo é tão importante para quem somos, mas o raciocínio que defende essa identidade é o foco aqui. Esse resultado ainda é debatido na pesquisa."}, {"s": "A mesma explicação correta é aceita sem resistência quando vem de um professor, na sala de aula, mas é recusada quando vem de um desconhecido, em uma conversa. O que pesa é o reconhecimento da autoridade de quem fala.", "o": ["Poder simbólico", "Reatância psicológica", "Ponto cego do viés", "Efeito backfire", "Efeito da influência contínua"], "e": "Poder simbólico (Pierre Bourdieu): o efeito de um discurso depende da posição de quem fala e do reconhecimento coletivo da sua autoridade. Na sala de aula esse reconhecimento já vem combinado, e fora dela precisa ser construído."}, {"s": "Ao receber uma correção com dados, algumas pessoas passam a acreditar ainda mais no erro original. O fenômeno foi descrito em 2010, mas estudos posteriores, com milhares de participantes, indicam que ele é raro.", "o": ["Efeito backfire", "Efeito da influência contínua", "Assimilação enviesada", "Reatância psicológica", "Dissonância cognitiva"], "e": "Efeito backfire (Brendan Nyhan e Jason Reifler, 2010). Estudos posteriores, como o de Thomas Wood e Ethan Porter (2019), não o encontraram na maioria dos casos. Por isso, corrigir bem costuma funcionar."}, {"s": "Ao discordar de um colega, Sofia diz: “Pode ser que eu esteja errada, ou que só tenha parte da resposta. O que você viu que eu não vi?”", "o": ["Humildade epistêmica", "Autoafirmação", "Reatância psicológica", "Raciocínio motivado", "Poder simbólico"], "e": "Humildade epistêmica (ou intelectual): reconhecer os limites do próprio conhecimento, inclusive de quem está corrigindo. Uma correção que mostra essa disposição convida o outro a fazer o mesmo."}, {"s": "A dissonância cognitiva, o desconforto de manter uma crença diante de uma evidência contrária, está associada a qual autor?", "o": ["Leon Festinger", "Jack Brehm", "Ziva Kunda", "Pierre Bourdieu", "Emily Pronin"], "e": "Leon Festinger, em 1957. Jack Brehm, que foi seu orientando, propôs depois a teoria da reatância."}, {"s": "Quem propôs, em 1966, a teoria da reatância psicológica?", "o": ["Jack Brehm", "Leon Festinger", "Henri Tajfel", "Lee Ross", "Peter Wason"], "e": "Jack Brehm, em “A Theory of Psychological Reactance” (1966): quando sentimos que nossa liberdade está ameaçada, queremos recuperá-la."}, {"s": "A ilusão de profundidade explicativa foi descrita, em 2002, por quais autores?", "o": ["Leonid Rozenblit e Frank Keil", "Charles Lord e Mark Lepper", "William Miller e Stephen Rollnick", "Brendan Nyhan e Jason Reifler", "Henri Tajfel e John Turner"], "e": "Leonid Rozenblit e Frank Keil, da Universidade Yale, em um artigo de 2002 na revista Cognitive Science."}, {"s": "A ideia de que parte da nossa identidade vem dos grupos a que pertencemos é central em qual teoria?", "o": ["Teoria da identidade social, de Tajfel e Turner", "Teoria da reatância, de Brehm", "Dissonância cognitiva, de Festinger", "Ponto cego do viés, de Pronin", "Entrevista motivacional, de Miller e Rollnick"], "e": "Teoria da identidade social (Henri Tajfel e John Turner, 1979): definimos parte de quem somos pelos grupos a que pertencemos, o que ajuda a explicar por que discordar do grupo pode parecer traição."}, {"s": "Ziva Kunda, em um artigo de 1990, é lembrada por qual conceito?", "o": ["Raciocínio motivado", "Viés de confirmação", "Reatância psicológica", "Ponto cego do viés", "Poder simbólico"], "e": "Raciocínio motivado: usamos a inteligência para chegar à conclusão desejada, desde que consigamos construir justificativas que pareçam razoáveis. O artigo é “The Case for Motivated Reasoning”, de 1990."}];
-var JOGO_G=[
- {
-  "s": "Em uma reunião, todos os colegas dão a mesma resposta, claramente errada, para um problema simples. Ao ser perguntado, Paulo concorda, embora perceba o erro, para não se destacar.",
-  "o": [
-   "Conformidade (experimento de Asch)",
-   "Obediência à autoridade (experimento de Milgram)",
-   "Efeito espectador",
-   "Folga social",
-   "Efeito Köhler"
-  ],
-  "e": "Conformidade (Solomon Asch, 1951): acompanhar a maioria mesmo percebendo que ela está errada. Não é obediência, porque ninguém deu uma ordem: a pressão vem do grupo."
- },
- {
-  "s": "Em um trabalho em grupo com nota única, em que ninguém sabe quanto cada um contribuiu, Lia faz menos do que faria se estivesse sozinha.",
-  "o": [
-   "Folga social",
-   "Efeito Köhler",
-   "Conformidade",
-   "Efeito espectador",
-   "Obediência à autoridade"
-  ],
-  "e": "Folga social (*social loafing*): o esforço individual cai quando a contribuição de cada um não é identificada. Foi observada por Ringelmann (1913) e nomeada por Latané, Williams e Harkins (1979)."
- },
- {
-  "s": "Em uma equipe de laboratório, o aluno com menos experiência passa a se esforçar mais para não atrasar os colegas.",
-  "o": [
-   "Efeito Köhler",
-   "Folga social",
-   "Conformidade",
-   "Efeito espectador",
-   "Experimento da Prisão de Stanford"
-  ],
-  "e": "Efeito Köhler: o integrante mais fraco se esforça mais para não ser o elo fraco do grupo. É o oposto da folga social, em que o grupo diminui o esforço."
- },
- {
-  "s": "Em um ponto de ônibus cheio, alguém passa mal. Cada pessoa olha para as outras e ninguém se mexe, cada uma supondo que outra já chamou ajuda.",
-  "o": [
-   "Efeito espectador (difusão de responsabilidade)",
-   "Folga social",
-   "Conformidade",
-   "Obediência à autoridade",
-   "Efeito Köhler"
-  ],
-  "e": "Efeito espectador, explicado pela difusão de responsabilidade (Darley e Latané, 1968). Parece com a folga social, mas aquela trata do esforço em uma tarefa compartilhada, e este trata de ajudar em uma emergência."
- },
- {
-  "s": "Um técnico continua um procedimento que incomoda outra pessoa, mesmo discordando, porque o responsável de jaleco insiste que o protocolo exige continuar.",
-  "o": [
-   "Obediência à autoridade (experimento de Milgram)",
-   "Conformidade",
-   "Efeito espectador",
-   "Efeito Köhler",
-   "Folga social"
-  ],
-  "e": "Obediência à autoridade (Stanley Milgram, 1963): seguir a ordem de uma figura de autoridade mesmo com desconforto. A diferença para a conformidade é que aqui há uma ordem direta."
- },
- {
-  "s": "Quem realizou, em 1951, o experimento das linhas sobre conformidade?",
-  "o": [
-   "Solomon Asch",
-   "Stanley Milgram",
-   "Philip Zimbardo",
-   "Bibb Latané",
-   "Otto Köhler"
-  ],
-  "e": "Solomon Asch. Milgram estudou a obediência, Zimbardo a Prisão de Stanford e Latané, junto com Darley, o efeito espectador."
- },
- {
-  "s": "O efeito espectador foi estudado em laboratório, em 1968, por quais pesquisadores?",
-  "o": [
-   "John Darley e Bibb Latané",
-   "Solomon Asch e Stanley Milgram",
-   "Max Ringelmann e Otto Köhler",
-   "Philip Zimbardo e Craig Haney",
-   "Rod Bond e Peter Smith"
-  ],
-  "e": "John Darley e Bibb Latané, inspirados pelo caso Kitty Genovese. O estudo de 1968 mostrou que a presença de outras pessoas reduz a chance de cada uma ajudar."
- },
- {
-  "s": "Qual foi a conclusão da revisão de Bond e Smith (1996) sobre os estudos do tipo Asch?",
-  "o": [
-   "A conformidade é maior em culturas mais coletivistas e diminuiu nos Estados Unidos desde os anos 1950",
-   "A conformidade é igual em todas as culturas e épocas",
-   "A conformidade é maior em culturas individualistas",
-   "A conformidade desapareceu por completo",
-   "A conformidade só aparece em estudantes universitários"
-  ],
-  "e": "A revisão de 133 estudos, em 17 países, indica diferenças culturais e uma queda ao longo do tempo nos Estados Unidos. Por isso, não se deve tratar os resultados de Asch como uma lei fixa."
- },
- {
-  "s": "Qual crítica recente se faz ao experimento da Prisão de Stanford (Zimbardo, 1971)?",
-  "o": [
-   "Arquivos indicam que os “guardas” receberam orientações sobre como agir, o que enfraquece a ideia de comportamento espontâneo",
-   "Ele foi repetido sem diferenças em dezenas de países",
-   "Ele mostrou que o ambiente não influencia o comportamento",
-   "Ele foi realizado apenas com crianças",
-   "Ele nunca foi publicado"
-  ],
-  "e": "Thibault Le Texier (2019) analisou os arquivos do estudo e apontou orientações dadas aos guardas. Por isso o experimento é hoje citado com cautela."
- },
- {
-  "s": "O que se sabe hoje sobre o caso Kitty Genovese (1964)?",
-  "o": [
-   "O relato clássico das 38 testemunhas passivas foi exagerado; houve quem tentasse ajudar",
-   "Foi confirmado que 38 pessoas viram tudo e nada fizeram",
-   "O caso nunca aconteceu",
-   "Foi o primeiro experimento de Asch",
-   "Aconteceu em 1984, e não em 1964"
-  ],
-  "e": "Uma revisão de Manning, Levine e Collins (2007) concluiu que o relato foi exagerado pela imprensa. O efeito espectador, porém, continua demonstrado em laboratório."
- },
- {
-  "s": "O que a revisão de 2011, liderada por Peter Fischer, indica sobre o efeito espectador em emergências com perigo evidente?",
-  "o": [
-   "Ele diminui bastante: as pessoas tendem a ajudar mesmo com outras presentes",
-   "Ele aumenta",
-   "Ele ocorre sempre da mesma forma",
-   "Ele só ocorre com crianças",
-   "Ele não foi estudado"
-  ],
-  "e": "Quando o perigo é claro, a ajuda é mais frequente. O efeito é mais forte quando a situação é ambígua e não se sabe se alguém precisa de ajuda."
- },
- {
-  "s": "Na versão mais conhecida do experimento de Milgram (1963), qual proporção dos participantes chegou ao choque máximo?",
-  "o": [
-   "Cerca de dois terços (26 de 40)",
-   "Menos de 5%",
-   "Cerca de 10%",
-   "Cerca de 20%",
-   "Todos"
-  ],
-  "e": "Cerca de dois terços. Análises posteriores dos arquivos, porém, discutem o quanto os participantes acreditavam que os choques eram reais."
- },
- {
-  "s": "O efeito Köhler leva o nome de qual pesquisador?",
-  "o": [
-   "Otto Köhler",
-   "Wolfgang Köhler",
-   "Solomon Asch",
-   "Max Ringelmann",
-   "Bibb Latané"
-  ],
-  "e": "Otto Köhler, psicólogo alemão dos anos 1920. Não confunda com Wolfgang Köhler, da psicologia da Gestalt."
- },
- {
-  "s": "Quem deu o nome de “folga social” (*social loafing*), em 1979, ao fenômeno observado antes por Ringelmann?",
-  "o": [
-   "Latané, Williams e Harkins",
-   "Asch e Milgram",
-   "Darley e Zimbardo",
-   "Bond e Smith",
-   "Otto Köhler"
-  ],
-  "e": "Bibb Latané, Kipling Williams e Stephen Harkins, em um estudo em que os voluntários gritavam e batiam palmas sozinhos e em grupo. Ringelmann observou o efeito com cordas, em experimentos publicados em 1913."
- }
-];
+var JOGO=[{"s": "Marina diz ao irmão: “Você precisa parar com esse açúcar, é óbvio que faz mal.” Ele já pensava em reduzir, mas passa a exagerar nos doces só para não parecer que obedeceu.", "o": ["Reatância psicológica", "Dissonância cognitiva", "Ponto cego do viés", "Efeito da influência contínua", "Autoafirmação"], "e": "Reatância psicológica (Jack Brehm, 1966). Quando uma explicação soa como ordem, a recusa vira um jeito de afirmar autonomia, mesmo contra o que a pessoa já pensava."}, {"s": "Depois de comprar um carro caro, Ana lê que o modelo tem problemas frequentes. Incomodada, passa a repetir que as falhas são raras e que a compra compensa. O desconforto de ter feito uma escolha que a nova informação contradiz leva Ana a reinterpretar os fatos.", "o": ["Dissonância cognitiva", "Reatância psicológica", "Raciocínio motivado", "Reflexo de Semmelweis", "Entrevista motivacional"], "e": "Dissonância cognitiva (Leon Festinger, 1957): o desconforto de manter uma crença ou escolha diante de uma evidência contrária. Para aliviá-lo, podemos mudar de ideia ou, como Ana, reinterpretar a evidência. Está próxima do raciocínio motivado, mas o que a define aqui é o desconforto entre duas ideias em conflito."}, {"s": "Lucas quer muito concluir que seu projeto é viável. Ótimo com números, monta uma planilha sofisticada que, com premissas escolhidas a dedo, justifica exatamente essa conclusão.", "o": ["Raciocínio motivado", "Viés de confirmação", "Ilusão de profundidade explicativa", "Poder simbólico", "Efeito da influência contínua"], "e": "Raciocínio motivado (Ziva Kunda, 1990): usamos a inteligência para chegar à conclusão que já queríamos, desde que consigamos construir justificativas que pareçam razoáveis. Diferente do viés de confirmação, o foco aqui é fabricar a justificativa, e não apenas selecionar o que se vê."}, {"s": "Júlia acha que o novo estagiário é desatento. Passa a notar cada pequeno deslize dele e quase não registra as vezes em que ele foi cuidadoso.", "o": ["Viés de confirmação", "Assimilação enviesada", "Reatância psicológica", "Efeito backfire", "Autoafirmação"], "e": "Viés de confirmação (termo associado a Peter Wason, que em 1960 criou a tarefa 2-4-6): tendência a buscar e valorizar o que confirma o que já pensamos. Não é assimilação enviesada, porque aqui não há dois lados lendo a mesma evidência mista."}, {"s": "Dois colegas com opiniões opostas sobre mudar o horário de trabalho leem o mesmo relatório, com dados a favor e contra. Cada um acha sólidos os dados que apoiam sua posição, critica os outros e termina ainda mais convicto.", "o": ["Assimilação enviesada", "Viés de confirmação", "Reatância psicológica", "Ilusão de profundidade explicativa", "Entrevista motivacional"], "e": "Assimilação enviesada (Charles Lord, Lee Ross e Mark Lepper, 1979): diante da mesma evidência mista, cada lado aceita o que o favorece e critica o que o contraria, e a discordância pode aumentar. Estudos posteriores indicam que essa polarização é real, mas menos frequente do que se pensava."}, {"s": "Ao discutir um tema, Rafael aponta com precisão como os interesses e as crenças do outro distorcem seu julgamento, mas está convencido de que o próprio julgamento é objetivo.", "o": ["Ponto cego do viés", "Raciocínio motivado", "Reflexo de Semmelweis", "Autoafirmação", "Entrevista motivacional"], "e": "Ponto cego do viés (Emily Pronin, Daniel Lin e Lee Ross, 2002): reconhecemos o efeito dos vieses nos outros, mas quase nunca em nós. Entre as causas estão confiar demais na própria introspecção e achar que enxergamos a realidade como ela é."}, {"s": "Perguntada se sabe como funciona um zíper, Carla diz que entende muito bem. Quando precisa explicar passo a passo, percebe que sabe bem menos do que pensava.", "o": ["Ilusão de profundidade explicativa", "Ponto cego do viés", "Dissonância cognitiva", "Efeito backfire", "Poder simbólico"], "e": "Ilusão de profundidade explicativa (Leonid Rozenblit e Frank Keil, 2002): achamos que entendemos algo em detalhes até tentarmos explicá-lo. Por isso, explicar com as próprias palavras é um bom teste de compreensão."}, {"s": "Uma equipe rejeita de imediato um novo procedimento de segurança, apenas porque ele contraria o modo como sempre trabalhou, apesar dos dados favoráveis.", "o": ["Reflexo de Semmelweis", "Reatância psicológica", "Dissonância cognitiva", "Cognição protetora da identidade", "Assimilação enviesada"], "e": "Reflexo de Semmelweis: a rejeição automática de uma ideia nova porque ela contraria o que já se sabe. O nome vem de Ignaz Semmelweis, que em 1847 propôs lavar as mãos para reduzir mortes no parto e foi ignorado. Não é reatância, porque ninguém impôs nada: a ideia é rejeitada por contrariar o hábito."}, {"s": "Um jornal publica que uma fábrica causou um incêndio. Depois, desmente a notícia, mas sem dizer qual foi a causa. Mesmo assim, muitos leitores continuam falando da fábrica ao comentar o caso.", "o": ["Efeito da influência contínua", "Efeito backfire", "Viés de confirmação", "Reflexo de Semmelweis", "Autoafirmação"], "e": "Efeito da influência contínua (revisão de Stephan Lewandowsky e colegas, 2012): uma informação errada continua afetando o raciocínio mesmo depois de corrigida. Oferecer uma explicação alternativa, que preencha a lacuna deixada pela correção, ajuda."}, {"s": "Antes de uma conversa difícil sobre erros em um projeto, a chefe lembra a Paulo, com sinceridade, o quanto sua dedicação e sua criatividade são valorizadas. Paulo, que costumava reagir na defensiva, ouve as críticas com mais abertura.", "o": ["Autoafirmação", "Entrevista motivacional", "Reatância psicológica", "Dissonância cognitiva", "Raciocínio motivado"], "e": "Autoafirmação (teoria associada a Claude Steele; estudo de Geoffrey Cohen, Joshua Aronson e Steele, 2000): quando o valor da pessoa como um todo está reconhecido, ela se sente menos ameaçada e fica mais aberta a evidências contrárias. Funciona melhor quando o reconhecimento é sincero."}, {"s": "Em vez de listar argumentos para convencer um amigo a mudar um hábito, Bruno faz perguntas abertas, escuta com atenção e deixa que o próprio amigo diga por que gostaria de mudar.", "o": ["Entrevista motivacional", "Autoafirmação", "Reatância psicológica", "Ilusão de profundidade explicativa", "Efeito da influência contínua"], "e": "Entrevista motivacional (William Miller e Stephen Rollnick): estilo de conversa colaborativo, criado para a saúde, que fortalece a motivação da própria pessoa. As razões para mudar tendem a convencer mais quando vêm de quem muda."}, {"s": "Dois grupos com identidades diferentes analisam o mesmo gráfico. Mesmo muito hábeis com números, chegam a conclusões opostas, e o domínio dos dados parece servir para defender a posição do grupo.", "o": ["Cognição protetora da identidade", "Teoria da identidade social", "Ilusão de profundidade explicativa", "Poder simbólico", "Entrevista motivacional"], "e": "Cognição protetora da identidade (Dan Kahan): usamos nossas habilidades para proteger a identidade ligada ao grupo. A teoria da identidade social, de Tajfel e Turner, explica por que o grupo é tão importante para quem somos, mas o raciocínio que defende essa identidade é o foco aqui. Esse resultado ainda é debatido na pesquisa."}, {"s": "A mesma explicação correta é aceita sem resistência quando vem de um professor, na sala de aula, mas é recusada quando vem de um desconhecido, em uma conversa. O que pesa é o reconhecimento da autoridade de quem fala.", "o": ["Poder simbólico", "Reatância psicológica", "Ponto cego do viés", "Efeito backfire", "Efeito da influência contínua"], "e": "Poder simbólico (Pierre Bourdieu): o efeito de um discurso depende da posição de quem fala e do reconhecimento coletivo da sua autoridade. Na sala de aula esse reconhecimento já vem combinado, e fora dela precisa ser construído."}, {"s": "Ao receber uma correção com dados, algumas pessoas passam a acreditar ainda mais no erro original. O fenômeno foi descrito em 2010, mas estudos posteriores, com milhares de participantes, indicam que ele é raro.", "o": ["Efeito backfire", "Efeito da influência contínua", "Assimilação enviesada", "Reatância psicológica", "Dissonância cognitiva"], "e": "Efeito backfire (Brendan Nyhan e Jason Reifler, 2010). Estudos posteriores, como o de Thomas Wood e Ethan Porter (2019), não o encontraram na maioria dos casos. Por isso, corrigir bem costuma funcionar."}, {"s": "Ao discordar de um colega, Sofia diz: “Pode ser que eu esteja errada, ou que só tenha parte da resposta. O que você viu que eu não vi?”", "o": ["Humildade epistêmica", "Autoafirmação", "Reatância psicológica", "Raciocínio motivado", "Poder simbólico"], "e": "Humildade epistêmica (ou intelectual): reconhecer os limites do próprio conhecimento, inclusive de quem está corrigindo. Uma correção que mostra essa disposição convida o outro a fazer o mesmo."}, {"s": "A dissonância cognitiva, o desconforto de manter uma crença diante de uma evidência contrária, está associada a qual autor?", "o": ["Leon Festinger", "Jack Brehm", "Ziva Kunda", "Pierre Bourdieu", "Emily Pronin"], "e": "Leon Festinger, em 1957. Jack Brehm, que foi seu orientando, propôs depois a teoria da reatância."}, {"s": "Quem propôs, em 1966, a teoria da reatância psicológica?", "o": ["Jack Brehm", "Leon Festinger", "Henri Tajfel", "Lee Ross", "Peter Wason"], "e": "Jack Brehm, em “A Theory of Psychological Reactance” (1966): quando sentimos que nossa liberdade está ameaçada, queremos recuperá-la."}, {"s": "A ilusão de profundidade explicativa foi descrita, em 2002, por quais autores?", "o": ["Leonid Rozenblit e Frank Keil", "Charles Lord e Mark Lepper", "William Miller e Stephen Rollnick", "Brendan Nyhan e Jason Reifler", "Henri Tajfel e John Turner"], "e": "Leonid Rozenblit e Frank Keil, da Universidade Yale, em um artigo de 2002 na revista Cognitive Science."}, {"s": "A ideia de que parte da nossa identidade vem dos grupos a que pertencemos é central em qual teoria?", "o": ["Teoria da identidade social, de Tajfel e Turner", "Teoria da reatância, de Brehm", "Dissonância cognitiva, de Festinger", "Ponto cego do viés, de Pronin", "Entrevista motivacional, de Miller e Rollnick"], "e": "Teoria da identidade social (Henri Tajfel e John Turner, 1979): definimos parte de quem somos pelos grupos a que pertencemos, o que ajuda a explicar por que discordar do grupo pode parecer traição."}, {"s": "Ziva Kunda, em um artigo de 1990, é lembrada por qual conceito?", "o": ["Raciocínio motivado", "Viés de confirmação", "Reatância psicológica", "Ponto cego do viés", "Poder simbólico"], "e": "Raciocínio motivado: usamos a inteligência para chegar à conclusão desejada, desde que consigamos construir justificativas que pareçam razoáveis. O artigo é “The Case for Motivated Reasoning”, de 1990."}, {"s": "A sigla OARS, usada na entrevista motivacional, reúne quais quatro habilidades?", "o": ["Perguntas abertas, afirmação, escuta reflexiva e síntese", "Objetivos, argumentos, resultados e sanções", "Observar, avaliar, rebater e sugerir", "Ouvir, aceitar, repetir e silenciar", "Orientar, alertar, reforçar e supervisionar"], "e": "OARS vem do inglês: Open questions, Affirmation, Reflective listening e Summarizing. Na entrevista motivacional (Miller e Rollnick), essas habilidades reduzem a resistência e preservam a autonomia de quem fala."}, {"s": "Na tarefa 2-4-6 de Peter Wason (1960), as pessoas precisavam descobrir uma regra a partir de uma sequência de números. O que tendiam a fazer?", "o": ["Testar exemplos que confirmavam a regra que já tinham em mente, em vez de tentar refutá-la", "Testar apenas sequências decrescentes", "Desistir assim que recebiam a primeira resposta", "Pedir que o pesquisador dissesse a regra", "Testar ao acaso, sem ter nenhuma hipótese"], "e": "O estudo ficou clássico como demonstração do viés de confirmação: em vez de procurar exemplos que poderiam mostrar que a hipótese estava errada, as pessoas buscavam os que a confirmavam."}, {"s": "No estudo “Quando a profecia falha” (Festinger, Riecken e Schachter, 1956), o fim do mundo previsto por um grupo não aconteceu. O que se observou nos membros que permaneceram no grupo?", "o": ["Reinterpretaram o fato e passaram a divulgar mais a crença", "Abandonaram a crença imediatamente e pediram desculpas", "Passaram a exigir provas dos líderes", "Concluíram que haviam sido enganados e deixaram o grupo", "Esqueceram a previsão, sem qualquer desconforto"], "e": "É um dos estudos clássicos sobre dissonância cognitiva: diante da evidência contrária, em vez de mudar a crença, muitos a reinterpretaram e a defenderam com mais força."}, {"s": "Uma escola proíbe um jogo no recreio e, em poucos dias, mais alunos passam a querer jogá-lo. Que conceito ajuda a explicar essa reação?", "o": ["Reatância psicológica", "Dissonância cognitiva", "Ponto cego do viés", "Poder simbólico", "Efeito da influência contínua"], "e": "Reatância psicológica (Jack Brehm, 1966): quando sentimos que nossa liberdade de escolha está ameaçada, tendemos a querer recuperá-la, e a opção proibida costuma ficar mais atraente."}, {"s": "Um amigo diz: “Eu sei que deveria me exercitar, mas não tenho tempo.” Qual resposta é um exemplo de escuta reflexiva?", "o": ["“Você quer se exercitar, mas a falta de tempo pesa.”", "“Então acorde mais cedo, é só se organizar.”", "“Por que você nunca arruma tempo?”", "“Todo mundo tem tempo, é questão de prioridade.”", "“Você precisa começar hoje mesmo.”"], "e": "Escuta reflexiva é devolver, sem julgar, o que se ouviu. Isso mostra compreensão e ajuda a pessoa a ouvir as duas partes do que disse: o desejo de mudar e a dificuldade. Conselhos e cobranças tendem a gerar o “sim, mas…”."}, {"s": "Qual formulação de um pedido tende a provocar menos reatância?", "o": ["Oferecer opções e lembrar que a decisão é da pessoa", "Dar uma ordem firme e curta", "Ameaçar com consequências", "Repetir o pedido mais alto", "Usar ironia para constranger"], "e": "A reatância surge quando a liberdade de escolha parece ameaçada. Oferecer alternativas e reconhecer a autonomia da pessoa reduz essa sensação e deixa mais espaço para ela reconsiderar."}];
+var JOGO_G=[{"s": "Em uma reunião, todos os colegas dão a mesma resposta, claramente errada, para um problema simples. Ao ser perguntado, Paulo concorda, embora perceba o erro, para não se destacar.", "o": ["Conformidade (experimento de Asch)", "Obediência à autoridade (experimento de Milgram)", "Efeito espectador", "Folga social", "Efeito Köhler"], "e": "Conformidade (Solomon Asch, 1951): acompanhar a maioria mesmo percebendo que ela está errada. Não é obediência, porque ninguém deu uma ordem: a pressão vem do grupo."}, {"s": "Em um trabalho em grupo com nota única, em que ninguém sabe quanto cada um contribuiu, Lia faz menos do que faria se estivesse sozinha.", "o": ["Folga social", "Efeito Köhler", "Conformidade", "Efeito espectador", "Obediência à autoridade"], "e": "Folga social (*social loafing*): o esforço individual cai quando a contribuição de cada um não é identificada. Foi observada por Ringelmann (1913) e nomeada por Latané, Williams e Harkins (1979)."}, {"s": "Em uma equipe de laboratório, o aluno com menos experiência passa a se esforçar mais para não atrasar os colegas.", "o": ["Efeito Köhler", "Folga social", "Conformidade", "Efeito espectador", "Experimento da Prisão de Stanford"], "e": "Efeito Köhler: o integrante mais fraco se esforça mais para não ser o elo fraco do grupo. É o oposto da folga social, em que o grupo diminui o esforço."}, {"s": "Em um ponto de ônibus cheio, alguém passa mal. Cada pessoa olha para as outras e ninguém se mexe, cada uma supondo que outra já chamou ajuda.", "o": ["Efeito espectador (difusão de responsabilidade)", "Folga social", "Conformidade", "Obediência à autoridade", "Efeito Köhler"], "e": "Efeito espectador, explicado pela difusão de responsabilidade (Darley e Latané, 1968). Parece com a folga social, mas aquela trata do esforço em uma tarefa compartilhada, e este trata de ajudar em uma emergência."}, {"s": "Um técnico continua um procedimento que incomoda outra pessoa, mesmo discordando, porque o responsável de jaleco insiste que o protocolo exige continuar.", "o": ["Obediência à autoridade (experimento de Milgram)", "Conformidade", "Efeito espectador", "Efeito Köhler", "Folga social"], "e": "Obediência à autoridade (Stanley Milgram, 1963): seguir a ordem de uma figura de autoridade mesmo com desconforto. A diferença para a conformidade é que aqui há uma ordem direta."}, {"s": "Quem realizou, em 1951, o experimento das linhas sobre conformidade?", "o": ["Solomon Asch", "Stanley Milgram", "Philip Zimbardo", "Bibb Latané", "Otto Köhler"], "e": "Solomon Asch. Milgram estudou a obediência, Zimbardo a Prisão de Stanford e Latané, junto com Darley, o efeito espectador."}, {"s": "O efeito espectador foi estudado em laboratório, em 1968, por quais pesquisadores?", "o": ["John Darley e Bibb Latané", "Solomon Asch e Stanley Milgram", "Max Ringelmann e Otto Köhler", "Philip Zimbardo e Craig Haney", "Rod Bond e Peter Smith"], "e": "John Darley e Bibb Latané, inspirados pelo caso Kitty Genovese. O estudo de 1968 mostrou que a presença de outras pessoas reduz a chance de cada uma ajudar."}, {"s": "Qual foi a conclusão da revisão de Bond e Smith (1996) sobre os estudos do tipo Asch?", "o": ["A conformidade é maior em culturas mais coletivistas e diminuiu nos Estados Unidos desde os anos 1950", "A conformidade é igual em todas as culturas e épocas", "A conformidade é maior em culturas individualistas", "A conformidade desapareceu por completo", "A conformidade só aparece em estudantes universitários"], "e": "A revisão de 133 estudos, em 17 países, indica diferenças culturais e uma queda ao longo do tempo nos Estados Unidos. Por isso, não se deve tratar os resultados de Asch como uma lei fixa."}, {"s": "Qual crítica recente se faz ao experimento da Prisão de Stanford (Zimbardo, 1971)?", "o": ["Arquivos indicam que os “guardas” receberam orientações sobre como agir, o que enfraquece a ideia de comportamento espontâneo", "Ele foi repetido sem diferenças em dezenas de países", "Ele mostrou que o ambiente não influencia o comportamento", "Ele foi realizado apenas com crianças", "Ele nunca foi publicado"], "e": "Thibault Le Texier (2019) analisou os arquivos do estudo e apontou orientações dadas aos guardas. Por isso o experimento é hoje citado com cautela."}, {"s": "O que se sabe hoje sobre o caso Kitty Genovese (1964)?", "o": ["O relato clássico das 38 testemunhas passivas foi exagerado; houve quem tentasse ajudar", "Foi confirmado que 38 pessoas viram tudo e nada fizeram", "O caso nunca aconteceu", "Foi o primeiro experimento de Asch", "Aconteceu em 1984, e não em 1964"], "e": "Uma revisão de Manning, Levine e Collins (2007) concluiu que o relato foi exagerado pela imprensa. O efeito espectador, porém, continua demonstrado em laboratório."}, {"s": "O que a revisão de 2011, liderada por Peter Fischer, indica sobre o efeito espectador em emergências com perigo evidente?", "o": ["Ele diminui bastante: as pessoas tendem a ajudar mesmo com outras presentes", "Ele aumenta", "Ele ocorre sempre da mesma forma", "Ele só ocorre com crianças", "Ele não foi estudado"], "e": "Quando o perigo é claro, a ajuda é mais frequente. O efeito é mais forte quando a situação é ambígua e não se sabe se alguém precisa de ajuda."}, {"s": "Na versão mais conhecida do experimento de Milgram (1963), qual proporção dos participantes chegou ao choque máximo?", "o": ["Cerca de dois terços (26 de 40)", "Menos de 5%", "Cerca de 10%", "Cerca de 20%", "Todos"], "e": "Cerca de dois terços. Análises posteriores dos arquivos, porém, discutem o quanto os participantes acreditavam que os choques eram reais."}, {"s": "O efeito Köhler leva o nome de qual pesquisador?", "o": ["Otto Köhler", "Wolfgang Köhler", "Solomon Asch", "Max Ringelmann", "Bibb Latané"], "e": "Otto Köhler, psicólogo alemão dos anos 1920. Não confunda com Wolfgang Köhler, da psicologia da Gestalt."}, {"s": "Quem deu o nome de “folga social” (*social loafing*), em 1979, ao fenômeno observado antes por Ringelmann?", "o": ["Latané, Williams e Harkins", "Asch e Milgram", "Darley e Zimbardo", "Bond e Smith", "Otto Köhler"], "e": "Bibb Latané, Kipling Williams e Stephen Harkins, em um estudo em que os voluntários gritavam e batiam palmas sozinhos e em grupo. Ringelmann observou o efeito com cordas, em experimentos publicados em 1913."}, {"s": "Numa multidão, alguém passa mal. Em vez de gritar “alguém ajuda!”, Rita aponta para uma pessoa e diz: “Você, de camisa azul, chame uma ambulância!”. Por que isso tende a funcionar melhor?", "o": ["Porque o pedido dirigido reduz a difusão de responsabilidade: a pessoa escolhida passa a se sentir responsável", "Porque a pessoa escolhida obedece a uma figura de autoridade", "Porque a camisa azul a torna mais conformista", "Porque o grupo todo passa a se esforçar mais, como no efeito Köhler", "Porque a folga social desaparece em situações de emergência"], "e": "Quando o pedido é genérico, cada pessoa supõe que outra vai agir (difusão de responsabilidade, Darley e Latané, 1968). Escolher alguém e dizer o que fazer devolve a responsabilidade a uma pessoa específica."}, {"s": "Um professor quer reduzir a folga social em um trabalho em grupo. Qual estratégia a pesquisa sugere?", "o": ["Tornar identificável a contribuição de cada pessoa e avaliá-la", "Dar uma nota única para o grupo todo", "Aumentar o grupo para que haja mais ideias", "Esconder de cada integrante o que os outros estão fazendo", "Pedir que todos façam exatamente a mesma tarefa"], "e": "A folga social tende a aparecer quando a contribuição de cada um não é avaliada separadamente (Latané e colaboradores, 1979). Tarefas identificáveis e avaliação individual reduzem o efeito."}, {"s": "No experimento de conformidade de Solomon Asch, quem eram os outros “participantes” na sala?", "o": ["Cúmplices do pesquisador, combinados para dar respostas erradas", "Voluntários que não sabiam do estudo, como o participante real", "Estudantes que respondiam por escrito, sem ver os demais", "Pesquisadores que mediam o tempo de resposta", "Especialistas em percepção visual convidados pela universidade"], "e": "Apenas uma pessoa era o participante real. Os demais eram cúmplices instruídos a dar a mesma resposta errada, o que permitia medir o quanto a pressão da maioria levava o participante a discordar do que via."}, {"s": "No experimento de Milgram, o que o “professor”, o participante real, acreditava estar fazendo?", "o": ["Aplicando choques elétricos em outra pessoa, em um suposto estudo sobre aprendizagem", "Testando um aparelho de segurança elétrica", "Ajudando a calibrar um equipamento de laboratório", "Medindo a dor em voluntários que já haviam consentido", "Avaliando a resistência dos próprios colegas à autoridade"], "e": "Os choques eram simulados e o “aluno” era um ator, mas o participante acreditava que estava punindo erros em um estudo sobre aprendizagem. O foco real era a obediência à figura de autoridade."}, {"s": "Qual é a diferença central entre o efeito Köhler e a folga social?", "o": ["No Köhler, o integrante mais fraco se esforça mais para não ser o elo fraco. Na folga social, o esforço cai quando a contribuição de cada um não é avaliada", "São o mesmo fenômeno, com nomes de épocas diferentes", "No Köhler, o esforço cai com o tamanho do grupo. Na folga social, ele aumenta", "O Köhler só ocorre em tarefas individuais, e a folga social só em tarefas físicas", "O Köhler depende da obediência à autoridade, e a folga social, da conformidade"], "e": "São efeitos de sinais contrários sobre o esforço em grupo. O efeito Köhler (Otto Köhler, anos 1920) mostra o grupo como motor de motivação. A folga social (Ringelmann, 1913; Latané e colaboradores, 1979) mostra o esforço caindo quando ninguém mede a parte de cada um."}, {"s": "Em sala, Beto levanta a mão para concordar com a turma sobre uma resposta que sabe estar errada. Quando precisa responder por escrito e em sigilo, dá a resposta certa. O que isso sugere?", "o": ["A pressão do grupo atua sobretudo quando a resposta é pública; o sigilo reduz a conformidade", "Que Beto sofre de folga social", "Que a obediência à autoridade é maior em respostas escritas", "Que o efeito espectador desaparece quando se escreve", "Que a conformidade só existe quando há um líder formal"], "e": "A conformidade costuma diminuir quando a pessoa responde em privado, sem expor a discordância ao grupo. Por isso, pedir a opinião de cada pessoa por escrito antes da discussão é uma forma de reduzir a influência do grupo."}];
 var JOGO_C=[
  {
   "s": "Pesquisadores resolvem problemas dentro de um modelo aceito por toda a comunidade. Como Thomas Kuhn chamou esse trabalho cotidiano?",
@@ -1690,7 +1560,155 @@ JOGOS["jogo-tatuagem"]={
  "n": 8,
  "desc": "Baseado nos textos [O que há dentro da tatuagem](#tatuagem-1) e [Marca pessoal ou sinal de grupo?](#tatuagem-2). Perguntas sobre materiais, autores, datas e conceitos, com alternativas de a) a e) e a explicação de cada resposta. São 8 perguntas sorteadas a cada rodada."
 };JOGOS["jogo-tatuagem"].q=JOGO_T;JOGOS["jogo"].q=JOGO;JOGOS["jogo-grupo"].q=JOGO_G;JOGOS["jogo-ciencia"].q=JOGO_C;
+JOGOS["jogo-conversa"]={"id":"jogo-conversa","titulo":"Jogo: conversa difícil","desc":"Baseado no texto [Como conversar quando discordamos?](#parte-2). Converse com uma colega que resiste a mudar um hábito de estudo e veja como cada resposta sua aumenta ou diminui a abertura dela. São 3 rodadas, com explicação de cada escolha.","fn":jogarConversa};
+JOGOS["jogo-detetive"]={"id":"jogo-detetive","titulo":"Jogo: detetive de conceitos","desc":"Baseado nos textos [Por que é tão difícil aceitar que estamos errados?](#parte-1) e [Por que seguimos o grupo?](#grupo), e nas [Pílulas de psicologia](#shorts). Pistas aparecem uma a uma e você descobre o conceito ou o experimento. Quanto menos pistas usar, mais pontos faz. São 6 casos sorteados.","fn":jogarDetetive};
 function embaralhar(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x;}return a;}
+/* ===== JOGO 2: CONVERSA DIFÍCIL ===== */
+var CV_ABRE="Amanhã tem prova. Vou reler todo o material hoje à noite e pronto. Sempre funcionou para mim.";
+/* estados: f = fechada, a = aberta */
+var CV_T1=[
+ {t:"Reler não funciona. Li que o melhor é fazer exercícios.",p:-20,n:"f",r:"Lá vem você me dizer como estudar. Eu sei o que funciona para mim.",k:"no",fb:"Correção direta, sem pedir licença. Costuma disparar a reatância (Brehm): quando a pessoa sente a liberdade ameaçada, defende ainda mais o que já faz."},
+ {t:"Cada um estuda do seu jeito. Boa prova!",p:0,n:"f",r:"Pois é. Vou nessa.",k:"neu",fb:"Evita o conflito, mas também encerra a conversa. Não ameaça a autonomia dela, só que também não abre espaço para ela pensar sobre o próprio método."},
+ {t:"Nas últimas provas em que você estudou assim, como foi o resultado?",p:20,n:"a",r:"Foi bem em algumas, mas em outras deu branco ou eu esqueci tudo na semana seguinte.",k:"ok",fb:"Pergunta aberta (o O do OARS). Em vez de dizer o que fazer, convida a Camila a avaliar a própria experiência. Quem aponta a contradição é ela, não você."}
+];
+var CV_T2={
+ f:[
+  {t:"Só estou tentando ajudar. Você é teimosa demais.",p:-20,n:"f",r:"Teimosa? Então tá. Você estuda do seu jeito e eu do meu.",k:"no",fb:"Rótulo e ataque. Agora a Camila precisa defender também a imagem dela, e a resistência aumenta."},
+  {t:"Tem razão, a decisão é sua. Se quiser, posso contar o que funcionou comigo. Só se você quiser.",p:15,n:"a",r:"Tá bom, pode falar. Mas sem sermão.",k:"ok",fb:"Reconhece a autonomia e pede permissão antes de oferecer informação. Isso reduz a reatância e deixa a decisão com ela."},
+  {t:"Ok, esquece.",p:0,n:"f",r:"Isso, esquece.",k:"neu",fb:"Desistir fecha a porta. Às vezes pausar é prudente, mas aqui a conversa termina sem que nada tenha mudado."}
+ ],
+ a:[
+  {t:"Viu? Por isso você precisa parar de só reler.",p:-15,n:"f",r:"Pois é, mas você fala como se fosse simples.",k:"no",fb:"O “eu avisei” transforma a descoberta dela em vitória sua. Quem chegou sozinha à contradição agora tem de se defender dela."},
+  {t:"Então funciona em parte, mas o que fica depois te preocupa. É isso?",p:20,n:"a",r:"É isso. Eu estudo muito e mesmo assim esqueço rápido.",k:"ok",fb:"Escuta reflexiva (o R do OARS): devolver o que ouviu, sem julgar, mostra compreensão e ajuda a pessoa a ouvir o que ela mesma disse."},
+  {t:"Faz resumos, como eu. É o que funciona.",p:-5,n:"f",r:"Resumo me dá preguiça. Não é para mim.",k:"no",fb:"Dar a solução pronta, sem ela pedir, costuma gerar o “sim, mas…”. A pessoa precisa construir as próprias razões para mudar."}
+ ]
+};
+var CV_T3={
+ f:[
+  {t:"Faz sentido você querer decidir. O que você espera da prova de amanhã?",p:10,n:"a",r:"Passar com folga... mas não confio muito que vou lembrar de tudo.",k:"ok",fb:"Reconhece a autonomia e volta com uma pergunta aberta sobre o objetivo dela. Abre caminho sem enfrentar a resistência."},
+  {t:"Você vai se arrepender quando tirar nota baixa.",p:-20,n:"f",r:"Credo. Não precisava dizer isso.",k:"no",fb:"Profecia negativa e ameaça velada. Além da reatância, ela estraga a relação."},
+  {t:"Ok, boa sorte. Se quiser conversar depois, estou por aqui.",p:5,n:"f",r:"Valeu. Boa sorte para você também.",k:"neu",fb:"Fecha com respeito e deixa a porta aberta. Não muda nada agora, mas preserva a relação para uma próxima conversa."}
+ ],
+ a:[
+  {t:"O que você acha que poderia fazer, além de reler, para fixar melhor?",p:20,n:"a",r:"Talvez me testar com questões antigas? Nunca tentei de verdade.",k:"ok",fb:"Pergunta aberta que convida a pessoa a gerar a própria solução. Na entrevista motivacional, quando ela fala a favor da mudança (change talk), tende a se comprometer mais."},
+  {t:"Então faça 20 questões por noite a partir de hoje. Combinado?",p:-10,n:"f",r:"Hoje não dá. Vou reler mesmo.",k:"no",fb:"Prescrever a mudança e cobrar compromisso cedo demais gera resistência. Ela ainda não construiu as próprias razões."},
+  {t:"Você estudou todo fim de semana neste mês. Isso mostra um esforço enorme.",p:10,n:"a",r:"É... eu me esforço mesmo. Só queria que isso desse mais resultado.",k:"ok",fb:"Afirmação específica, baseada em algo real (o A do OARS). Reconhecer pontos fortes reduz a defensividade, como na ideia de autoafirmação de Claude Steele."}
+ ]
+};
+var CV_FIM=[
+ {min:75,tit:"Camila ficou aberta a mudar.",f:"Sabe de uma coisa? Acho que vou me testar com questões antigas hoje e só reler o que eu errar. Obrigada por perguntar."},
+ {min:45,tit:"Camila ficou curiosa, mas sem decidir.",f:"Faz sentido o que a gente conversou. Vou pensar nisso para as próximas provas."},
+ {min:0,tit:"A conversa se fechou.",f:"Vou estudar do meu jeito mesmo. Tchau."}
+];
+function jogarConversa(area){
+  area.textContent="";
+  var med=30,turno=1,estado=null;
+  area.appendChild(el("p",null,"Você conversa com Camila, uma colega que vai estudar do jeito de sempre. A cada rodada, escolha o que dizer e observe a abertura dela."));
+  var medBox=el("div","cv-med");var medTxt=el("span",null);var bar=el("div","cv-bar");var fill=el("i");bar.appendChild(fill);
+  bar.setAttribute("role","progressbar");bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax","100");bar.setAttribute("aria-label","Abertura de Camila");
+  medBox.appendChild(medTxt);medBox.appendChild(bar);area.appendChild(medBox);
+  var log=el("div","cv-log");log.setAttribute("aria-live","polite");area.appendChild(log);
+  var caixa=el("div");area.appendChild(caixa);
+  function atualiza(){med=Math.max(0,Math.min(100,med));fill.style.width=med+"%";bar.setAttribute("aria-valuenow",String(med));medTxt.textContent="Abertura de Camila: "+med+"%";}
+  function bolha(quem,t){var b=el("div","cv-b "+(quem==="ela"?"ela":"eu"));b.appendChild(el("small",null,quem==="ela"?"Camila":"Você"));b.appendChild(document.createTextNode(t));log.appendChild(b);}
+  function opcoes(lista){
+    caixa.textContent="";
+    var ops=el("div","jg-ops");ops.setAttribute("role","group");ops.setAttribute("aria-label","O que você diz");
+    embaralhar(lista).forEach(function(o){
+      var b=el("button","jg-op",o.t);b.type="button";
+      b.onclick=function(){
+        bolha("eu",o.t);med+=o.p;atualiza();bolha("ela",o.r);estado=o.n;
+        caixa.textContent="";
+        var sinal=o.p>0?"+"+o.p:String(o.p);
+        caixa.appendChild(el("p","res "+o.k,(o.k==="ok"?"Ajudou":o.k==="no"?"Aumentou a resistência":"Neutro")+" ("+sinal+")"));
+        caixa.appendChild(el("div","cv-fb",o.fb));
+        var nx=el("button","jg-prox",turno<3?"Continuar a conversa":"Ver como terminou");nx.type="button";
+        nx.onclick=function(){turno++;if(turno<=3)opcoes(turno===2?CV_T2[estado]:CV_T3[estado]);else fim();};
+        caixa.appendChild(nx);nx.focus();
+      };
+      ops.appendChild(b);
+    });
+    caixa.appendChild(el("div","jg-prog","Rodada "+turno+" de 3 · escolha o que dizer"));
+    caixa.appendChild(ops);
+  }
+  function fim(){
+    caixa.textContent="";
+    var r=CV_FIM.filter(function(x){return med>=x.min;})[0];
+    bolha("ela",r.f);
+    caixa.appendChild(el("div","jg-placar",r.tit));
+    caixa.appendChild(el("p",null,"Abertura final: "+med+"%."));
+    caixa.appendChild(el("p",null,"O que costuma ajudar numa conversa difícil:"));
+    var ul=el("ul","cv-lic");
+    ["Perguntar antes de aconselhar (perguntas abertas).","Devolver o que a pessoa disse, sem julgar (escuta reflexiva).","Reconhecer um ponto forte real (afirmação).","Respeitar que a decisão é dela, para não disparar a reatância."].forEach(function(t){ul.appendChild(el("li",null,t));});
+    caixa.appendChild(ul);
+    var n=el("button","jg-prox","Conversar de novo");n.type="button";n.onclick=function(){jogarConversa(area);};caixa.appendChild(n);
+  }
+  atualiza();bolha("ela",CV_ABRE);opcoes(CV_T1);
+}
+
+/* ===== JOGO 3: DETETIVE DE CONCEITOS ===== */
+var DT=[
+ {r:"Efeito espectador",p:["Acontece diante de uma emergência.","Quanto mais gente presente, menor a chance de alguém ajudar.","Cada pessoa supõe que outra já tomou providência.","Um caso de 1964, em Nova York, muito contado, inspirou os estudos.","Experimento de John Darley e Bibb Latané, de 1968, sobre difusão de responsabilidade."],d:"Efeito espectador: a presença de outras pessoas dilui a responsabilidade individual (Darley e Latané, 1968). O caso real de Kitty Genovese foi mais complexo do que a versão popular."},
+ {r:"Conformidade (Asch)",p:["O estudo pede que as pessoas julguem o comprimento de linhas.","Os outros “participantes” eram cúmplices do pesquisador.","Muitos participantes deram uma resposta claramente errada para concordar com o grupo.","Foi feito na década de 1950.","Autor: Solomon Asch."],d:"Conformidade: a pressão da maioria leva a ajustar o julgamento mesmo diante de uma resposta evidente (Asch, 1951)."},
+ {r:"Obediência à autoridade",p:["Estudo realizado na Universidade de Yale, no início dos anos 1960.","Usava um aparelho que simulava choques elétricos.","Quem dava as ordens vestia jaleco e dizia que o experimento exigia continuar.","Muitos participantes foram até o nível máximo de “choque”.","Autor: Stanley Milgram, publicado em 1963."],d:"Obediência: pessoas comuns seguem ordens de uma figura de autoridade mesmo em conflito com a própria consciência (Milgram)."},
+ {r:"Folga social",p:["Aparece em tarefas feitas em grupo.","O esforço individual cai quando ninguém mede a contribuição de cada um.","Um engenheiro agrícola francês notou o efeito em 1913, em uma tarefa de puxar corda.","Em 1979, Latané e colaboradores o mostraram com gritos e aplausos.","Também é chamado de efeito Ringelmann."],d:"Folga social (social loafing): em tarefas coletivas sem avaliação individual, cada pessoa tende a se esforçar menos."},
+ {r:"Dissonância cognitiva",p:["Começa com um desconforto.","Surge quando duas crenças, ou uma crença e uma ação, entram em conflito.","Para aliviar, a pessoa muda a crença, muda a ação ou inventa justificativas.","Um estudo clássico acompanhou um grupo que previa o fim do mundo.","Teoria de Leon Festinger, de 1957."],d:"Dissonância cognitiva: o conflito entre crenças e evidências gera desconforto e leva à racionalização (Festinger, 1957)."},
+ {r:"Viés de confirmação",p:["Tem a ver com a forma como buscamos informação.","Procuramos o que confirma o que já pensamos.","Dados contrários são ignorados ou reinterpretados.","Um teste clássico pedia para descobrir a regra de uma sequência de números.","Investigado por Peter Wason, nos anos 1960."],d:"Viés de confirmação: a mente busca, interpreta e lembra de forma seletiva o que confirma hipóteses prévias (Wason)."},
+ {r:"Reatância psicológica",p:["É uma reação a ordens e correções.","Quanto mais se pressiona, mais a pessoa faz o contrário.","Surge quando ela sente que sua liberdade de escolha está ameaçada.","A opção proibida costuma ficar mais atraente.","Conceito de Jack Brehm, de 1966."],d:"Reatância: reação defensiva e opositora quando a autonomia é ameaçada por ordens ou tentativas de controle (Brehm, 1966)."},
+ {r:"Reflexo de Semmelweis",p:["É uma reação automática diante de uma novidade científica.","Seu nome vem de um médico húngaro.","Ele propôs, em Viena (1847), que os médicos lavassem as mãos.","A ideia foi rejeitada pelos colegas da época.","Hoje o nome descreve rejeitar evidência nova que ameaça o paradigma ou a identidade do grupo."],d:"Reflexo de Semmelweis: rejeição automática de evidências que contrariam o paradigma vigente. A história real foi mais complexa que a versão curta."},
+ {r:"Efeito Köhler",p:["Acontece em equipes.","A pessoa menos capaz do grupo passa a se esforçar mais.","Ela não quer ser o elo fraco.","É o oposto da folga social.","Descrito por Otto Köhler, nos anos 1920."],d:"Efeito Köhler: o integrante mais fraco se esforça mais para não ser o elo fraco do grupo."},
+ {r:"Entrevista motivacional",p:["É uma técnica de conversa.","É usada na área da saúde e também em conversas do dia a dia.","Troca a confrontação direta pela escuta e pela exploração conjunta de argumentos.","Tem uma sigla de quatro letras: OARS.","Formulada por William Miller e Stephen Rollnick."],d:"Entrevista motivacional: perguntas abertas, afirmação, escuta reflexiva e síntese reduzem a resistência e preservam a autonomia."},
+ {r:"Prisão de Stanford",p:["Estudo de 1971.","Voluntários receberam papéis de guarda e de prisioneiro.","Uma prisão simulada foi montada numa universidade.","Foi coordenado por Philip Zimbardo.","Hoje é muito criticado: há evidências de que os guardas receberam orientações sobre como agir."],d:"Prisão de Stanford: ilustra o poder dos papéis, mas as conclusões originais são contestadas."}
+];
+function jogarDetetive(area){
+  var casos=embaralhar(DT).slice(0,6),n=0,total=0;
+  var nomes=DT.map(function(c){return c.r;}).sort(function(a,b){return a.localeCompare(b,"pt");});
+  function caso(){
+    area.textContent="";
+    var c=casos[n],mostradas=1,errados={},fim=false;
+    area.appendChild(el("div","jg-prog","Caso "+(n+1)+" de "+casos.length+" · pontos: "+total));
+    area.appendChild(el("p",null,"Que conceito é esse? Você começa com uma pista. Cada erro libera a próxima e vale menos."));
+    var ol=el("ol","dt-pistas");ol.setAttribute("aria-live","polite");area.appendChild(ol);
+    var pts=el("div","dt-pts");area.appendChild(pts);
+    var esc=el("div","dt-esc");esc.setAttribute("role","group");esc.setAttribute("aria-label","Conceitos");
+    var fb=el("div");
+    var botoes={};
+    function desenha(){
+      ol.textContent="";for(var i=0;i<mostradas;i++)ol.appendChild(el("li",null,c.p[i]));
+      pts.textContent="Valendo agora: "+(6-mostradas)+" ponto"+(6-mostradas===1?"":"s");
+    }
+    function encerra(acertou,ganhou){
+      fim=true;Object.keys(botoes).forEach(function(k){botoes[k].disabled=true;});
+      if(acertou){botoes[c.r].classList.add("ok");total+=ganhou;}
+      else{botoes[c.r].classList.add("ok");}
+      mostradas=c.p.length;desenha();pts.textContent="";
+      fb.appendChild(el("p","res "+(acertou?"ok":"no"),acertou?"Correto! +"+ganhou+" ponto"+(ganhou===1?"":"s")+".":"As pistas acabaram. Era: "+c.r+"."));
+      fb.appendChild(el("p",null,c.d));
+      var nx=el("button","jg-prox",n+1<casos.length?"Próximo caso":"Ver resultado");nx.type="button";
+      nx.onclick=function(){n++;if(n<casos.length)caso();else resultado();};fb.appendChild(nx);nx.focus();
+    }
+    nomes.forEach(function(nm){
+      var b=el("button","jg-op",nm);b.type="button";botoes[nm]=b;
+      b.onclick=function(){
+        if(fim)return;
+        if(nm===c.r){encerra(true,6-mostradas);return;}
+        errados[nm]=1;b.disabled=true;b.classList.add("no");
+        if(mostradas<c.p.length){mostradas++;desenha();}
+        else encerra(false,0);
+      };
+      esc.appendChild(b);
+    });
+    area.appendChild(esc);area.appendChild(fb);desenha();
+  }
+  function resultado(){
+    area.textContent="";
+    area.appendChild(el("div","jg-placar","Você fez "+total+" de "+(casos.length*5)+" pontos."));
+    var fr=total/(casos.length*5);
+    area.appendChild(el("p",null,fr>=0.7?"Excelente! Você reconhece esses conceitos com poucas pistas.":fr>=0.4?"Muito bom! Revise os textos para reconhecer os conceitos mais cedo.":"Um bom começo. Os textos e as Pílulas ajudam a fixar cada conceito."));
+    var nv=el("button","jg-prox","Jogar de novo");nv.type="button";nv.onclick=function(){jogarDetetive(area);};area.appendChild(nv);
+  }
+  caso();
+}
 function jogoCard(g){
   var art=el("article","item texto jogo");art.id=g.id;
   art.appendChild(el("div","serie","Jogo"));
@@ -1700,7 +1718,7 @@ function jogoCard(g){
   var b=el("button","mais","Jogar");b.type="button";b.setAttribute("aria-expanded","false");
   b.onclick=function(){
     var abre=area.hidden;area.hidden=!abre;b.textContent=abre?"Fechar":"Jogar";b.setAttribute("aria-expanded",abre?"true":"false");
-    if(abre&&!area.firstChild)jogar(area,g.q,g.n);
+    if(abre&&!area.firstChild){if(g.fn)g.fn(area);else jogar(area,g.q,g.n);}
   };
   art.appendChild(b);art.appendChild(area);
   return art;
@@ -1887,7 +1905,7 @@ if(gcOn){try{
   gs.onload=function(){if(gcPend)gcContar(gcPend);};
   document.head.appendChild(gs);
 }catch(e){}}
-var ALVOS=["jogo","jogo-grupo","jogo-ciencia","jogo-tatuagem","tatuagem-1","tatuagem-2","parte-1","parte-2","grupo","ciencia","ronin"];
+var ALVOS=["jogo","jogo-grupo","jogo-ciencia","jogo-tatuagem","jogo-conversa","jogo-detetive","tatuagem-1","tatuagem-2","parte-1","parte-2","grupo","ciencia","ronin"];
 function show(tab,keep){
   var alvo="";if(ALVOS.indexOf(tab)>=0){alvo=tab;tab="textos";}
   if(TABS.indexOf(tab)<0)tab="para-todos";
