@@ -360,7 +360,7 @@ var TODOS=[
 {t:"Jogo: o grupo e você",u:"#jogo-grupo",d:"Conformidade, folga social, efeito espectador e obediência: identifique o experimento ou o autor por trás de cada situação. Leia antes: [Por que seguimos o grupo?](#grupo).",p:"Mostra como o grupo influencia o que pensamos e fazemos, e quais resultados clássicos exigem cautela.",tema:"Jogos",nivel:"Para jogar",l:"pt",f:"Officina STEAM"},
 {t:"Jogo: ciência e história",u:"#jogo-ciencia",d:"Casos de ideias rejeitadas que se confirmaram, e a diferença entre fato, tradição e ficção no caso dos 47 samurais. Leia antes: [Como a ciência muda de ideia?](#ciencia) e [Fato, tradição e ficção: o caso dos 47 samurais](#ronin).",p:"Ajuda a entender como a ciência muda de ideia e a checar o que é documentado.",tema:"Jogos",nivel:"Para jogar",l:"pt",f:"Officina STEAM"},
 {t:"Jogo: tatuagem",u:"#jogo-tatuagem",d:"Da química dos pigmentos aos ritos de passagem: perguntas sobre materiais, autores e conceitos ligados à tatuagem. Leia antes: [O que há dentro da tatuagem](#tatuagem-1) e [Marca pessoal ou sinal de grupo?](#tatuagem-2).",p:"Mostra como um mesmo objeto pode ser estudado pela química e pelas ciências sociais.",tema:"Jogos",nivel:"Para jogar",l:"pt",f:"Officina STEAM"},
-{t:"Jogo: conversa difícil",u:"#jogo-conversa",d:"Converse com uma colega que resiste a mudar um hábito de estudo e veja como cada resposta sua aumenta ou diminui a abertura dela. Leia antes: [Como conversar quando discordamos?](#parte-2).",p:"Mostra, em uma simulação, como perguntas, escuta e respeito à autonomia reduzem a resistência.",tema:"Jogos",nivel:"Para jogar",l:"pt",f:"Officina STEAM"},
+{t:"Jogo: conversa difícil",u:"#jogo-conversa",d:"Converse com uma colega que resiste a mudar um hábito de estudo e veja como cada resposta sua aumenta ou diminui a receptividade dela. Leia antes: [Como conversar quando discordamos?](#parte-2).",p:"Mostra, em uma simulação, como perguntas, escuta e respeito à autonomia reduzem a resistência.",tema:"Jogos",nivel:"Para jogar",l:"pt",f:"Officina STEAM"},
 {t:"Jogo: detetive de conceitos",u:"#jogo-detetive",d:"Pistas aparecem uma a uma, e você descobre o conceito ou o experimento de psicologia por trás delas. Leia antes: [Por que seguimos o grupo?](#grupo) e [Por que é tão difícil aceitar que estamos errados?](#parte-1).",p:"Ajuda a reconhecer, com poucas pistas, conceitos clássicos sobre grupo, resistência e mudança.",tema:"Jogos",nivel:"Para jogar",l:"pt",f:"Officina STEAM"},
 {t:"Pioneiras da Ciência: Da Antiguidade à Neurociência",u:"https://www.youtube.com/playlist?list=PLez3LOJfq_QLWNHV4fKQPDfr3CwCsnJ4S",d:"Uma seleção de vídeos curtos e inspiradores sobre mulheres pioneiras que quebraram barreiras na ciência, na engenharia e na exploração espacial. Da Antiguidade às descobertas contemporâneas na neurociência, conheça as trajetórias de figuras históricas e pesquisadoras que abriram caminhos na Química, Geologia, Engenharia Química, Astronomia e Ciências do Cérebro, incluindo destaques fundamentais da ciência brasileira. Playlist com 8 vídeos.",p:"Mostra que a ciência também foi construída por mulheres, inclusive no Brasil.",tema:"Divulgação científica",nivel:"Para começar",l:"pt",f:"YouTube"},
 {t:"Biologia Quântica, Cérebro e Consciência",u:"https://www.youtube.com/playlist?list=PLez3LOJfq_QLuD5HUL7m19GbKLTjRu_Rs",d:"A física quântica pode explicar os segredos da vida? Playlist que reúne palestras e relatos nas fronteiras da Biologia Quântica e da Neurociência. De um lado, o físico Jim Al-Khalili (no TED e no Big Think) mostra como efeitos subatômicos influenciam processos biológicos e a medicina; de outro, o neurocirurgião Dr. Eben Alexander compartilha uma perspectiva provocadora sobre a mente e a consciência além dos limites físicos tradicionais do cérebro. Vale ver a segunda perspectiva com espírito crítico: a ideia de uma consciência independente do cérebro não é consenso na neurociência.",p:"Separa o que a ciência já mostra sobre a quântica na vida do que ainda é especulação sobre a consciência.",tema:"Divulgação científica",nivel:"Intermediário",l:"en",f:"YouTube"},
@@ -1560,7 +1560,7 @@ JOGOS["jogo-tatuagem"]={
  "n": 8,
  "desc": "Baseado nos textos [O que há dentro da tatuagem](#tatuagem-1) e [Marca pessoal ou sinal de grupo?](#tatuagem-2). Perguntas sobre materiais, autores, datas e conceitos, com alternativas de a) a e) e a explicação de cada resposta. São 8 perguntas sorteadas a cada rodada."
 };JOGOS["jogo-tatuagem"].q=JOGO_T;JOGOS["jogo"].q=JOGO;JOGOS["jogo-grupo"].q=JOGO_G;JOGOS["jogo-ciencia"].q=JOGO_C;
-JOGOS["jogo-conversa"]={"id":"jogo-conversa","titulo":"Jogo: conversa difícil","desc":"Baseado no texto [Como conversar quando discordamos?](#parte-2). Converse com uma colega que resiste a mudar um hábito de estudo e veja como cada resposta sua aumenta ou diminui a abertura dela. São 3 rodadas, com explicação de cada escolha.","fn":jogarConversa};
+JOGOS["jogo-conversa"]={"id":"jogo-conversa","titulo":"Jogo: conversa difícil","desc":"Baseado no texto [Como conversar quando discordamos?](#parte-2). Converse com uma colega que resiste a mudar um hábito de estudo e veja como cada resposta sua aumenta ou diminui a receptividade dela. São 3 rodadas, com explicação de cada escolha.","fn":jogarConversa};
 JOGOS["jogo-detetive"]={"id":"jogo-detetive","titulo":"Jogo: detetive de conceitos","desc":"Baseado nos textos [Por que é tão difícil aceitar que estamos errados?](#parte-1) e [Por que seguimos o grupo?](#grupo), e nas [Pílulas de psicologia](#shorts). Pistas aparecem uma a uma e você descobre o conceito ou o experimento. Quanto menos pistas usar, mais pontos faz. São 6 casos sorteados.","fn":jogarDetetive};
 function embaralhar(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x;}return a;}
 /* ===== JOGO 2: CONVERSA DIFÍCIL ===== */
@@ -1596,20 +1596,20 @@ var CV_T3={
  ]
 };
 var CV_FIM=[
- {min:75,tit:"Camila ficou aberta a mudar.",f:"Sabe de uma coisa? Acho que vou me testar com questões antigas hoje e só reler o que eu errar. Obrigada por perguntar."},
+ {min:75,tit:"Camila ficou receptiva à mudança.",f:"Sabe de uma coisa? Acho que vou me testar com questões antigas hoje e só reler o que eu errar. Obrigada por perguntar."},
  {min:45,tit:"Camila ficou curiosa, mas sem decidir.",f:"Faz sentido o que a gente conversou. Vou pensar nisso para as próximas provas."},
  {min:0,tit:"A conversa se fechou.",f:"Vou estudar do meu jeito mesmo. Tchau."}
 ];
 function jogarConversa(area){
   area.textContent="";
   var med=30,turno=1,estado=null;
-  area.appendChild(el("p",null,"Você conversa com Camila, uma colega que vai estudar do jeito de sempre. A cada rodada, escolha o que dizer e observe a abertura dela."));
+  area.appendChild(el("p",null,"Você conversa com Camila, uma colega que vai estudar do jeito de sempre. A cada rodada, escolha o que dizer e observe o quanto ela fica receptiva."));
   var medBox=el("div","cv-med");var medTxt=el("span",null);var bar=el("div","cv-bar");var fill=el("i");bar.appendChild(fill);
-  bar.setAttribute("role","progressbar");bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax","100");bar.setAttribute("aria-label","Abertura de Camila");
+  bar.setAttribute("role","progressbar");bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax","100");bar.setAttribute("aria-label","Receptividade de Camila");
   medBox.appendChild(medTxt);medBox.appendChild(bar);area.appendChild(medBox);
   var log=el("div","cv-log");log.setAttribute("aria-live","polite");area.appendChild(log);
   var caixa=el("div");area.appendChild(caixa);
-  function atualiza(){med=Math.max(0,Math.min(100,med));fill.style.width=med+"%";bar.setAttribute("aria-valuenow",String(med));medTxt.textContent="Abertura de Camila: "+med+"%";}
+  function atualiza(){med=Math.max(0,Math.min(100,med));fill.style.width=med+"%";bar.setAttribute("aria-valuenow",String(med));medTxt.textContent="Receptividade de Camila: "+med+"%";}
   function bolha(quem,t){var b=el("div","cv-b "+(quem==="ela"?"ela":"eu"));b.appendChild(el("small",null,quem==="ela"?"Camila":"Você"));b.appendChild(document.createTextNode(t));log.appendChild(b);}
   function opcoes(lista){
     caixa.textContent="";
@@ -1636,7 +1636,7 @@ function jogarConversa(area){
     var r=CV_FIM.filter(function(x){return med>=x.min;})[0];
     bolha("ela",r.f);
     caixa.appendChild(el("div","jg-placar",r.tit));
-    caixa.appendChild(el("p",null,"Abertura final: "+med+"%."));
+    caixa.appendChild(el("p",null,"Receptividade final: "+med+"%."));
     caixa.appendChild(el("p",null,"O que costuma ajudar numa conversa difícil:"));
     var ul=el("ul","cv-lic");
     ["Perguntar antes de aconselhar (perguntas abertas).","Devolver o que a pessoa disse, sem julgar (escuta reflexiva).","Reconhecer um ponto forte real (afirmação).","Respeitar que a decisão é dela, para não disparar a reatância."].forEach(function(t){ul.appendChild(el("li",null,t));});
