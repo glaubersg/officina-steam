@@ -631,6 +631,10 @@ var SOBRE={
    "p": "Cada aba tem um foco:\n*2027/1* está em preparação e reunirá os conteúdos do próximo semestre. *Assuntos* reúne referências técnicas e ferramentas, como biocarvão, solo, biogás e dados. *Bem-estar* reúne conteúdos sobre saúde mental, alimentação e práticas de cuidado. *Cultura* reúne frases, filmes, livros, documentários, jogos e reportagens. *Divulgação* é para quem não tem formação na área. *Estudos* oferece cursos, canais e playlists abertos. *Pílulas* reúne vídeos curtos de ciência, engenharia, tecnologia e psicologia. *Textos* aborda temas importantes de forma geral. *PID* reúne sugestões para quem quer começar a pesquisar, como artigos, ideias de pesquisa e orientações de ética."
   },
   {
+   "h": "Contato.",
+   "p": "Sugestões de conteúdo, correções e dúvidas são bem-vindas: [officinasteam@gmail.com](mailto:officinasteam@gmail.com). Ao sugerir um link, informe o endereço e, se puder, por que ele vale a leitura."
+  },
+  {
    "h": "Um aviso.",
    "p": "Os links levam a sites de terceiros, cujo conteúdo é de responsabilidade de cada fonte e pode conter erros ou estar desatualizado. Sites comerciais aparecem como exemplos, sem recomendação ou vínculo. A seleção é pessoal e em constante processo de construção."
   }
@@ -1251,7 +1255,7 @@ function rich(parent,txt){
     while((m=re.exec(linha))){
       if(m.index>ult)ital(parent,linha.slice(ult,m.index));
       var a=document.createElement("a");a.textContent=m[1];a.href=m[2];
-      if(m[2].charAt(0)!=="#"){a.target="_blank";a.rel="noopener noreferrer";}
+      if(m[2].charAt(0)!=="#"&&m[2].indexOf("mailto:")!==0){a.target="_blank";a.rel="noopener noreferrer";}
       parent.appendChild(a);ult=m.index+m[0].length;
     }
     if(ult<linha.length)ital(parent,linha.slice(ult));
@@ -1742,7 +1746,8 @@ document.getElementById("home").onclick=function(e){
   window.scrollTo(0,0);
 };
 window.addEventListener("hashchange",function(){show(location.hash.replace("#",""));});
-document.getElementById("foot").textContent="Criada em "+SITE.criada+" · Atualizada em "+SITE.atualizado+". Os links levam a sites de terceiros, cujo conteúdo é de responsabilidade de cada fonte e pode conter erros ou estar desatualizado. Sites comerciais são citados como exemplo, sem recomendação ou vínculo.";
+document.getElementById("foot").textContent="Criada em "+SITE.criada+" · Atualizada em "+SITE.atualizado+". Os links levam a sites de terceiros, cujo conteúdo é de responsabilidade de cada fonte e pode conter erros ou estar desatualizado. Sites comerciais são citados como exemplo, sem recomendação ou vínculo. Contato: ";
+(function(){var f=document.getElementById("foot"),a=document.createElement("a");a.href="mailto:officinasteam@gmail.com";a.textContent="officinasteam@gmail.com";f.appendChild(a);})();
 renderTodos();renderDisc();renderEstudar();renderAssuntos();renderCultura();renderBemEstar();renderPid();renderShorts();renderSobre();renderTextos();
 show(location.hash.replace("#",""));
 
