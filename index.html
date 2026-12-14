@@ -38,7 +38,7 @@ h1 .home:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border
 h1{font:600 clamp(30px,6vw,46px)/1.05 var(--display);margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance;display:flex;align-items:center;gap:.28em}
 .logo{width:1.5em;height:1.5em;flex:none;color:var(--accent)}
 .sub{color:var(--muted);margin:0;max-width:none;text-align:justify;hyphens:auto}
-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 18px;margin-top:22px;border-bottom:1px solid var(--line)}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 18px;margin-top:22px;border-bottom:1px solid var(--line)}
 nav button{font:inherit;font-weight:500;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:10px 6px;cursor:pointer;white-space:nowrap;text-align:center}
 nav button:hover{color:var(--tab)}
 nav button[aria-selected="true"]{color:var(--tab);border-bottom-color:var(--tab)}
@@ -283,6 +283,7 @@ footer::before{content:"";display:block;border-top:1px solid var(--line);margin-
     <button role="tab" id="tab-estudar" aria-controls="p-estudar" data-tab="estudar">Estudos</button>
     <button role="tab" id="tab-shorts" aria-controls="p-shorts" data-tab="shorts">Pílulas</button>
     <button role="tab" id="tab-textos" aria-controls="p-textos" data-tab="textos">Textos</button>
+    <button role="tab" id="tab-pid" aria-controls="p-pid" data-tab="pid">PID</button>
   </nav>
 </header>
 
@@ -326,6 +327,12 @@ footer::before{content:"";display:block;border-top:1px solid var(--line);margin-
   <div class="chips" id="chips-bem-estar" role="group" aria-label="Filtrar por tema"></div>
   <p class="aviso aviso-topo">Conteúdo informativo; não substitui orientação de profissional de saúde.</p>
   <ul class="list" id="list-bem-estar"></ul>
+</section>
+
+<section id="p-pid" role="tabpanel" aria-labelledby="tab-pid" hidden>
+  <p class="intro">Sugestões para quem quer começar a pesquisar e se preparar: cursos, ideias de pesquisa e leituras para dar o primeiro passo. Cada item indica por que vale a pena e, quando há inscrição, a situação dela na data de consulta.</p>
+  <div class="chips" id="chips-pid" role="group" aria-label="Filtrar por tipo"></div>
+  <ul class="list" id="list-pid"></ul>
 </section>
 
 <section id="p-shorts" role="tabpanel" aria-labelledby="tab-shorts" hidden>
@@ -531,6 +538,7 @@ var DICAS=[
 {t:"A Mind for Numbers: How to Excel at Math and Science (Barbara Oakley, 2014)",u:"https://archive.org/details/isbn_9780399165245/mode/2up",d:"Edição original em inglês do livro de Barbara Oakley, professora de engenharia que, após ir mal em matemática e ciências no ensino médio, voltou à universidade para retreinar o cérebro. Usa neurociência e psicologia cognitiva para explicar como aprender matemática e ciências. Cópia digitalizada no Internet Archive, com acesso restrito.",tema:"Aprender a aprender",f:"Internet Archive",l:"en"},
 {t:"Filosofia da Ciência — Prof. Jonas Luís da Silva (UNIGRANDE / NEAD)",u:"https://www.youtube.com/playlist?list=PLOjzasysg7XI",d:"Aula completa em 4 partes sobre Filosofia da Ciência, ministrada pelo Prof. Jonas Luís da Silva (UNIGRANDE / NEAD). A série percorre a definição de método científico, leis e teorias, a evolução histórica da ciência moderna, a crise dos paradigmas clássicos no século XX e as contribuições de pensadores como Karl Popper, Gaston Bachelard, Thomas Kuhn e Rubem Alves sobre os limites e o papel social do conhecimento científico.",tema:"Filosofia da ciência",f:"YouTube",l:"pt"},
 {t:"Química Geral e Inorgânica Básica — Profa. Dalva Lúcia Araújo de Faria (Aulas USP)",u:"https://www.youtube.com/playlist?list=PLAudUnJeNg4vPBwTS8TXgo7mp-3cENkPs",d:"Curso completo de Química Geral e Inorgânica Básica, ministrado pela Profa. Dra. Dalva Lúcia Araújo de Faria no Instituto de Química da USP e disponibilizado pelo Canal USP (100 vídeos, organizados em 28 aulas temáticas). A disciplina cobre os fundamentos teóricos e quantitativos da química universitária em cinco módulos.\n\nFundamentos e estequiometria (aulas 01 a 05): vidraria básica de laboratório, algarismos significativos, balanceamento de equações químicas e tipos de reações.\n\nEquilíbrio químico e soluções tampão (aulas 03, 06 a 11): equilíbrios em solução aquosa, constantes Kc e Kp e funcionamento quantitativo de sistemas tampão.\n\nLigações químicas e estrutura molecular (aulas 12 a 14 e 16 a 23): ligação iônica e covalente, teoria VSEPR, exceções à regra do octeto, cargas formais, ressonância, Teoria da Ligação de Valência (TLV), hibridização, Teoria dos Orbitais Moleculares (TOM) e forças intermoleculares.\n\nOxirredução (aula 15): balanceamento de reações redox pelo método das semirreações.\n\nGases reais e termodinâmica química (aulas 24 a 28): equação de Van der Waals, termoquímica, entalpia (H), entropia (S), energia livre de Gibbs (G), relação entre ΔG° e constante de equilíbrio termodinâmico, além de uma bateria final de resolução de exercícios.",tema:"Química geral",f:"Canal USP (YouTube)",l:"pt"},
+{t:"Química Sergipe — playlists do Prof. Renato Canha (YouTube)",u:"https://www.youtube.com/@quimicaparaoitaparaoimeepa3511/playlists",d:"Página de playlists do canal Química Sergipe, do Prof. Renato Canha, com videoaulas de química organizadas por playlists. As palavras-chave do canal citam IME e ITA, o que indica conteúdo aprofundado, útil para quem quer revisar química geral com mais rigor ou se preparar para provas de nível avançado.",tema:"Química geral",f:"Química Sergipe (YouTube)",l:"pt"},
 {t:"Filosofia das Humanidades: curso completo (Universidade de Leiden)",u:"https://www.youtube.com/playlist?list=PLPeStI124dee1ByfcDzRvPxKDNb0GQjmo",d:"Curso completo (Philosophy of the Humanities) da Faculdade de Humanidades da Universidade de Leiden, com 26 aulas sobre os fundamentos filosóficos da ciência, da história, da linguagem e da interpretação humana. Vai dos princípios da lógica e do método científico até o pós-estruturalismo, em cinco módulos.\n\nCapítulo 1, Lógica e Método Científico: raciocínio lógico, indução, falácias e o falsificacionismo de Karl Popper.\n\nCapítulo 2, Paradigmas e Poder: ciência normal, revoluções científicas e incomensurabilidade em Thomas Kuhn, seguidos pelas epistemes e relações de poder em Michel Foucault.\n\nCapítulo 3, Filosofia da História: leis históricas, Iluminismo, dialética e narrativa com Carl Hempel, Hegel, Karl Marx, Collingwood e Hayden White.\n\nCapítulo 4, Hermenêutica e Estruturalismo: o círculo hermenêutico de Wilhelm Dilthey, a estrutura da linguagem e a análise narrativa de Vladimir Propp.\n\nCapítulo 5, Crítica à Verdade e Pós-Estruturalismo: a desconstrução dos fundamentos e da verdade em Friedrich Nietzsche, o pragmatismo de Richard Rorty, Jacques Derrida e debates sobre universalismo e identidade.",tema:"Universidade de Leiden",f:"Leiden University, Faculty of Humanities (YouTube)",l:"en"},
 {t:"Grandes Modelos de Linguagem: como funcionam e onde termina o apoio (Universidade de Leiden)",u:"https://www.youtube.com/playlist?list=PLPeStI124ded3obQcCd-QqarwYtLyv0jg",d:"Como os Grandes Modelos de Linguagem realmente funcionam, e onde termina o apoio inteligente e começa o mau uso acadêmico? Série educacional da Faculdade de Humanidades da Universidade de Leiden (Large Language Model series), com 5 vídeos curtos e objetivos sobre o funcionamento, os limites éticos e as aplicações práticas dos LLMs no ambiente universitário.\n\nFundamentos técnicos: como os modelos processam textos, preveem padrões e geram respostas (How they work).\n\nÉtica e integridade acadêmica: usos adequados, riscos de plágio, alucinações e boas práticas no ensino e na pesquisa (The Use and Misuse e Academic Integrity AI).\n\nTradução automática: a evolução das ferramentas, do Google Tradutor ao ChatGPT, e estratégias para usá-las de forma crítica e eficaz.",tema:"Universidade de Leiden",f:"Leiden University, Faculty of Humanities (YouTube)",l:"en"},
 {t:"Academic Skills: leitura e escrita científica em inglês (Universidade de Leiden)",u:"https://www.youtube.com/playlist?list=PLPeStI124decaRFDTpATdSFDRK7gujEla",d:"Curso completo do Centro de Línguas Acadêmicas (Academic Language Centre) da Universidade de Leiden, com 19 videoaulas práticas sobre leitura crítica e escrita científica em inglês (Academic reading and writing in English). Cobre todo o ciclo de produção de um texto acadêmico, em quatro etapas.\n\nLeitura crítica e uso de fontes (partes 1 a 6): estratégias de leitura acadêmica, seleção de referências, prevenção ao plágio, o que citar e como citar corretamente.\n\nEstrutura e argumentação lógica (partes 7 a 12): organização de parágrafos, ensaios argumentativos, formulação de teses, contra-argumentos, refutação e integração de citações ao texto.\n\nEstilo, coesão e linguagem acadêmica (partes 13 a 16): registro formal, linguagem objetiva e cautelosa (hedging), fluidez entre frases e uso de conectivos (linking words e signposting).\n\nAbertura, fechamento e revisão final (partes 17 a 19): introduções e conclusões eficazes, erros recorrentes e revisão do trabalho antes da entrega.",tema:"Universidade de Leiden",f:"Leiden University, Academic Language Centre (YouTube)",l:"en"},
@@ -1061,6 +1069,10 @@ var SHORTS=[
 {data:"2026-12-07",grupo:"Resistência, vieses e mudança",t:"Motivational Interviewing in Action: Role Play",ano:"",onde:"YouTube · Stanford Center for Health Education · 4 min 49 s",u:"https://www.youtube.com/watch?v=lgs8vzQUazc",texto:"Demonstração prática em inglês, produzida pela Universidade de Stanford, dos quatro pilares da entrevista motivacional (técnica OARS: perguntas abertas, afirmação, escuta reflexiva e síntese). Mostra como pequenas mudanças na forma de perguntar e responder reduzem a resistência, preservam a autonomia da outra pessoa e favorecem a abertura para rever crenças ou comportamentos.\n\nLeia antes: [Como conversar quando discordamos?](#parte-2)",nota:"",tags:["Entrevista motivacional", "Em inglês"]},
 {data:"2026-12-07",grupo:"Resistência, vieses e mudança",t:"Entrevista Motivacional: Como Promover a Mudança de Hábitos?",ano:"",onde:"YouTube · Samuel Rosa Neuro · 6 min 01 s",u:"https://www.youtube.com/watch?v=Y2lE1gPqhJo",texto:"Vídeo em português sobre os fundamentos da entrevista motivacional, formulada por William Miller e Stephen Rollnick, e sua aplicação na área da saúde e em conversas do dia a dia. Detalha como trocar a confrontação direta pela escuta ativa e pela exploração conjunta de argumentos, evitando o gatilho de defesa quando se quer ajudar alguém a reconsiderar uma postura.\n\nLeia antes: [Como conversar quando discordamos?](#parte-2)",nota:"",tags:["Entrevista motivacional", "Comunicação"]},
 {data:"2026-11-22",grupo:"Energia",t:"Você sabia? Sergipe e a Petrobras: investimentos em energia",ano:"",onde:"Instagram (reel)",u:"https://www.instagram.com/reel/DWPVZJzCJWO/",texto:"Reel sobre os investimentos da Petrobras em Sergipe. Segundo o vídeo, são mais de 25 bilhões de reais investidos no mar do estado, além da retomada da FAFEN em terra, o que faria de Sergipe o “novo pré-sal” e a capital da energia no Brasil.",nota:"",tags:["Sergipe","Petrobras","Energia"]},
+];
+
+var PID=[
+{data:"2026-12-14",grupo:"Cursos",t:"Modelos de Negócios em Biogás e Biometano (curso EAD, Escola de Negócios NAPI Biogás)",ano:"",onde:"CIBiogás · Projeto NAPI Biogás",u:"https://cibiogas.eadplataforma.app/course/modelos-de-negocios-em-biogas-e-biometano-6af1c71fce0ca",texto:"Curso EAD de 40 horas, 100% online e com aulas assíncronas, com certificado de 40 horas e acesso ao conteúdo por 3 meses. São quatro módulos: panorama da cadeia do biogás e do biometano, elementos dos modelos de negócios, ferramentas de análise e estruturação, e aplicação ao setor. É voltado a estudantes e profissionais de energias renováveis.\n\nPor que vale: liga ciência, tecnologia e mercado, e serve a quem quer pesquisar ou empreender em biogás e ainda não conhece a cadeia produtiva.",nota:"Em 14/12/2026, a página do curso informava matrículas esgotadas e lista de espera para a próxima turma. O slide de lançamento menciona acesso gratuito, mas a página não mostra o preço; confira no site antes de se inscrever.",tags:["Biogás","Biometano","EAD"]},
 ];
 
 var BEMESTAR=[
@@ -1610,9 +1622,27 @@ function renderBemEstar(){
   });
 }
 
+/* PID */
+var sP={grupo:""};
+function renderPid(){
+  chips(document.getElementById("chips-pid"),uniq(PID.map(function(i){return i.grupo;})),sP.grupo,function(v){sP.grupo=v;renderPid();},"Tudo");
+  var ul=document.getElementById("list-pid");ul.textContent="";
+  PID.forEach(function(it){
+    if(sP.grupo&&it.grupo!==sP.grupo)return;
+    var li=el("li","item");
+    li.appendChild(el("div","date",fmtDate(it.data)+" · "+it.grupo));
+    var h=el("h3");h.appendChild(link(it.t,it.u));li.appendChild(h);
+    String(it.texto||"").split(/\n\n/).forEach(function(par){if(par)li.appendChild(el("p",null,par));});
+    if(it.nota)li.appendChild(el("p","note",it.nota));
+    var m=el("div","meta");
+    [it.ano,it.onde?"Onde: "+it.onde:""].concat(it.tags||[]).forEach(function(x){if(x)m.appendChild(el("span","tag",String(x)));});
+    li.appendChild(m);ul.appendChild(li);
+  });
+}
+
 /* Busca geral */
 function abaDe(tema){return (BLOCOS[tema]||"Referências técnicas")==="Estudar"?"estudar":"assuntos";}
-var NOMEABA={"disciplinas":"2026/2","assuntos":"Assuntos","bem-estar":"Bem-estar","shorts":"Pílulas","cultura":"Cultura","para-todos":"Divulgação","estudar":"Estudos","textos":"Textos"};
+var NOMEABA={"disciplinas":"2026/2","assuntos":"Assuntos","bem-estar":"Bem-estar","shorts":"Pílulas","cultura":"Cultura","para-todos":"Divulgação","estudar":"Estudos","textos":"Textos","pid":"PID"};
 function indice(){
   var r=[];
   TODOS.forEach(function(i){r.push({tab:"para-todos",t:i.t,u:i.u,d:i.d.replace(/\[([^\]]+)\]\([^)]*\)/g,"$1"),x:[i.p,i.tema,i.f].join(" "),m:i.tema});});
@@ -1621,6 +1651,7 @@ function indice(){
   CULTURA.forEach(function(i){r.push({tab:"cultura",t:i.t,u:i.u,d:i.texto,x:[i.tipo,i.autor,i.onde,i.nota,(i.tags||[]).join(" ")].join(" "),m:i.tipo});});
   SHORTS.forEach(function(i){r.push({tab:"shorts",t:i.t,u:i.u,d:String(i.texto||"").replace(/\[([^\]]+)\]\([^)\s]+\)/g,"$1"),x:[i.grupo,i.onde,i.nota,(i.tags||[]).join(" ")].join(" "),m:i.grupo});});
   BEMESTAR.forEach(function(i){r.push({tab:"bem-estar",t:i.t,u:i.u,d:i.texto,x:[i.grupo,i.onde,i.nota,(i.tags||[]).join(" ")].join(" "),m:i.grupo});});
+  PID.forEach(function(i){r.push({tab:"pid",t:i.t,u:i.u,d:i.texto,x:[i.grupo,i.onde,i.nota,(i.tags||[]).join(" ")].join(" "),m:i.grupo});});
   TEXTOS.forEach(function(i){r.push({tab:"textos",t:i.t,u:"",d:i.partes.map(function(p){return p.p.replace(/\[([^\]]+)\]\([^)\s]+\)/g,"$1").replace(/\{([^|{}]+)\|[^{}]+\}/g,"$1");}).join(" "),x:[i.serie].concat(Array.isArray(i.tema)?i.tema:[i.tema]).join(" "),m:"Texto"});});
   return r;
 }
@@ -1659,7 +1690,7 @@ qg.addEventListener("input",buscar);
 qg.addEventListener("keydown",function(e){if(e.key==="Escape"){qg.value="";buscar();}});
 
 /* Abas */
-var TABS=["disciplinas","assuntos","bem-estar","cultura","para-todos","estudar","shorts","textos","sobre"];
+var TABS=["disciplinas","assuntos","bem-estar","cultura","para-todos","estudar","shorts","textos","pid","sobre"];
 /* Contagem anônima de visitas (GoatCounter, sem cookies). Só no endereço do GitHub Pages. */
 var gcOn=(location.hostname==="glaubersg.github.io"),gcPend=null;
 function gcContar(p){
@@ -1700,7 +1731,7 @@ document.getElementById("home").onclick=function(e){
 };
 window.addEventListener("hashchange",function(){show(location.hash.replace("#",""));});
 document.getElementById("foot").textContent="Criada em "+SITE.criada+" · Atualizada em "+SITE.atualizado+". Os links levam a sites de terceiros, cujo conteúdo é de responsabilidade de cada fonte e pode conter erros ou estar desatualizado. Sites comerciais são citados como exemplo, sem recomendação ou vínculo.";
-renderTodos();renderDisc();renderEstudar();renderAssuntos();renderCultura();renderBemEstar();renderShorts();renderSobre();renderTextos();
+renderTodos();renderDisc();renderEstudar();renderAssuntos();renderCultura();renderBemEstar();renderPid();renderShorts();renderSobre();renderTextos();
 show(location.hash.replace("#",""));
 
 /* Tema claro/escuro */
