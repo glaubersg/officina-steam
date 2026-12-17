@@ -330,13 +330,13 @@ footer::before{content:"";display:block;border-top:1px solid var(--line);margin-
 </section>
 
 <section id="p-pid" role="tabpanel" aria-labelledby="tab-pid" hidden>
-  <p class="intro">Sugestões para quem quer começar a pesquisar: artigos e leituras, ideias de pesquisa e orientações para fazer pesquisa com ética. Cursos e formação ficam na aba Estudos.</p>
+  <p class="intro">Sugestões para quem quer começar a pesquisar: artigos e leituras, ideias de pesquisa, orientações para fazer pesquisa com ética e reflexões sobre carreira. Cursos e formação ficam na aba Estudos.</p>
   <div class="chips" id="chips-pid" role="group" aria-label="Filtrar por tipo"></div>
   <ul class="list" id="list-pid"></ul>
 </section>
 
 <section id="p-shorts" role="tabpanel" aria-labelledby="tab-shorts" hidden>
-  <p class="intro">Pílulas de conhecimento: vídeos curtos sobre ciência, engenharia, tecnologia e psicologia, para ver em poucos minutos.</p>
+  <p class="intro">Pílulas de conhecimento: vídeos curtos sobre ciência, engenharia, tecnologia, psicologia e carreira, para ver em poucos minutos.</p>
   <div class="chips" id="chips-shorts" role="group" aria-label="Filtrar por tema"></div>
   <ul class="list" id="list-shorts"></ul>
 </section>
@@ -1029,6 +1029,48 @@ var TEXTOS=[{
   }
  ],
  "autoria": "Texto de Glauber Silva Godoi, com apoio do Claude (IA da Anthropic) em pesquisa, redação e revisão."
+},
+{
+ "t": "Como planejar a carreira em um mundo em constante mudança",
+ "tema": "Carreira",
+ "ord": 10,
+ "id": "carreira",
+ "data": "2026-12-17",
+ "fim": true,
+ "pub": "2026-12-17",
+ "partes": [
+  {
+   "p": "Muita gente se pergunta se vale a pena fazer mestrado ou doutorado, ou se um diploma basta para conseguir um bom emprego. A resposta honesta é: depende. Vale a pena pensar nisso cedo, e vale conversar sobre isso. Este texto reúne alguns dados e algumas ideias para ajudar nessa conversa."
+  },
+  {
+   "h": "Um cenário que muda.",
+   "p": "Hoje se formam mais pessoas do que nunca. No Brasil, o Censo da Capes de 2025 mostra que os titulados na pós-graduação passaram de 31,3 mil, em 2002, para 89,6 mil, e os alunos de mestrado e doutorado, de 106 mil para 336 mil. Na China, 12,7 milhões de estudantes se formaram em 2026, o sétimo recorde seguido, e o desemprego entre jovens de 16 a 24 anos, sem contar estudantes, ficou em 17,2% em outubro. Ter mais gente qualificada é uma boa notícia para qualquer país. Mas a pergunta muda: se muitas pessoas têm o mesmo título, o que faz a diferença?"
+  },
+  {
+   "h": "Por que o diploma sozinho distingue menos.",
+   "p": "Duas ideias ajudam a entender. Em 1973, o economista Michael Spence propôs que o diploma funciona, em parte, como um sinal: mostra ao empregador que a pessoa é capaz, sem provar o que ela sabe fazer. Em 1979, o sociólogo Randall Collins descreveu a inflação de credenciais, quando as mesmas vagas passam a exigir títulos cada vez mais altos. São abordagens diferentes, mas ambas sugerem que, quanto mais comum o título, mais pesam outras coisas: o que a pessoa sabe fazer e como se prepara para o trabalho."
+  },
+  {
+   "h": "E no Brasil, o que os dados mostram?",
+   "p": "Os dados são mistos, e isso importa. Estudos do CGEE mostram que o emprego formal de mestres e doutores cresceu acima da média até 2021. Já o ganho salarial do doutorado varia: um estudo do Ipea encontrou cerca de 1% a mais no setor da educação e quase 9% no setor privado fora dela. Estudar continua valendo, mas o retorno depende da área e do caminho escolhido."
+  },
+  {
+   "h": "Planejar sem prever.",
+   "p": "Ninguém consegue prever o mercado de trabalho de dez anos à frente. A inteligência artificial, uma crise ou uma mudança de política podem alterar tudo. Nassim Taleb chamou de Cisne Negro os eventos raros e de grande impacto que só parecem previsíveis depois que acontecem. Isso não é motivo de medo. É motivo para planejar de um jeito que funcione em vários cenários."
+  },
+  {
+   "h": "Algumas ideias para começar.",
+   "p": "Desenvolva competências que servem em mais de um setor: escrever bem, analisar dados, trabalhar em equipe, aprender rápido. Construa um portfólio com projetos, estágios e produtos que mostrem o que você sabe fazer, e não só o título que tem. Conheça o mercado antes de decidir por um mestrado ou doutorado, conversando com quem já trabalha nas áreas que lhe interessam. E mantenha mais de um caminho aberto, seja na academia, na indústria, nos concursos ou no empreendedorismo."
+  },
+  {
+   "h": "Para conversar.",
+   "p": "Não existe resposta única. Por isso vale conversar: com colegas, com professores, com quem já passou por essas escolhas. Que caminhos você está considerando, e o que gostaria de saber para decidir melhor?"
+  },
+  {
+   "h": "Para ir além.",
+   "p": "Termos para pesquisar, com os autores e as instituições mais associados a eles:\n• sinalização no mercado de trabalho (*job market signaling*): Michael Spence, 1973\n• inflação de credenciais (*The Credential Society*): Randall Collins, 1979\n• Cisne Negro (*The Black Swan*): Nassim Nicholas Taleb, 2007\n• prêmio salarial do doutorado e sobre-educação no Brasil: Ipea (Colombo, 2024)\n• emprego de mestres e doutores no Brasil: CGEE\n• Censo da Pós-Graduação 2025: Capes\n\nVídeos curtos sobre esses temas estão na aba [Pílulas](#shorts), no grupo Carreira e futuro."
+  }
+ ]
 }];
 
 var CULTURA=[
@@ -1082,6 +1124,13 @@ var SHORTS=[
 {data:"2026-12-07",grupo:"Resistência, vieses e mudança",t:"Motivational Interviewing in Action: Role Play",ano:"",onde:"YouTube · Stanford Center for Health Education · 4 min 49 s",u:"https://www.youtube.com/watch?v=lgs8vzQUazc",texto:"Demonstração prática em inglês, produzida pela Universidade de Stanford, dos quatro pilares da entrevista motivacional (técnica OARS: perguntas abertas, afirmação, escuta reflexiva e síntese). Mostra como pequenas mudanças na forma de perguntar e responder reduzem a resistência, preservam a autonomia da outra pessoa e favorecem a abertura para rever crenças ou comportamentos.\n\nLeia antes: [Como conversar quando discordamos?](#parte-2)",nota:"",tags:["Entrevista motivacional", "Em inglês"]},
 {data:"2026-12-07",grupo:"Resistência, vieses e mudança",t:"Entrevista Motivacional: Como Promover a Mudança de Hábitos?",ano:"",onde:"YouTube · Samuel Rosa Neuro · 6 min 01 s",u:"https://www.youtube.com/watch?v=Y2lE1gPqhJo",texto:"Vídeo em português sobre os fundamentos da entrevista motivacional, formulada por William Miller e Stephen Rollnick, e sua aplicação na área da saúde e em conversas do dia a dia. Detalha como trocar a confrontação direta pela escuta ativa e pela exploração conjunta de argumentos, evitando o gatilho de defesa quando se quer ajudar alguém a reconsiderar uma postura.\n\nLeia antes: [Como conversar quando discordamos?](#parte-2)",nota:"",tags:["Entrevista motivacional", "Comunicação"]},
 {data:"2026-11-22",grupo:"Energia",t:"Você sabia? Sergipe e a Petrobras: investimentos em energia",ano:"",onde:"Instagram (reel)",u:"https://www.instagram.com/reel/DWPVZJzCJWO/",texto:"Reel sobre os investimentos da Petrobras em Sergipe. Segundo o vídeo, são mais de 25 bilhões de reais investidos no mar do estado, além da retomada da FAFEN em terra, o que faria de Sergipe o “novo pré-sal” e a capital da energia no Brasil.",nota:"",tags:["Sergipe","Petrobras","Energia"]},
+{data:"2026-12-17",grupo:"Carreira e futuro",t:"MESTRADO e DOUTORADO: qual a diferença? (Manual do Mundo)",ano:"",onde:"Manual do Mundo (YouTube)",u:"https://www.youtube.com/watch?v=MokaR06PSv8",texto:"Vídeo de cerca de 55 segundos, em português, com uma introdução rápida aos dois níveis da pós-graduação: o que é o mestrado, o que é o doutorado e em que eles se diferenciam.",nota:"",tags:["Pós-graduação", "Carreira"]},
+{data:"2026-12-17",grupo:"Carreira e futuro",t:"Vale a pena fazer Mestrado ou Doutorado no Brasil em 2025? (Guilherme Yamaguchi)",ano:"",onde:"Guilherme Yamaguchi (YouTube)",u:"https://www.youtube.com/watch?v=517jwC3esC8",texto:"Vídeo de cerca de 9 minutos, em português, que discute o mercado de trabalho para mestres e doutores no Brasil e se a pós-graduação compensa. Segundo a descrição, usa dados da Capes, da Plataforma Sucupira e da OCDE.",nota:"Vídeo de 2025: os números podem ter mudado desde então. Para dados mais recentes, veja o texto Como planejar a carreira em um mundo em constante mudança, na aba Textos.",tags:["Pós-graduação", "Mercado de trabalho"]},
+{data:"2026-12-17",grupo:"Carreira e futuro",t:"Signaling Theory (Spence): Information Economics in 60 Seconds",ano:"",onde:"Unseel Economics (YouTube Shorts)",u:"https://www.youtube.com/watch?v=y09vz0ZZprE",texto:"Vídeo de cerca de 43 segundos, em inglês, que apresenta a teoria da sinalização de Michael Spence: o diploma como sinal de capacidade para o empregador.",nota:"Vídeo gerado inteiramente por IA, segundo o próprio canal, que avisa que ele pode conter erros ou simplificações. Serve como introdução, e não como fonte.",tags:["Sinalização", "Economia"]},
+{data:"2026-12-17",grupo:"Carreira e futuro",t:"Job Market Signaling Explained | Spence (1973) Made Simple",ano:"",onde:"CastingPaper (YouTube)",u:"https://www.youtube.com/watch?v=sNc8i0DHIQY",texto:"Vídeo de cerca de 8 minutos, em inglês, que explica o modelo de sinalização no mercado de trabalho de Michael Spence (1973): o diploma atua como sinal de capacidade, e não apenas como medida direta de produtividade.",nota:"Produzido com apoio de IA (NotebookLM), segundo a descrição do canal. Serve como introdução; para o modelo completo, consulte o artigo original de Spence (1973).",tags:["Sinalização", "Economia"]},
+{data:"2026-12-17",grupo:"Carreira e futuro",t:"Credentialing Theory: What is Credential Inflation?",ano:"",onde:"The Sociology Professor (YouTube)",u:"https://www.youtube.com/watch?v=kOXcKoOVl3M",texto:"Mini-aula de cerca de 6 minutos, em inglês, sobre a inflação de credenciais, tema do livro The Credential Society, de Randall Collins (1979): o ciclo em que as mesmas vagas passam a exigir títulos cada vez mais altos.",nota:"",tags:["Inflação de credenciais", "Sociologia"]},
+{data:"2026-12-17",grupo:"Carreira e futuro",t:"Nassim Taleb's Theory of Black Swan Events Explained in One Minute",ano:"",onde:"One Minute Economics (YouTube)",u:"https://www.youtube.com/watch?v=3tF0XO4XUsE",texto:"Vídeo de cerca de 1 minuto e meio, em inglês, que explica a ideia de Cisne Negro, de Nassim Nicholas Taleb: eventos raros, de grande impacto e que só parecem previsíveis depois que acontecem.",nota:"",tags:["Cisne Negro", "Incerteza"]},
+{data:"2026-12-17",grupo:"Carreira e futuro",t:"Nassim Taleb Simply Explains: What is a Black Swan Event?",ano:"",onde:"Prosperity Partner (YouTube)",u:"https://www.youtube.com/watch?v=8O3vCYtjKcw",texto:"Trecho de cerca de 3 minutos, em inglês, de uma palestra de 2005 do próprio Nassim Nicholas Taleb, explicando o que é um evento do tipo Cisne Negro.",nota:"",tags:["Cisne Negro", "Incerteza"]},
 ];
 
 var PID=[
@@ -1089,6 +1138,7 @@ var PID=[
 {grupo:"Artigos e leituras",t:"Development of Boron-Doped Mesoporous Carbon Materials for Use in CO2 Capture and Electrochemical Generation of H2O2",ano:"",onde:"ACS Omega",u:"https://pubs.acs.org/acsodf/article/6/12/8438/490900/Development-of-Boron-Doped-Mesoporous-Carbon",texto:"Artigo de Jinhao Li, Chao Shi, Agula Bao e Jingchun Jia, publicado na ACS Omega (2021, volume 6, páginas 8438–8446). Os autores prepararam, por síntese hidrotérmica, uma série de materiais de carbono mesoporoso dopado com boro, que mostraram bom desempenho eletrocatalítico e capacidade de adsorção de CO2, com potencial para problemas ambientais.",tags:["Inglês"]},
 {grupo:"Pesquisa e ética",t:"CNPq: Política de Integridade na Atividade Científica (Portaria nº 2.664/2026)",ano:"",onde:"CNPq",u:"https://www.gov.br/cnpq/pt-br/assuntos/noticias/cnpq-em-acao/cnpq-publica-portaria-que-institui-politica-de-integridade-na-atividade-cientifica",texto:"Notícia do CNPq sobre a portaria de 6 de março de 2026 que institui a política de integridade para as atividades científicas apoiadas pelo Conselho. Traz o Código de Conduta, os deveres de bolsistas e avaliadores, as regras para o uso de inteligência artificial generativa (que deve ser declarada) e as sanções para má conduta.",tags:[]},
 {grupo:"Pesquisa e ética",t:"CRQ-IV: Inteligência artificial na produção de textos acadêmicos (VIII Fórum do Ensino Técnico)",ano:"",onde:"CRQ-IV (YouTube)",u:"https://www.youtube.com/live/IKqGpsykU78",texto:"Live do CRQ-IV, transmitida em 25/8/2025, com atividade prática sobre o uso de ferramentas de IA generativa, como ChatGPT, Gemini e Copilot, em relatórios de laboratório, resumos, artigos técnicos e TCCs, com atenção à clareza, à ética e à confiabilidade, incluindo o que exige revisão humana cuidadosa.",tags:[]},
+{grupo:"Carreira e pós-graduação",data:"2026-12-17",t:"Como planejar a carreira em um mundo em constante mudança",ano:"",onde:"Textos (Officina STEAM)",u:"#carreira",texto:"Texto da Officina STEAM sobre diploma, pós-graduação e mercado de trabalho: o que os dados do Brasil e da China mostram, por que o título sozinho distingue menos e como planejar a carreira sem depender de previsões. Termina com termos para pesquisar."},
 ];
 
 var BEMESTAR=[
@@ -1721,7 +1771,7 @@ if(gcOn){try{
   gs.onload=function(){if(gcPend)gcContar(gcPend);};
   document.head.appendChild(gs);
 }catch(e){}}
-var ALVOS=["jogo","jogo-grupo","jogo-ciencia","jogo-tatuagem","jogo-conversa","jogo-detetive","tatuagem-1","tatuagem-2","parte-1","parte-2","grupo","ciencia","ronin"];
+var ALVOS=["jogo","jogo-grupo","jogo-ciencia","jogo-tatuagem","jogo-conversa","jogo-detetive","tatuagem-1","tatuagem-2","parte-1","parte-2","grupo","ciencia","ronin","carreira"];
 function show(tab,keep){
   var alvo="";if(ALVOS.indexOf(tab)>=0){alvo=tab;tab="textos";}
   if(TABS.indexOf(tab)<0)tab="para-todos";
